@@ -1,11 +1,11 @@
 import re
 from typing import Any
 
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.catalog.synonyms import expand_query, expand_token, normalize_spanish
-from app.models.catalog import Category, CategorySpecificationDefinition, Product, ProductSpecValue, Store, StoreOffer
+from app.models.catalog import Category, CategorySpecificationDefinition, Product, ProductSpecValue, SoloTodoProduct, Store, StoreOffer
 from app.repositories.category_repository import CategoryRepository
 from app.schemas.product import ProductCreate
 
@@ -48,6 +48,7 @@ class ProductRepository:
         spec_filters: dict[str, str] | None = None,
         spec_ranges: dict[str, str] | None = None,
         ids: str | None = None,
+        only_available: bool = False,
     ) -> tuple[list[Product], int]:
         statement = select(Product).join(StoreOffer).outerjoin(Category)
         filters = []
@@ -98,6 +99,9 @@ class ProductRepository:
             if not parsed_ids:
                 return [], 0
             filters.append(Product.id.in_(parsed_ids))
+        elif only_available:
+            # El catálogo lista lo que hoy se vende. El asistente busca sin este filtro: así puede decir que algo no tiene stock
+            filters.append(StoreOffer.availability.is_(True))
         if filters:
             statement = statement.where(*filters)
 
@@ -107,6 +111,7 @@ class ProductRepository:
         total = self.db.scalar(count_statement) or 0
 
         order_criteria: Any = func.min(StoreOffer.price).asc()
+        tiebreak: list[Any] = []
         if ids:
             order_criteria = Product.id.asc()
         elif sort == "price_desc":
@@ -115,11 +120,24 @@ class ProductRepository:
             order_criteria = Product.created_at.desc()
         elif sort == "name":
             order_criteria = Product.name.asc()
+        elif sort == "stores":
+            # Más tiendas vendiéndolo (con la búsqueda del catálogo, solo ofertas disponibles); a igual número, el más barato
+            order_criteria = func.count(func.distinct(StoreOffer.store_id)).desc()
+            tiebreak = [func.min(StoreOffer.price).asc()]
+        elif sort == "popular":
+            # Puesto en la popularidad de SoloTodo dentro de su categoría; lo que no viene de SoloTodo va al final
+            from app.catalog.importar_solotodo import CATEGORIAS
+
+            statement = statement.outerjoin(SoloTodoProduct, SoloTodoProduct.product_id == Product.id)
+            order_criteria = func.coalesce(func.min(SoloTodoProduct.rank), 1_000_000).asc()
+            # A igual puesto (el más popular de cada categoría), primero equipos completos y luego componentes
+            orden_categoria = case({c: i for i, c in enumerate(CATEGORIAS)}, value=SoloTodoProduct.solotodo_category_id, else_=len(CATEGORIAS))
+            tiebreak = [func.min(orden_categoria).asc()]
 
         items = list(
             self.db.scalars(
                 statement.group_by(Product.id)
-                .order_by(order_criteria, Product.id.asc())
+                .order_by(order_criteria, *tiebreak, Product.id.asc())
                 .options(selectinload(Product.category_entity), selectinload(Product.spec_values).selectinload(ProductSpecValue.definition), selectinload(Product.offers).selectinload(StoreOffer.store))
                 .limit(limit)
                 .offset(offset)

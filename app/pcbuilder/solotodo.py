@@ -113,6 +113,55 @@ def _precio(valor: Any) -> int | None:
         return None
 
 
+def aplicar_ofertas(
+    db: Session, producto: Product, entidades: Iterable[dict[str, Any]], tiendas: dict[int, str], cache: dict[str, Store], ahora: datetime
+) -> tuple[set[int], int, int]:
+    """Publica en ``producto`` las ofertas vigentes de tiendas chilenas (``entities`` de SoloTodo). Las ofertas de
+    SoloTodo que ya no aparecen quedan sin stock (siguen en el historial). Devuelve las tiendas con oferta, cuántas
+    ofertas se publicaron y cuántas se omitieron por compartir la página con otra variante."""
+    vistas: set[int] = set()
+    publicadas = omitidas = 0
+    for entidad in entidades:
+        registro = entidad.get("active_registry") or {}
+        precio = _precio(registro.get("offer_price"))
+        if entidad.get("store_id") not in tiendas or not registro.get("is_available") or not entidad.get("is_visible", True) or not precio:
+            continue
+        url = entidad.get("external_url") or ""
+        tienda = _tienda(db, tiendas[entidad["store_id"]], url, cache)
+        oferta = next((o for o in producto.offers if o.store_id == tienda.id), None)
+        if tienda.id in vistas and oferta is not None and oferta.price <= precio:
+            continue  # la tienda publica el producto más de una vez: queda el precio más bajo
+        ajena = db.scalar(select(StoreOffer).where(StoreOffer.store_id == tienda.id, StoreOffer.url == url, StoreOffer.product_id != producto.id))
+        if ajena is not None:
+            # La tienda vende varias variantes en la misma página (p. ej. dos capacidades): no se sabe a cuál
+            # corresponde el precio, así que esta oferta no se publica.
+            omitidas += 1
+            continue
+        normal = _precio(registro.get("normal_price"))
+        cambio = oferta is None or oferta.price != precio
+        if oferta is None:
+            oferta = StoreOffer(product=producto, store=tienda, currency="CLP", source=FUENTE, price=precio, url=url)
+            db.add(oferta)
+            db.flush()  # fija store_id: una segunda oferta de la misma tienda actualiza esta, no la duplica
+        oferta.url = url or oferta.url
+        oferta.external_id = str(entidad.get("id"))
+        oferta.price, oferta.original_price = precio, None
+        oferta.payment_condition = f"Precio oferta; precio normal ${normal:,}".replace(",", ".") if normal and normal > precio else None
+        oferta.stock_status, oferta.availability = "in_stock", True
+        oferta.condition = CONDICIONES.get(str(entidad.get("condition", "")).rsplit("/", 1)[-1], "new")
+        oferta.source, oferta.last_seen_at, oferta.last_checked_at = FUENTE, ahora, ahora
+        if cambio:
+            db.flush()
+            db.add(PriceHistory(store_offer_id=oferta.id, price=precio, currency="CLP", observed_at=ahora))
+        if tienda.id not in vistas:
+            publicadas += 1
+        vistas.add(tienda.id)
+    for oferta in producto.offers:
+        if oferta.source == FUENTE and oferta.store_id not in vistas and oferta.availability:
+            oferta.availability, oferta.stock_status = False, "out_of_stock"
+    return vistas, publicadas, omitidas
+
+
 def sincronizar(db: Session, cliente: httpx.Client | None = None, mapa: dict[str, dict] | None = None, pausa: float = PAUSA_S) -> dict[str, int]:
     """Trae precios e imágenes de SoloTodo para las piezas emparejadas. Idempotente."""
     if mapa is None:
@@ -147,46 +196,10 @@ def sincronizar(db: Session, cliente: httpx.Client | None = None, mapa: dict[str
             if producto.image_url != imagen:
                 producto.image_url, producto.images = imagen, [imagen]
             resumen["imagenes"] += 1
-        vistas: set[int] = set()
-        for entidad in item.get("entities", []):
-            registro = entidad.get("active_registry") or {}
-            precio = _precio(registro.get("offer_price"))
-            if entidad.get("store_id") not in tiendas or not registro.get("is_available") or not entidad.get("is_visible", True) or not precio:
-                continue
-            url = entidad.get("external_url") or ""
-            tienda = _tienda(db, tiendas[entidad["store_id"]], url, cache)
-            oferta = next((o for o in producto.offers if o.store_id == tienda.id), None)
-            if tienda.id in vistas and oferta is not None and oferta.price <= precio:
-                continue  # la tienda publica el producto más de una vez: queda el precio más bajo
-            ajena = db.scalar(select(StoreOffer).where(StoreOffer.store_id == tienda.id, StoreOffer.url == url, StoreOffer.product_id != producto.id))
-            if ajena is not None:
-                # La tienda vende varias variantes en la misma página (p. ej. dos capacidades): no se sabe a cuál
-                # corresponde el precio, así que esta oferta no se publica.
-                omitidas += 1
-                continue
-            normal = _precio(registro.get("normal_price"))
-            cambio = oferta is None or oferta.price != precio
-            if oferta is None:
-                oferta = StoreOffer(product=producto, store=tienda, currency="CLP", source=FUENTE, price=precio, url=url)
-                db.add(oferta)
-                db.flush()  # fija store_id: una segunda oferta de la misma tienda actualiza esta, no la duplica
-            oferta.url = url or oferta.url
-            oferta.external_id = str(entidad.get("id"))
-            oferta.price, oferta.original_price = precio, None
-            oferta.payment_condition = f"Precio oferta; precio normal ${normal:,}".replace(",", ".") if normal and normal > precio else None
-            oferta.stock_status, oferta.availability = "in_stock", True
-            oferta.condition = CONDICIONES.get(str(entidad.get("condition", "")).rsplit("/", 1)[-1], "new")
-            oferta.source, oferta.last_seen_at, oferta.last_checked_at = FUENTE, ahora, ahora
-            if cambio:
-                db.flush()
-                db.add(PriceHistory(store_offer_id=oferta.id, price=precio, currency="CLP", observed_at=ahora))
-            if tienda.id not in vistas:
-                resumen["ofertas"] += 1
-            vistas.add(tienda.id)
-        # Ofertas de SoloTodo que ya no aparecen: sin stock (quedan en el historial). Referencia: solo si no hay tiendas.
-        for oferta in producto.offers:
-            if oferta.source == FUENTE and oferta.store_id not in vistas and oferta.availability:
-                oferta.availability, oferta.stock_status = False, "out_of_stock"
+        vistas, publicadas, sin_publicar = aplicar_ofertas(db, producto, item.get("entities", []), tiendas, cache, ahora)
+        resumen["ofertas"] += publicadas
+        omitidas += sin_publicar
+        # Referencia: solo si no hay tiendas.
         for oferta in producto.offers:
             if oferta.source == "semilla-armador":
                 oferta.availability = not vistas

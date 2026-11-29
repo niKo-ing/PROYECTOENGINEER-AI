@@ -181,6 +181,10 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         from app.pcbuilder.solotodo import sincronizar_periodicamente
 
         threading.Thread(target=sincronizar_periodicamente, name="solotodo-sync", daemon=True).start()
+    if catalogo_activo() == "solotodo" and os.getenv("SOLOTODO_CATALOGO", "true").strip().lower() in {"1", "true", "yes", "on"}:
+        from app.catalog.importar_solotodo import importar_periodicamente
+
+        threading.Thread(target=importar_periodicamente, name="solotodo-catalogo", daemon=True).start()
     try:
         yield
     finally:
@@ -188,7 +192,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="SoloTodo AI", version="0.2.0", description="API REST de SoloTodo AI: catálogo, asistente (agente LangGraph) y modelo de emparejamiento de productos (/ml).", lifespan=lifespan)
+    app = FastAPI(title="TodoBarato AI", version="0.2.0", description="API REST de TodoBarato AI: catálogo (precios de tiendas chilenas vía SoloTodo), asistente (agente LangGraph) y modelo de emparejamiento de productos (/ml).", lifespan=lifespan)
     app.include_router(auth_router, prefix="/api/v1")
     app.include_router(products_router, prefix="/api/v1")
     app.include_router(pc_router, prefix="/api/v1")

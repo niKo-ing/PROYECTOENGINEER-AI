@@ -25,10 +25,11 @@ def search_products(
     brand: str | None = Query(default=None, min_length=1, max_length=120),
     min_price_clp: int | None = Query(default=None, ge=0),
     max_price_clp: int | None = Query(default=None, ge=0),
-    sort: str = Query(default="price_asc", pattern="^(price_asc|price_desc|newest|name)$"),
+    sort: str = Query(default="price_asc", pattern="^(price_asc|price_desc|newest|name|popular|stores)$"),
     spec_filters: str | None = Query(default=None, max_length=4000, description="JSON object: {key: 'value1,value2'}"),
     spec_ranges: str | None = Query(default=None, max_length=4000, description="JSON object: {key: 'min-max'}"),
     ids: str | None = Query(default=None, max_length=2000),
+    in_stock: bool = Query(default=True, description="Solo productos con al menos una oferta disponible (se ignora con ids)"),
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
@@ -42,6 +43,7 @@ def search_products(
         spec_filters=_decode_json_dict(spec_filters),
         spec_ranges=_decode_json_dict(spec_ranges),
         ids=ids,
+        only_available=in_stock,
         limit=limit,
         offset=offset,
     )
