@@ -42,10 +42,10 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap sm:py-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground" aria-hidden="true">
-            S
+            T
           </span>
           <span className="hidden font-semibold tracking-tight sm:inline">
-            SoloTodo <span className="text-primary">Comparador</span>
+            TodoBarato <span className="text-primary">AI</span>
           </span>
         </Link>
 

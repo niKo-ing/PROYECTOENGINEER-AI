@@ -1,4 +1,4 @@
-"""Retrieval-Augmented Generation layer for SoloTodo AI.
+"""Retrieval-Augmented Generation layer for TodoBarato AI.
 
 Provides a persistent knowledge base (``KnowledgeDocument``/``KnowledgeChunk``),
 an interchangeable ``EmbeddingProvider``, hybrid retrieval (structured +
