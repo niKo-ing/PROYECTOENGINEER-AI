@@ -18,7 +18,7 @@ from app.pcbuilder.assistant import AssistantIn, PcAssistant, ReviewIn
 from app.pcbuilder.catalog import load_parts
 from app.pcbuilder.guides import GUIDE_BY_SLUG, GUIDES, search_guides
 from app.pcbuilder.compatibility import check_build
-from app.pcbuilder.parts import SLOT_KEYS, SLOTS, Build
+from app.pcbuilder.parts import SLOT_KEYS, SLOTS, Build, Part
 from app.pcbuilder.recommender import USE_CASES
 from app.pcbuilder.service import BuildIn, ItemIn, NeedsIn, PcIn, PcPatch, PcService, recommend_for, resolve_build
 
@@ -58,9 +58,15 @@ def slots() -> dict[str, Any]:
     }
 
 
+def _se_puede_comprar(part: Part) -> bool:
+    """Para armar solo se ofrecen piezas vigentes con stock hoy en alguna tienda (``price_clp`` sale de las ofertas
+    disponibles). Las descontinuadas o agotadas aparecen solo al registrar un PC que ya se tiene (``include_legacy``)."""
+    return not part.legacy and bool(part.price_clp)
+
+
 @router.get("/pc/components", summary="Piezas de un espacio", dependencies=[limited])
 def components(db: DbSession, slot: Annotated[str, Query(pattern="^(" + "|".join(SLOT_KEYS) + ")$")], include_legacy: bool = False) -> dict[str, Any]:
-    parts = [p for p in load_parts(db) if p.slot == slot and (include_legacy or not p.legacy)]
+    parts = [p for p in load_parts(db) if p.slot == slot and (include_legacy or _se_puede_comprar(p))]
     parts.sort(key=lambda p: (p.price_clp is None, p.price_clp or 0, p.name))
     return {"slot": slot, "items": [p.as_dict() for p in parts]}
 
@@ -71,7 +77,7 @@ def options(payload: OptionsIn, db: DbSession) -> dict[str, Any]:
     current = resolve_build(db, payload.items)
     out = []
     for part in load_parts(db):
-        if part.slot != payload.slot or (part.legacy and not payload.include_legacy):
+        if part.slot != payload.slot or not (payload.include_legacy or _se_puede_comprar(part)):
             continue
         # Un disco se suma a los que ya hay; en los demás espacios la pieza reemplaza a la elegida.
         trial = Build(current.parts + [part]) if payload.slot == "storage" else current.replace(payload.slot, [part])

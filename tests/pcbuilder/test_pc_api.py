@@ -102,3 +102,25 @@ def test_mis_computadores_crud_y_aislamiento(env):
 
     assert client.delete(f"/api/v1/me/pcs/{pc['id']}", headers=ana).status_code == 204
     assert client.get("/api/v1/me/pcs", headers=ana).json()["items"] == []
+
+
+def test_el_armador_solo_ofrece_piezas_con_stock(env):
+    """Una pieza sin ninguna oferta disponible no se ofrece para armar; sí al registrar un PC que ya se tiene."""
+    client, Session = env
+    with Session() as db:
+        agotado = db.get(Product, pid(Session, "Ryzen 5 7600"))
+        for oferta in agotado.offers:
+            oferta.availability = False
+        db.commit()
+
+    def nombres(ruta: str, **extra) -> set[str]:
+        if ruta == "components":
+            respuesta = client.get("/api/v1/pc/components", params={"slot": "cpu", **extra})
+        else:
+            respuesta = client.post("/api/v1/pc/options", json={"slot": "cpu", "items": [], **extra})
+        assert respuesta.status_code == 200
+        return {p["name"] for p in respuesta.json()["items"]}
+
+    for ruta in ("components", "options"):
+        assert not any(n.endswith("Ryzen 5 7600") for n in nombres(ruta))
+        assert any(n.endswith("Ryzen 5 7600") for n in nombres(ruta, include_legacy=True))

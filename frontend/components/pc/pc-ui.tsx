@@ -109,7 +109,7 @@ export function ReportPanel({ report, compact = false }: { report: Compatibility
   );
 }
 
-/** Foto de la pieza (SoloTodo) o, si no hay o no carga, el ícono de su espacio. */
+/** Foto de la pieza (vía SoloTodo) o, si no hay o no carga, el ícono de su espacio. */
 export function PartThumb({ part, className }: { part: Pick<Part, "slot" | "image_url">; className?: string }) {
   const [error, setError] = useState(false);
   const Icon = SLOT_META[part.slot].icon;
@@ -140,22 +140,31 @@ export function PartsList({ parts, onRemove }: { parts: Part[]; onRemove?: (part
       {parts.map((part, index) => {
         const meta = SLOT_META[part.slot];
         return (
-          <li key={`${part.slot}-${part.product_id ?? part.name}-${index}`} className="flex items-center gap-3 p-3">
+          <li key={`${part.slot}-${part.product_id ?? part.name}-${index}`} className="flex gap-3 p-3">
             <PartThumb part={part} />
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-muted-foreground">{meta.label}</p>
-              <p className="truncate text-sm font-medium">{part.name}</p>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="text-xs text-muted-foreground">{meta.label}</p>
+                <span className="shrink-0 text-sm font-semibold tabular-nums">{part.price_clp ? formatCLP(part.price_clp) : "Sin stock"}</span>
+              </div>
+              <p className="text-sm font-medium leading-snug">
+                {part.name}
+                {part.legacy ? <Badge variant="secondary" className="ml-2 align-middle">Descontinuado</Badge> : null}
+              </p>
+              <div className="mt-0.5 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span className="min-w-0 truncate">{part.price_clp && part.store ? `en ${part.store}` : null}</span>
+                {onRemove ? (
+                  <button
+                    type="button"
+                    onClick={() => onRemove(part)}
+                    aria-label={`Quitar ${part.name}`}
+                    className="shrink-0 font-medium underline-offset-2 hover:text-destructive hover:underline"
+                  >
+                    Quitar
+                  </button>
+                ) : null}
+              </div>
             </div>
-            {part.legacy ? <Badge variant="secondary">Descontinuado</Badge> : null}
-            <span className="shrink-0 text-right">
-              <span className="block text-sm tabular-nums">{part.price_clp ? formatCLP(part.price_clp) : "—"}</span>
-              {part.price_clp && part.store ? <span className="block max-w-28 truncate text-xs text-muted-foreground">{part.store}</span> : null}
-            </span>
-            {onRemove ? (
-              <Button variant="ghost" size="sm" onClick={() => onRemove(part)} aria-label={`Quitar ${part.name}`}>
-                Quitar
-              </Button>
-            ) : null}
           </li>
         );
       })}
