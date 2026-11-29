@@ -39,13 +39,16 @@ if EN_COLAB:
     RAMA = "master"
     subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", RAMA, "https://github.com/niKo-ing/PROYECTOENGINEER-AI.git", "proyecto"], check=True)
     os.chdir("proyecto")
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-learn>=1.5,<2", "fastapi>=0.115,<1", "uvicorn>=0.30,<1"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "scikit-learn==1.9.1", "fastapi>=0.115,<1", "uvicorn>=0.30,<1"], check=True)
 else:  # ejecución local: subir hasta la raíz del repositorio
     raiz = next(p for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / "ml" / "train.py").exists())
     os.chdir(raiz)
 
 import numpy as np, pandas as pd, sklearn
 import matplotlib.pyplot as plt
+# El modelo desplegado se entrenó con scikit-learn 1.9.1; con otra versión la búsqueda elige otro modelo y las métricas no coinciden
+if EN_COLAB and sklearn.__version__ != "1.9.1":
+    raise RuntimeError(f"scikit-learn {sklearn.__version__} ya estaba cargado: Runtime → Restart session y vuelva a ejecutar todo")
 print("Python", sys.version.split()[0], "· scikit-learn", sklearn.__version__, "· Colab" if EN_COLAB else "· local")"""),
     md("""## 2. Datos
 
@@ -121,26 +124,31 @@ datos = pathlib.Path("modelo_colab/model.tar.gz").read_bytes()
 print(f"model.tar.gz: {len(datos) / 1024:.0f} KB · sha256 {hashlib.sha256(datos).hexdigest()[:16]}…")"""),
     code("""import requests
 
+# SageMaker usa el puerto 8080 (así corre en EC2); en Colab ese puerto lo ocupa el propio servidor de Colab
+PUERTO = 8081
+SERVIDOR = f"http://127.0.0.1:{PUERTO}"
 entorno = {**os.environ, "MATCH_MODEL_PATH": "modelo_colab/match_model.joblib"}
-servidor = subprocess.Popen([sys.executable, "-m", "uvicorn", "ml.serve:app", "--port", "8080", "--log-level", "warning"], env=entorno)
+servidor = subprocess.Popen([sys.executable, "-m", "uvicorn", "ml.serve:app", "--port", str(PUERTO), "--log-level", "warning"], env=entorno)
 for _ in range(60):
     try:
-        print("GET /ping →", requests.get("http://127.0.0.1:8080/ping", timeout=1).json()); break
+        print("GET /ping →", requests.get(f"{SERVIDOR}/ping", timeout=1).json()); break
     except requests.RequestException:
         time.sleep(0.5)
+else:
+    raise RuntimeError(f"El servidor del modelo no respondió en {SERVIDOR} (código de salida: {servidor.poll()})")
 
 ejemplos = [("Samsung Galaxy A54 128GB Negro", "Celular Galaxy A54 5G 128 GB Negro"),
             ("Apple iPhone 13 128GB Negro", "Apple iPhone 13 256GB Negro"),
             ("Xiaomi Redmi Note 15 Pro 256GB Azul", "Xiaomi Redmi Note 15 Pro 256GB Verde"),
             ("Notebook Lenovo IdeaPad 3 Ryzen 5 8GB 512GB", "Audífonos JBL Tune 520BT Negro")]
-r = requests.post("http://127.0.0.1:8080/invocations", json={"pairs": [{"a": a, "b": b} for a, b in ejemplos]}, timeout=5).json()
+r = requests.post(f"{SERVIDOR}/invocations", json={"pairs": [{"a": a, "b": b} for a, b in ejemplos]}, timeout=5).json()
 pd.DataFrame([{"título A": a, "título B": b, "decisión": p["decision"], "P(mismo)": p["probability"], "razones": "; ".join(p["reasons"])}
               for (a, b), p in zip(ejemplos, r["predictions"])])"""),
     code("""def medir(n_pares, repeticiones):
     cuerpo = {"pairs": [{"a": a, "b": b} for a, b in (ejemplos * 16)[:n_pares]]}
     tiempos = []
     for _ in range(repeticiones):
-        inicio = time.perf_counter(); requests.post("http://127.0.0.1:8080/invocations", json=cuerpo, timeout=5); tiempos.append((time.perf_counter() - inicio) * 1000)
+        inicio = time.perf_counter(); requests.post(f"{SERVIDOR}/invocations", json=cuerpo, timeout=5).raise_for_status(); tiempos.append((time.perf_counter() - inicio) * 1000)
     return {"pares por llamada": n_pares, "p50 ms": round(np.percentile(tiempos, 50), 1), "p95 ms": round(np.percentile(tiempos, 95), 1),
             "ms por par (p50)": round(np.percentile(tiempos, 50) / n_pares, 2)}
 
@@ -162,6 +170,8 @@ sección, guarde en **Colab → Secretos** `TODOBARATO_API_URL` (la URL que impr
 API_URL, API_KEY = (secreto("TODOBARATO_API_URL") or "").rstrip("/"), secreto("TODOBARATO_API_KEY") or ""
 if not API_URL:
     print("Sin TODOBARATO_API_URL: despliegue con EP3_ITY1102/infra/desplegar_asg.sh y vuelva a ejecutar esta celda.")
+elif not API_URL.startswith(("http://", "https://")):
+    print(f"TODOBARATO_API_URL debe empezar con https:// (por ejemplo https://dxxxx.cloudfront.net), no «{API_URL}».")
 else:
     ml = f"{API_URL}/api/v1/ml"
     llave = {"x-api-key": API_KEY}
