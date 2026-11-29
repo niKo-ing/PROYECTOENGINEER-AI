@@ -16,7 +16,7 @@ const FEATURED_LIMIT = 8;
 
 export default function HomePage() {
   const categoriesQuery = useCategories();
-  const featuredQuery = useProducts({ limit: FEATURED_LIMIT });
+  const featuredQuery = useProducts({ limit: FEATURED_LIMIT, sort: "popular" });
   const compare = useCompare();
 
   const featured = featuredQuery.data?.items ?? [];
@@ -83,7 +83,7 @@ export default function HomePage() {
         <section>
           <SectionHeading
             icon={<Sparkles className="h-5 w-5" />}
-            title="Productos destacados"
+            title="Lo más buscado"
             action={
               <Button variant="ghost" size="sm" asChild className="gap-1 text-primary">
                 <Link href="/search">

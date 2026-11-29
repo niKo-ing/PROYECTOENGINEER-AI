@@ -58,7 +58,7 @@ function CategoryContent() {
   const facetsQuery = useCategoryFacets(category && !isGroup ? slug : undefined);
   const chain = category ? (findCategoryChain(categoriesQuery.data ?? [], slug) ?? [category]) : null;
 
-  const sort = searchParams.get("sort") ?? "price_asc";
+  const sort = searchParams.get("sort") ?? "popular";
   const pageRaw = Number(searchParams.get("page") ?? "1");
   const page = Number.isFinite(pageRaw) && pageRaw > 0 ? pageRaw : 1;
   const filters = parseFilters(searchParams.get("f"));

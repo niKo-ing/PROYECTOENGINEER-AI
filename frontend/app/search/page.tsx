@@ -8,6 +8,7 @@ import { ProductGrid, ProductGridSkeleton } from "@/components/product/product-g
 import { EmptyState } from "@/components/product/empty-state";
 import { useCompare } from "@/components/product/compare-provider";
 import { SearchFilters } from "@/components/search/search-filters";
+import { SortSelect } from "@/components/category/sort-select";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,6 +41,7 @@ function SearchContent() {
   const brand = searchParams.get("brand") ?? "";
   const min = searchParams.get("min") ?? "";
   const max = searchParams.get("max") ?? "";
+  const sort = searchParams.get("sort") ?? "popular";
   const pageRaw = Number(searchParams.get("page") ?? "1");
   const page = Number.isFinite(pageRaw) && pageRaw > 0 ? pageRaw : 1;
 
@@ -53,6 +55,7 @@ function SearchContent() {
     brand: brand || undefined,
     min_price_clp: parseInteger(min) || undefined,
     max_price_clp: parseInteger(max) || undefined,
+    sort,
     limit: FILTER_LIMIT,
     offset: (page - 1) * FILTER_LIMIT,
   });
@@ -69,7 +72,15 @@ function SearchContent() {
       next
     );
     const combined = `${params.toString() ? params.toString() + "&" : ""}${filterQuery}`;
-    router.push(`/search?${combined}`);
+    router.push(`/search?${combined}${sort !== "popular" ? `&sort=${encodeURIComponent(sort)}` : ""}`);
+  }
+
+  function changeSort(value: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value === "popular") params.delete("sort");
+    else params.set("sort", value);
+    params.set("page", "1");
+    router.push(`/search?${params.toString()}`);
   }
 
   const hasActiveFilters = Boolean(category || brand || min || max);
@@ -115,10 +126,11 @@ function SearchContent() {
             <p className="text-sm text-muted-foreground">
               {productsQuery.isLoading ? "Buscando…" : `${total} producto${total === 1 ? "" : "s"} encontrado${total === 1 ? "" : "s"}`}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {hasActiveFilters ? (
                 <Badge variant="secondary">Filtros activos</Badge>
               ) : null}
+              <SortSelect value={sort} onChange={changeSort} />
             </div>
           </div>
 

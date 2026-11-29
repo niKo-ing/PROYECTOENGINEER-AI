@@ -83,14 +83,19 @@ export function SearchFilters({ categories }: { categories: CategoryRead[] | und
 
   function applyFilters(values: FilterValues) {
     const q = searchParams.get("q") ?? "";
+    const sort = searchParams.get("sort");
     const query = buildFilterQuery(values, 1);
     const prefix = q ? `q=${encodeURIComponent(q)}&` : "";
-    router.push(`/search?${prefix}${query}`);
+    router.push(`/search?${prefix}${query}${sort ? `&sort=${encodeURIComponent(sort)}` : ""}`);
   }
 
   function resetFilters() {
-    const q = searchParams.get("q") ?? "";
-    router.push(q ? `/search?q=${encodeURIComponent(q)}&page=1` : "/search");
+    const params = new URLSearchParams();
+    const q = searchParams.get("q");
+    const sort = searchParams.get("sort");
+    if (q) params.set("q", q);
+    if (sort) params.set("sort", sort);
+    router.push(params.toString() ? `/search?${params.toString()}&page=1` : "/search");
     form.reset(getDefaultFilters());
   }
 
