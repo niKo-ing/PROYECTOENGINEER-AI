@@ -105,6 +105,14 @@ export function OffersList({ offers, isLoading, isError }: { offers: StoreOfferR
             <div className="mt-3 flex items-center justify-between border-t pt-3">
               <p className="text-xs text-muted-foreground">
                 Verificado {formatDateTime(offer.last_checked_at)}
+                {offer.source === "solotodo" ? (
+                  <>
+                    {" · vía "}
+                    <a href="https://www.solotodo.cl" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                      SoloTodo
+                    </a>
+                  </>
+                ) : null}
               </p>
               <a
                 href={offer.url}

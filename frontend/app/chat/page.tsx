@@ -5,7 +5,7 @@ import { AgentScreen } from "@/components/agent/agent-screen";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "Asistente de ahorro — SoloTodo",
+  title: "Asistente de ahorro — TodoBarato AI",
   description: "Un solo asistente: conversa, compara productos, razona sobre el historial de precios y deja alertas y listas de compra guardadas.",
 };
 

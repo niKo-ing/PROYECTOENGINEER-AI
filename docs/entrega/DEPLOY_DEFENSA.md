@@ -80,6 +80,14 @@ El **catálogo del armador de PC** son unas 200 piezas que hoy se venden nuevas 
 tiendas e imágenes reales en segundo plano, cada 6 horas; `desplegar.sh` sincroniza una vez al final para dejar el
 resultado en el registro. Sin conexión a SoloTodo las piezas quedan sin precio: nunca se muestra un precio inventado.
 
+El **catálogo general** (inicio, categorías, búsqueda y comparación) se llena con los productos de tecnología que hoy
+vende alguna tienda chilena según SoloTodo: notebooks, celulares, tablets, monitores y componentes de PC, unos 5.200
+productos con unas 15.800 ofertas de un centenar de tiendas (medido el 29-11). El backend los importa en segundo plano
+al arrancar y luego cada 12 horas (`app/catalog/importar_solotodo.py`, a 1 consulta/s, unos 10 minutos); las categorías
+aparecen a medida que terminan. Lo que deja de venderse queda sin stock y no se lista. Para llenarlo a mano:
+`python -m app.catalog.importar_solotodo` (o `--categorias 1 6 --maximo 50` para una prueba corta).
+Variables: `SOLOTODO_CATALOGO=false` lo desactiva y `SOLOTODO_CATALOGO_HORAS` cambia la frecuencia.
+
 ## 4. Desplegar
 
 ```bash

@@ -9,7 +9,7 @@ import { Providers } from "@/components/providers";
 import { THEME_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "SoloTodo — Comparador de precios",
+  title: "TodoBarato AI — Comparador de precios",
   description: "Compara precios de productos entre tiendas, revisa ofertas y sigue su historial de precios.",
 };
 

@@ -388,3 +388,18 @@ class IngestionRun(Base):
     duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     store: Mapped[Store] = relationship(back_populates="ingestion_runs")
+
+
+class SoloTodoProduct(Base):
+    """Enlace entre un producto del catálogo y su id en SoloTodo: una segunda importación actualiza, no duplica."""
+
+    __tablename__ = "solotodo_products"
+
+    solotodo_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id", ondelete="CASCADE"), unique=True, index=True)
+    solotodo_category_id: Mapped[int] = mapped_column(Integer, index=True)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    rank: Mapped[int | None] = mapped_column(Integer, index=True)  # puesto en la popularidad de SoloTodo dentro de su categoría
+
+    product: Mapped[Product] = relationship()

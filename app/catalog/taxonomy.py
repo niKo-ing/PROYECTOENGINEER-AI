@@ -1,4 +1,4 @@
-"""Canonical taxonomy for SoloTodo AI.
+"""Canonical taxonomy for TodoBarato AI.
 
 The taxonomy defines the product categories that SoloTodo tracks.
 Each node has a priority (P0/P1/P2) and is_group flag.

@@ -111,7 +111,7 @@ export default function BuilderPage() {
   const useCases = slotsQuery.data?.use_cases ?? [];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className={cn("mx-auto max-w-7xl px-4 py-8 sm:px-6", parts.length > 0 && "pb-28 lg:pb-8")}>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{draftMeta.pcId ? `Editar «${draftMeta.name}»` : "Arma tu PC"}</h1>
@@ -160,7 +160,7 @@ export default function BuilderPage() {
       </form>
 
       <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)_360px]">
-        <nav aria-label="Piezas del PC" className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+        <nav aria-label="Piezas del PC" className="flex gap-2 overflow-x-auto pb-2 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:flex-col lg:self-start lg:overflow-y-auto lg:pb-0">
           {SLOT_ORDER.map((key) => {
             const meta = SLOT_META[key];
             const Icon = meta.icon;
@@ -210,7 +210,7 @@ export default function BuilderPage() {
             <Input value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filtrar por modelo o marca…" className="max-w-xs" aria-label="Filtrar piezas" />
             <label className="flex items-center gap-2 text-sm text-muted-foreground">
               <input type="checkbox" checked={includeLegacy} onChange={(event) => setIncludeLegacy(event.target.checked)} className="size-4 accent-[var(--primary)]" />
-              Mostrar modelos descontinuados (para registrar un PC que ya tienes)
+              Mostrar modelos descontinuados o sin stock (para registrar un PC que ya tienes)
             </label>
           </div>
 
@@ -266,32 +266,58 @@ export default function BuilderPage() {
           )}
         </section>
 
-        <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-          <Card>
+        <aside id="tu-armado" className="scroll-mt-20 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-6rem)] lg:flex-col lg:self-start">
+          <Card className="lg:flex lg:min-h-0 lg:flex-col">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Tu armado</CardTitle>
               <CardDescription>Precio más bajo de cada pieza en tiendas chilenas; confírmalo en la tienda antes de comprar.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <PartsList parts={parts} onRemove={remove} />
-              {report ? <ReportPanel report={report} /> : <p className="text-sm text-muted-foreground">Elige un procesador para empezar.</p>}
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  className="flex-1 gap-2"
-                  disabled={parts.length === 0}
-                  onClick={() => (session ? setSaveOpen(true) : router.push("/login"))}
-                >
-                  <Save className="size-4" aria-hidden="true" />
-                  {draftMeta.pcId ? "Guardar cambios" : "Guardar"}
-                </Button>
-                <Button variant="outline" disabled={parts.length === 0} onClick={() => setParts([])}>
-                  Vaciar
-                </Button>
+            <CardContent className="lg:flex lg:min-h-0 lg:flex-col">
+              <div className="space-y-4 lg:-mr-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
+                <PartsList parts={parts} onRemove={remove} />
+                {report ? <ReportPanel report={report} /> : <p className="text-sm text-muted-foreground">Elige un procesador para empezar.</p>}
+              </div>
+              <div className="mt-4 space-y-3 border-t pt-4 lg:shrink-0">
+                {report ? (
+                  <p className="flex items-baseline justify-between text-sm text-muted-foreground">
+                    Total
+                    <span className="text-lg font-semibold tabular-nums text-foreground">{formatCLP(report.total_clp)}</span>
+                  </p>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    className="flex-1 gap-2"
+                    disabled={parts.length === 0}
+                    onClick={() => (session ? setSaveOpen(true) : router.push("/login"))}
+                  >
+                    <Save className="size-4" aria-hidden="true" />
+                    {draftMeta.pcId ? "Guardar cambios" : "Guardar"}
+                  </Button>
+                  <Button variant="outline" disabled={parts.length === 0} onClick={() => setParts([])}>
+                    Vaciar
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
         </aside>
       </div>
+
+      {parts.length > 0 ? (
+        // En el celular el panel del armado queda al final: esta barra muestra el total y lleva a él
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+            <p className="min-w-0 text-sm">
+              <span className="font-medium">Tu armado</span>
+              <span className="text-muted-foreground"> · {parts.length} pieza{parts.length === 1 ? "" : "s"}</span>
+              {report ? <span className="block font-semibold tabular-nums">{formatCLP(report.total_clp)}</span> : null}
+            </p>
+            <Button size="sm" onClick={() => document.getElementById("tu-armado")?.scrollIntoView({ behavior: "smooth" })}>
+              Ver armado
+            </Button>
+          </div>
+        </div>
+      ) : null}
 
       {session ? (
         <SavePcDialog

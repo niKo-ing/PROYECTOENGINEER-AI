@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/select";
 
 export const SORT_OPTIONS = [
+  { value: "popular", label: "Más populares" },
+  { value: "stores", label: "Más tiendas" },
   { value: "price_asc", label: "Precio: menor a mayor" },
   { value: "price_desc", label: "Precio: mayor a menor" },
   { value: "newest", label: "Más recientes" },

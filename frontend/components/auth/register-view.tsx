@@ -104,7 +104,7 @@ export function RegisterView() {
   return (
     <AuthShell
       title="Creá tu cuenta"
-      description="Guardá tus preferencias y hablá con el asistente de SoloTodo."
+      description="Guardá tus preferencias y hablá con el asistente de TodoBarato AI."
     >
       <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="space-y-2">

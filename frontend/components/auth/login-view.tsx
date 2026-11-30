@@ -62,7 +62,7 @@ export function LoginView() {
   return (
     <AuthShell
       title="Iniciá sesión para conversar"
-      description="Usaremos tu sesión de SoloTodo para consultar el asistente de forma segura."
+      description="Usaremos tu sesión de TodoBarato AI para consultar el asistente de forma segura."
     >
       <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="space-y-2">
