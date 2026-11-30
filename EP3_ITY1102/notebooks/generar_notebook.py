@@ -171,7 +171,8 @@ API_URL, API_KEY = (secreto("TODOBARATO_API_URL") or "").rstrip("/"), secreto("T
 if not API_URL:
     print("Sin TODOBARATO_API_URL: despliegue con EP3_ITY1102/infra/desplegar_asg.sh y vuelva a ejecutar esta celda.")
 elif not API_URL.startswith(("http://", "https://")):
-    print(f"TODOBARATO_API_URL debe empezar con https:// (por ejemplo https://dxxxx.cloudfront.net), no «{API_URL}».")
+    # Sin mostrar el valor: si se intercambiaron los secretos, aquí estaría la llave
+    print("TODOBARATO_API_URL debe empezar con https:// (por ejemplo https://dxxxx.cloudfront.net): revise que no tenga la llave.")
 else:
     ml = f"{API_URL}/api/v1/ml"
     llave = {"x-api-key": API_KEY}
