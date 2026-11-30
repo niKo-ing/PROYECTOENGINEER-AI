@@ -177,15 +177,33 @@ def _psu_for(build: Build, case: Part, psus: list[Part]) -> Part | None:
     return None
 
 
-def _complete(cpu: Part, gpu: Part | None, catalog: list[Part], needs: Needs, uc: UseCase) -> Build | None:
-    """Arma el equipo más barato posible alrededor de un procesador y una tarjeta."""
-    boards, kits = _priced(catalog, "motherboard"), _priced(catalog, "ram")
-    drives, cases, coolers, psus = _priced(catalog, "storage"), _priced(catalog, "case"), _priced(catalog, "cooler"), _priced(catalog, "psu")
+_RESTO = ("motherboard", "ram", "storage", "case", "cooler", "psu")
+
+
+def _listas(catalog: list[Part]) -> dict[str, list[Part]]:
+    """Las piezas con precio de cada espacio, de menor a mayor precio (se ordenan una sola vez por búsqueda)."""
+    return {slot: _priced(catalog, slot) for slot in _RESTO}
+
+
+def _complete(cpu: Part, gpu: Part | None, catalog: list[Part], needs: Needs, uc: UseCase, listas: dict[str, list[Part]] | None = None,
+              cache: dict | None = None) -> Build | None:
+    """Arma el equipo más barato posible alrededor de un procesador y una tarjeta.
+
+    ``cache`` (de una misma búsqueda) guarda el disco elegido y la RAM de cada placa: solo dependen del uso."""
+    listas = listas or _listas(catalog)
+    cache = {} if cache is None else cache
+    boards, kits = listas["motherboard"], listas["ram"]
+    drives, cases, coolers, psus = listas["storage"], listas["case"], listas["cooler"], listas["psu"]
     ram_gb = max(uc.ram_gb, needs.min_ram_gb or 0)
-    storage = _storage_for(drives, max(uc.storage_gb, needs.min_storage_gb or 0))
+    if "storage" not in cache:
+        cache["storage"] = _storage_for(drives, max(uc.storage_gb, needs.min_storage_gb or 0))
+    storage = cache["storage"]
     best: Build | None = None
     for board in _boards_for(cpu, boards, needs):
-        ram = _ram_for(board, kits, ram_gb)
+        clave_ram = ("ram", board.product_id, board.name)
+        if clave_ram not in cache:
+            cache[clave_ram] = _ram_for(board, kits, ram_gb)
+        ram = cache[clave_ram]
         if ram is None or storage is None:
             continue
         for case in cases:
@@ -209,9 +227,15 @@ def _complete(cpu: Part, gpu: Part | None, catalog: list[Part], needs: Needs, uc
     return best
 
 
-def _search(catalog: list[Part], needs: Needs, budget: int) -> tuple[Build | None, float, Build | None]:
-    """(mejor equipo dentro del presupuesto, su puntaje, equipo más barato posible)."""
+def _search(catalog: list[Part], needs: Needs, budget: int, memo: dict | None = None) -> tuple[Build | None, float, Build | None]:
+    """(mejor equipo dentro del presupuesto, su puntaje, equipo más barato posible).
+
+    ``memo`` guarda el equipo compatible armado para cada par procesador-tarjeta (no depende del presupuesto), así
+    la búsqueda principal y sus alternativas no repiten el trabajo."""
     uc = USE_CASES[needs.use_case]
+    listas = _listas(catalog)
+    memo = {} if memo is None else memo
+    cache = memo.setdefault("__piezas__", {})
     cpus = [c for c in _priced(catalog, "cpu") if not needs.cpu_brand or c.brand == needs.cpu_brand]
     gpus: list[Part | None] = [g for g in _priced(catalog, "gpu") if not needs.gpu_brand or g.get("chip") == needs.gpu_brand]
     if not uc.needs_gpu:
@@ -221,8 +245,12 @@ def _search(catalog: list[Part], needs: Needs, budget: int) -> tuple[Build | Non
         for gpu in gpus:
             if gpu is None and cpu.get("igpu") is False:
                 continue
-            build = _complete(cpu, gpu, catalog, needs, uc)
-            if build is None or not check_build(build).compatible:
+            clave = (cpu.product_id, cpu.name, gpu.product_id if gpu else None, gpu.name if gpu else None)
+            if clave not in memo:
+                armado = _complete(cpu, gpu, catalog, needs, uc, listas, cache)
+                memo[clave] = armado if armado is not None and check_build(armado).compatible else None
+            build = memo[clave]
+            if build is None:
                 continue
             if cheapest is None or build.total_clp < cheapest.total_clp:
                 cheapest = build
@@ -280,13 +308,14 @@ def reasons_for(build: Build, needs: Needs) -> dict[str, str]:
 
 def recommend(catalog: list[Part], needs: Needs) -> Recommendation:
     needs = needs.normalized()
-    best, score, cheapest = _search(catalog, needs, needs.budget_clp)
+    memo: dict = {}
+    best, score, cheapest = _search(catalog, needs, needs.budget_clp, memo)
     within = best is not None
     build = _polish(best, catalog, needs) if best is not None else (cheapest or Build())
     score = performance_score(build, needs.use_case) if build.parts else 0.0
     rec = Recommendation(needs, build, check_build(build), score, within, reasons_for(build, needs))
     for key, factor in (("mas_barato", 0.8), ("mejor", 1.25)):
-        alt, alt_score, _ = _search(catalog, needs, int(needs.budget_clp * factor))
+        alt, alt_score, _ = _search(catalog, needs, int(needs.budget_clp * factor), memo)
         if alt is not None and alt.total_clp != build.total_clp:
             rec.alternatives[key] = {
                 "budget_clp": int(needs.budget_clp * factor),

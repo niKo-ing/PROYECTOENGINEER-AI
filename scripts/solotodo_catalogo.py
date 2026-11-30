@@ -45,25 +45,25 @@ CATEGORIAS = {"cpu": 3, "motherboard": 5, "ram": 7, "gpu": 2, "ssd": 39, "hdd": 
 def grupo(tipo: str, pc: dict, specs: dict) -> tuple | None:
     """Grupo de variedad y cuántos productos se aceptan por grupo; None = fuera del catálogo."""
     if tipo == "cpu":
-        return (pc["socket"], pc["igpu"]), 4  # con y sin gráficos integrados (oficina sin tarjeta de video)
+        return (pc["socket"], pc["igpu"]), 8  # con y sin gráficos integrados (oficina sin tarjeta de video)
     if tipo == "motherboard":
-        return (pc["socket"], pc["memory_type"], pc["form_factor"]), 2
+        return (pc["socket"], pc["memory_type"], pc["form_factor"]), 4
     if tipo == "ram":
-        return ((pc["memory_type"], pc["capacity_gb"], pc["modules"]), 2) if pc["capacity_gb"] in (8, 16, 32, 64) else None
+        return ((pc["memory_type"], pc["capacity_gb"], pc["modules"]), 4) if pc["capacity_gb"] in (8, 16, 32, 64) else None
     if tipo == "gpu":
-        return (specs.get("gpu_name"),), 1
+        return (specs.get("gpu_name"),), 2
     if tipo == "ssd":
-        return ((pc["interface"], pc["form"], pc["capacity_gb"]), 1) if 240 <= pc["capacity_gb"] <= 4000 else None
+        return ((pc["interface"], pc["form"], pc["capacity_gb"]), 3) if 240 <= pc["capacity_gb"] <= 4000 else None
     if tipo == "hdd":
-        return ((pc["capacity_gb"],), 1) if pc["capacity_gb"] in (1000, 2000, 4000) else None
+        return ((pc["capacity_gb"],), 2) if pc["capacity_gb"] in (1000, 2000, 4000, 6000, 8000) else None
     if tipo == "psu":
-        return ((pc["form_factor"], round(pc["watts"] / 100) * 100), 2) if 450 <= pc["watts"] <= 1200 else None
+        return ((pc["form_factor"], round(pc["watts"] / 100) * 100), 4) if 450 <= pc["watts"] <= 1200 else None
     if tipo == "case":
-        return (pc["form_factors"][0],), 5
+        return (pc["form_factors"][0],), 12
     if tipo == "cooler":
         if pc["type"] == "liquida":
-            return ("liquida", pc["radiator_mm"]), 2
-        return ("aire", 0 if pc["height_mm"] < 80 else 1 if pc["height_mm"] < 150 else 2), 3
+            return ("liquida", pc["radiator_mm"]), 4
+        return ("aire", 0 if pc["height_mm"] < 80 else 1 if pc["height_mm"] < 150 else 2), 6
     return None
 
 

@@ -60,7 +60,7 @@ Cree una cuenta en `/register`. Sin `ADMIN_EMAILS` y con `APP_ENV` distinto de `
 ## Precios de tiendas e imágenes (SoloTodo)
 
 En producción (`PC_CATALOGO=solotodo`, lo fija el despliegue en AWS) el armador usa **solo productos que hoy se venden
-nuevos en tiendas chilenas**: unas 200 piezas tomadas de la API pública de SoloTodo (`publicapi.solotodo.com`, JSON; no
+nuevos en tiendas chilenas**: unas 380 piezas tomadas de la API pública de SoloTodo (`publicapi.solotodo.com`, JSON; no
 se raspa HTML), con su ficha técnica, su foto y las ofertas de cada tienda (PC Factory, Winpy, MyShop, Infor-Ingen…).
 No hay precios inventados.
 
