@@ -1,12 +1,47 @@
-# TodoBarato AI: agente con Gemini para armar computadores compatibles
+<!-- Notas internas (no salen en el PDF): lo técnico y los datos salen del repositorio y de evals/resultados/. Los
+espacios [EQUIPO] los exige la pauta sin apoyo de IA: justificaciones, conclusiones y reflexiones individuales. Antes de
+exportar el PDF final, completen la fecha de entrega en la portada y borren todos los [EQUIPO]. -->
 
-**ISY0101 · Ingeniería de Soluciones con IA · Evaluación Final Transversal**
-Equipo: Nicolás Estefanía y Ariel Espinoza · Docente: [NOMBRE DEL DOCENTE] · Fecha: [FECHA]
-Repositorio: <https://github.com/niKo-ing/PROYECTOENGINEER-AI> · Código en Colab: `notebooks/EFT_ISY0101.ipynb`
+<div class="portada">
+<p class="inst">Duoc UC</p>
+<h1>TodoBarato AI: agente con Gemini para armar computadores compatibles</h1>
+<p class="sub">Informe del encargo · Evaluación Final Transversal</p>
+<p><strong>ISY0101 · Ingeniería de Soluciones con Inteligencia Artificial</strong></p>
+<p>Integrantes: Nicolás Estefanía y Ariel Espinoza</p>
+<p>Docente: Francisco Andrés Macaya Matas</p>
+<p>Fecha de entrega: [FECHA DE ENTREGA]</p>
+<p>Repositorio: <a href="https://github.com/niKo-ing/PROYECTOENGINEER-AI">github.com/niKo-ing/PROYECTOENGINEER-AI</a></p>
+<p>Código: notebook de Colab entregado con este informe (<code>EFT_ISY0101_Colab.ipynb</code>; en el repositorio,
+<code>notebooks/EFT_ISY0101.ipynb</code>)</p>
+</div>
 
-> **Borrador.** Lo técnico y los datos salen del repositorio y de `evals/resultados/`. Las secciones **[EQUIPO]** las
-> exige la pauta sin apoyo de IA: justificaciones propias, conclusiones y reflexiones individuales. La pauta pide el
-> informe en PDF y el código en Jupyter/Colab.
+[TOC]
+
+## Introducción
+
+<!-- Introducción redactada con Claude Code: declárenlo en «Declaración de uso de IA» o reescríbanla con sus palabras. -->
+
+Este informe presenta la versión final de TodoBarato AI, el proyecto desarrollado en pareja durante el semestre en
+ISY0101. El caso es el de un comparador de precios de tecnología en Chile que quiere sumar un asesor capaz de armar y
+revisar computadores compatibles a partir de pedidos escritos en lenguaje cotidiano.
+
+La solución tiene cinco piezas:
+
+* un asistente de armado y un agente construido con LangGraph, ambos con Gemini;
+* un motor de reglas que decide la compatibilidad física;
+* recuperación de información desde guías propias, el catálogo de precios y la web;
+* trazas y métricas para medir su comportamiento;
+* protecciones de seguridad y privacidad.
+
+El documento sigue el orden de la pauta:
+
+1. análisis del caso;
+2. diseño de la solución con LLM y RAG;
+3. desarrollo del agente;
+4. observabilidad, trazabilidad y seguridad.
+
+Cierra con las conclusiones y las reflexiones individuales, la declaración de uso de IA y las referencias. El código
+se entrega en un notebook de Colab ejecutado, que reproduce cada componente y sus mediciones.
 
 ## 1. Análisis del caso organizacional (IE4, IE8)
 
@@ -28,7 +63,7 @@ tiendas chilenas; el caso es agregar un asesor que arme y revise equipos sin equ
 la cuota del plan gratuito de Gemini es limitada (Google, s. f.) y la Ley N.° 21.719 (2024) eleva las exigencias sobre
 datos personales.
 
-[EQUIPO: amplíen con su lectura del caso y de los usuarios objetivo.]
+[EQUIPO, sin IA: amplíen con su lectura del caso y de los usuarios objetivo.]
 
 ## 2. Diseño de la solución basada en LLM y RAG
 
@@ -115,7 +150,8 @@ flowchart TB
 | Respaldo por reglas si Gemini falla | Mostrar un error | Con cuota agotada (429), el usuario igual recibe su armado |
 | Cuentas propias (scrypt + JWT); base SQLite en local y Postgres en AWS (RDS, o Supabase con `DATABASE_URL`) | Supabase Auth como único proveedor | El plan gratis de Supabase pausó el proyecto por inactividad y la app dejó de iniciar sesión; con cuentas propias el inicio de sesión no depende de un servicio externo. El laboratorio de AWS borra la cuenta al cerrar cada sesión (`EP3_ITY1102/evidencia/limpieza-laboratorio.txt`), así que los datos que deben durar van a un Postgres fuera del laboratorio |
 
-[EQUIPO: justifiquen con sus palabras por qué estas decisiones responden al caso y qué limitaciones aceptan.]
+[EQUIPO, sin IA: reescriban la tabla con sus palabras (hoy es un borrador hecho con IA) y expliquen por qué estas
+decisiones responden al caso y qué limitaciones aceptan.]
 
 ## 3. Desarrollo del agente funcional
 
@@ -321,7 +357,7 @@ conviene un conjunto nuevo escrito por el equipo y corrido con 3 repeticiones.
 6. **tolerancia en la cita del desempate (implementada):** sin daño en `prueba-4`, y en la regresión recuperó R10 de
    `prueba-3`; como ese caso la motivó, falta uno nuevo en que Gemini copie mal su cita para demostrar que ayuda.
 
-[EQUIPO: prioricen estas mejoras y justifiquen el orden.]
+[EQUIPO, sin IA: prioricen estas mejoras y justifiquen el orden.]
 
 ### 4.3 Seguridad y uso responsable (IE11)
 
@@ -342,22 +378,26 @@ conviene un conjunto nuevo escrito por el equipo y corrido con 3 repeticiones.
   * panel de observabilidad solo para administradores.
 * **Transparencia:** aviso de que Gemini procesa el texto, de que los precios son referenciales y de qué se registra.
 
-[EQUIPO: reflexión ética sobre riesgos y dilemas: sesgo hacia ciertas tiendas, dependencia de un proveedor, qué pasa si
+[EQUIPO, sin IA: reflexión ética sobre riesgos y dilemas: sesgo hacia ciertas tiendas, dependencia de un proveedor, qué pasa si
 el usuario confía ciegamente.]
 
-## 5. Conclusiones **[EQUIPO]**
+## 5. Conclusiones
 
-[Sin IA.]
+[EQUIPO, sin IA: conclusiones del equipo.]
 
-### Reflexión individual: Nicolás Estefanía **[sin IA]**
+### Reflexión individual: Nicolás Estefanía
 
-### Reflexión individual: Ariel Espinoza **[sin IA]**
+[EQUIPO, sin IA: qué aprendió Nicolás y cuál fue su aporte al proyecto.]
+
+### Reflexión individual: Ariel Espinoza
+
+[EQUIPO, sin IA: qué aprendió Ariel y cuál fue su aporte al proyecto.]
 
 ## Declaración de uso de IA
 
-[Completen con lo que realmente usaron. Por ejemplo: «Usamos Claude Code (Anthropic, 2026) como asistente de programación
+[EQUIPO: completen con lo que realmente usaron. Por ejemplo: «Usamos Claude Code (Anthropic, 2026) como asistente de programación
 para el agente, el asistente de armado, la instrumentación, el panel, los scripts de evaluación y el notebook, y para un
-primer borrador de las secciones técnicas, que revisamos y validamos con las mediciones. Las justificaciones, las
+primer borrador de la introducción y de las secciones técnicas, que revisamos y validamos con las mediciones. Las justificaciones, las
 conclusiones y las reflexiones son nuestras. Gemini es parte de la solución evaluada.» Citen según
 <https://bibliotecas.duoc.cl/ia>.]
 

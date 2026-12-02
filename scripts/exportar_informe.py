@@ -31,6 +31,13 @@ tr { page-break-inside: avoid } code { font: 9pt 'DejaVu Sans Mono', monospace; 
 img { max-width: 100%; } blockquote { margin: 6pt 0; padding: 2pt 10pt; border-left: 3px solid #c9a227; background: #fbf7e8 }
 .ref { padding-left: 1.27cm; text-indent: -1.27cm }
 .mermaid { text-align: center; margin: 8pt 0; page-break-inside: avoid } .mermaid svg { max-height: 115mm }
+@page { @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #666 } }
+@page :first { @bottom-right { content: none } }
+.portada { text-align: center; padding-top: 4.5cm; break-after: page } .portada p { margin: 3pt 0 }
+.portada .inst { text-transform: uppercase; letter-spacing: 1pt; color: #555; margin-bottom: 3cm }
+.portada h1 { font-size: 22pt; line-height: 1.25; margin: 0 0 12pt } .portada .sub { font-size: 13pt; margin-bottom: 3.5cm }
+.toc { break-after: page } .toc .toctitle { display: block; font-size: 13.5pt; font-weight: bold; margin: 0 0 8pt }
+.toc ul { list-style: none; padding-left: 0 } .toc ul ul { padding-left: 16pt } .toc li { margin: 3pt 0 } .toc a { color: #111; text-decoration: none }
 """
 
 
@@ -38,12 +45,15 @@ def a_html(md_path: Path) -> str:
     texto = re.sub(r"<!--.*?-->", "", md_path.read_text(), flags=re.S)
     # Los bloques ```mermaid pasan como <div class="mermaid"> para que Mermaid los dibuje.
     texto = re.sub(r"```mermaid\n(.*?)```", lambda m: f'<div class="mermaid">\n{html.escape(m.group(1))}</div>', texto, flags=re.S)
-    cuerpo = markdown.markdown(texto, extensions=["tables", "fenced_code", "sane_lists", "md_in_html"])
+    # «toc» da un id a cada título y cambia la marca [TOC] por el índice (secciones y subsecciones).
+    cuerpo = markdown.markdown(texto, extensions=["tables", "fenced_code", "sane_lists", "md_in_html", "toc"],
+                               extension_configs={"toc": {"toc_depth": "2-3", "title": "Índice"}})
     # APA 7: la lista de referencias va con sangría francesa.
-    if "<h2>Referencias</h2>" in cuerpo:
-        antes, despues = cuerpo.split("<h2>Referencias</h2>", 1)
+    encabezado = re.search(r"<h2[^>]*>Referencias</h2>", cuerpo)
+    if encabezado:
+        antes, despues = cuerpo[: encabezado.end()], cuerpo[encabezado.end():]
         seccion, _, resto = despues.partition("<h2")
-        cuerpo = antes + "<h2>Referencias</h2>" + seccion.replace("<p>", '<p class="ref">') + (_ + resto if _ else "")
+        cuerpo = antes + seccion.replace("<p>", '<p class="ref">') + (_ + resto if _ else "")
     titulo = html.escape(md_path.stem)
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{titulo}</title>
 <base href="{md_path.parent.resolve().as_uri()}/"><style>{ESTILO}</style>
