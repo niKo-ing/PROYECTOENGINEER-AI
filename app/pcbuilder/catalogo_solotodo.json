@@ -34,11 +34,11 @@
  {
   "slot": "case",
   "tipo": "case",
-  "solotodo_id": 277351,
-  "name": "Antec FLUX PRO BK (0-761345-10154-7)",
+  "solotodo_id": 361363,
+  "name": "Antec C8 White (0-761345-10021-2)",
   "brand": "Antec",
-  "model": "FLUX PRO BK (0-761345-10154-7)",
-  "imagen": "https://media.solotodo.com/media/products/2039476",
+  "model": "C8 White (0-761345-10021-2)",
+  "imagen": "https://media.solotodo.com/media/products/2587982_picture_1762939134.png",
   "pc": {
    "form_factors": [
     "E-ATX",
@@ -46,42 +46,81 @@
     "mATX",
     "ITX"
    ],
-   "max_gpu_mm": 455,
-   "max_cooler_mm": 190,
+   "max_gpu_mm": 440,
+   "max_cooler_mm": 175,
    "psu_form_factors": [
     "ATX"
    ],
    "radiators_mm": [
-    140,
-    280,
-    420
+    120,
+    240,
+    360
    ]
   },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 229900
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 118500
  },
  {
   "slot": "case",
   "tipo": "case",
-  "solotodo_id": 364714,
-  "name": "Antec ST10M (0-761345-10235-3)",
+  "solotodo_id": 425417,
+  "name": "Antec FLUX SE (0-761345-10177-6)",
   "brand": "Antec",
-  "model": "ST10M (0-761345-10235-3)",
-  "imagen": "https://media.solotodo.com/media/products/2603756_picture_1764852057.png",
+  "model": "FLUX SE (0-761345-10177-6)",
+  "imagen": "https://media.solotodo.com/media/products/2387668",
   "pc": {
    "form_factors": [
+    "E-ATX",
+    "ATX",
     "mATX",
     "ITX"
    ],
-   "max_gpu_mm": 265,
-   "max_cooler_mm": 150,
+   "max_gpu_mm": 408,
+   "max_cooler_mm": 180,
    "psu_form_factors": [
     "ATX"
    ],
-   "radiators_mm": []
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360,
+    420
+   ]
   },
-  "ofertas_al_generar": 5,
-  "precio_al_generar": 15900
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 135080
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 425415,
+  "name": "Antec P30 AIR (0-761345-10256-8)",
+  "brand": "Antec",
+  "model": "P30 AIR (0-761345-10256-8)",
+  "imagen": "https://media.solotodo.com/media/products/2387661",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 405,
+   "max_cooler_mm": 175,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 84990
  },
  {
   "slot": "case",
@@ -108,6 +147,89 @@
  {
   "slot": "case",
   "tipo": "case",
+  "solotodo_id": 408184,
+  "name": "Antec VCX10M ARGB BK (0-761345-102216)",
+  "brand": "Antec",
+  "model": "VCX10M ARGB BK (0-761345-102216)",
+  "imagen": "https://media.solotodo.com/media/products/2832376_picture_1790185533.jpeg",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 260,
+   "max_cooler_mm": 165,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240
+   ]
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 29900
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 387325,
+  "name": "Cooler Master Elite 490 - Black (E490-KHNN-S00)",
+  "brand": "Cooler Master",
+  "model": "Elite 490 - Black (E490-KHNN-S00)",
+  "imagen": "https://media.solotodo.com/media/products/2731461_picture_1776095215.webp",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 425,
+   "max_cooler_mm": 170,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 11,
+  "precio_al_generar": 56900
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 360215,
+  "name": "Cooler Master Elite 681 - White (E681-WHNN-S00)",
+  "brand": "Cooler Master",
+  "model": "Elite 681 - White (E681-WHNN-S00)",
+  "imagen": "https://media.solotodo.com/media/products/2580363_picture_1761592771.webp",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 410,
+   "max_cooler_mm": 160,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240,
+    360
+   ]
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 63500
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
   "solotodo_id": 412156,
   "name": "Cooler Master MasterBox Q300L V3 - Black (Q300LV3-KGNN-S01)",
   "brand": "Cooler Master",
@@ -129,7 +251,38 @@
    ]
   },
   "ofertas_al_generar": 6,
-  "precio_al_generar": 48290
+  "precio_al_generar": 49256
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 376561,
+  "name": "Cooler Master QUBE 540 - Moonstone (Q540-LGNN-S00)",
+  "brand": "Cooler Master",
+  "model": "QUBE 540 - Moonstone (Q540-LGNN-S00)",
+  "imagen": "https://media.solotodo.com/media/products/2673386_picture_1769438080.webp",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 415,
+   "max_cooler_mm": 172,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 62320
  },
  {
   "slot": "case",
@@ -163,6 +316,62 @@
  {
   "slot": "case",
   "tipo": "case",
+  "solotodo_id": 277563,
+  "name": "Cougar Airface Pure RGB (382GA50.0001)",
+  "brand": "Cougar",
+  "model": "Airface Pure RGB (382GA50.0001)",
+  "imagen": "https://media.solotodo.com/media/products/2093441_picture_1749564079.png",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 320,
+   "max_cooler_mm": 175,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    140,
+    280,
+    420
+   ]
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 39500
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 278666,
+  "name": "Cougar Airface Pure RGB - White (382GA50.0002)",
+  "brand": "Cougar",
+  "model": "Airface Pure RGB - White (382GA50.0002)",
+  "imagen": "https://media.solotodo.com/media/products/2101232_picture_1751362621.png",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 320,
+   "max_cooler_mm": 175,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    140,
+    280,
+    420
+   ]
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 33990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
   "solotodo_id": 378362,
   "name": "Cougar CFV235 - Negro (382DA40.0001)",
   "brand": "Cougar",
@@ -185,8 +394,67 @@
     360
    ]
   },
-  "ofertas_al_generar": 6,
-  "precio_al_generar": 99890
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 91990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 210831,
+  "name": "Cougar Duoface Pro RGB - Black (385AD10.0001)",
+  "brand": "Cougar",
+  "model": "Duoface Pro RGB - Black (385AD10.0001)",
+  "imagen": "https://media.solotodo.com/media/products/1771309_picture_1686847214.png",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 390,
+   "max_cooler_mm": 190,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 73990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 221557,
+  "name": "Cougar Duoface RGB - White (385ZD10.0003)",
+  "brand": "Cougar",
+  "model": "Duoface RGB - White (385ZD10.0003)",
+  "imagen": "https://media.solotodo.com/media/products/1827847_picture_1697210990.jpg",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 330,
+   "max_cooler_mm": 190,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    140,
+    280
+   ]
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 39990
  },
  {
   "slot": "case",
@@ -213,8 +481,148 @@
     360
    ]
   },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 75990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 277562,
+  "name": "Cougar MX110 RGB (382BD20.0001)",
+  "brand": "Cougar",
+  "model": "MX110 RGB (382BD20.0001)",
+  "imagen": "https://media.solotodo.com/media/products/2093426_picture_1749563267.png",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 305,
+   "max_cooler_mm": 158,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240,
+    360
+   ]
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 34990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 399515,
+  "name": "Cougar MX230 RGB - Black (382PC80.0001)",
+  "brand": "Cougar",
+  "model": "MX230 RGB - Black (382PC80.0001)",
+  "imagen": "https://media.solotodo.com/media/products/2796773_picture_1784637405.png",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 400,
+   "max_cooler_mm": 170,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240,
+    360
+   ]
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 54990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 257782,
+  "name": "Cougar Uniface - White (385C780.0006)",
+  "brand": "Cougar",
+  "model": "Uniface - White (385C780.0006)",
+  "imagen": "https://media.solotodo.com/media/products/1979176_picture_1731561868.jpg",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 400,
+   "max_cooler_mm": 180,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360,
+    420
+   ]
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 34990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 399521,
+  "name": "EsGaming HA06",
+  "brand": "EsGaming",
+  "model": "HA06",
+  "imagen": "https://media.solotodo.com/media/products/2796852_picture_1784641012.png",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 290,
+   "max_cooler_mm": 155,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240,
+    360
+   ]
+  },
   "ofertas_al_generar": 4,
-  "precio_al_generar": 73990
+  "precio_al_generar": 32834
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 386808,
+  "name": "EsGaming Rebel - Black",
+  "brand": "EsGaming",
+  "model": "Rebel - Black",
+  "imagen": "https://media.solotodo.com/media/products/2729137_picture_1775734782.webp",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 320,
+   "max_cooler_mm": 155,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": []
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 53190
  },
  {
   "slot": "case",
@@ -247,30 +655,28 @@
  {
   "slot": "case",
   "tipo": "case",
-  "solotodo_id": 380532,
-  "name": "Exodia Sky Plus - White",
+  "solotodo_id": 380578,
+  "name": "Exodia ExoPlus - Black",
   "brand": "Exodia",
-  "model": "Sky Plus - White",
-  "imagen": "https://media.solotodo.com/media/products/2694292_picture_1770376200.png",
+  "model": "ExoPlus - Black",
+  "imagen": "https://media.solotodo.com/media/products/2694657_picture_1770381324.jpg",
   "pc": {
    "form_factors": [
-    "ATX",
     "mATX",
     "ITX"
    ],
-   "max_gpu_mm": 400,
+   "max_gpu_mm": 360,
    "max_cooler_mm": 160,
    "psu_form_factors": [
     "ATX"
    ],
    "radiators_mm": [
     120,
-    240,
-    360
+    240
    ]
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 58990
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 39500
  },
  {
   "slot": "case",
@@ -297,8 +703,65 @@
     280
    ]
   },
-  "ofertas_al_generar": 7,
+  "ofertas_al_generar": 5,
   "precio_al_generar": 29990
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 229059,
+  "name": "Gamemax Infinity Mini White",
+  "brand": "Gamemax",
+  "model": "Infinity Mini White",
+  "imagen": "https://media.solotodo.com/media/products/1860700_picture_1707216879.png",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 330,
+   "max_cooler_mm": 155,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280
+   ]
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 29792
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 216629,
+  "name": "Gamemax Siege BK",
+  "brand": "Gamemax",
+  "model": "Siege BK",
+  "imagen": "https://media.solotodo.com/media/products/1807683_picture_1692885048.png",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 410,
+   "max_cooler_mm": 165,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240,
+    360
+   ]
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 50900
  },
  {
   "slot": "case",
@@ -326,7 +789,7 @@
     360
    ]
   },
-  "ofertas_al_generar": 5,
+  "ofertas_al_generar": 4,
   "precio_al_generar": 27500
  },
  {
@@ -378,7 +841,7 @@
    ]
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 26900
+  "precio_al_generar": 23900
  },
  {
   "slot": "case",
@@ -412,19 +875,76 @@
  {
   "slot": "case",
   "tipo": "case",
-  "solotodo_id": 276676,
-  "name": "MSI MAG FORGE 321R AIRFLOW",
-  "brand": "MSI",
-  "model": "MAG FORGE 321R AIRFLOW",
-  "imagen": "https://media.solotodo.com/media/products/2089933_picture_1748504136.png",
+  "solotodo_id": 262547,
+  "name": "Hyte Y70 Touch Infinite - Red / Black (CS-HYTE-Y70TI-RB)",
+  "brand": "Hyte",
+  "model": "Y70 Touch Infinite - Red / Black (CS-HYTE-Y70TI-RB)",
+  "imagen": "https://media.solotodo.com/media/products/1946999_picture_1724218190.jpg",
+  "pc": {
+   "form_factors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 422,
+   "max_cooler_mm": 180,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 494000
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 358849,
+  "name": "Kronos Glazex - Black (KR-GZ-NG-3)",
+  "brand": "Kronos",
+  "model": "Glazex - Black (KR-GZ-NG-3)",
+  "imagen": "https://media.solotodo.com/media/products/2572428_picture_1760465605.webp",
   "pc": {
    "form_factors": [
     "ATX",
     "mATX",
     "ITX"
    ],
-   "max_gpu_mm": 390,
-   "max_cooler_mm": 160,
+   "max_gpu_mm": 330,
+   "max_cooler_mm": 115,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240
+   ]
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 38091
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 279199,
+  "name": "Lian Li A3-mATX - White Wood Edition",
+  "brand": "Lian Li",
+  "model": "A3-mATX - White Wood Edition",
+  "imagen": "https://media.solotodo.com/media/products/2104721_picture_1752063215.jpg",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 415,
+   "max_cooler_mm": 165,
    "psu_form_factors": [
     "ATX"
    ],
@@ -435,25 +955,24 @@
    ]
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 49990
+  "precio_al_generar": 109900
  },
  {
   "slot": "case",
   "tipo": "case",
-  "solotodo_id": 406360,
-  "name": "MSI MEG Maestro 900R",
+  "solotodo_id": 389550,
+  "name": "MSI MAG PANO 130R PZ - Black",
   "brand": "MSI",
-  "model": "MEG Maestro 900R",
-  "imagen": "https://media.solotodo.com/media/products/2825870_picture_1789131671.webp",
+  "model": "MAG PANO 130R PZ - Black",
+  "imagen": "https://media.solotodo.com/media/products/2741256_picture_1777029545.png",
   "pc": {
    "form_factors": [
-    "E-ATX",
     "ATX",
     "mATX",
     "ITX"
    ],
-   "max_gpu_mm": 440,
-   "max_cooler_mm": 170,
+   "max_gpu_mm": 400,
+   "max_cooler_mm": 165,
    "psu_form_factors": [
     "ATX"
    ],
@@ -462,12 +981,117 @@
     140,
     240,
     280,
-    360,
-    420
+    360
    ]
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 699900
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 72900
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 418450,
+  "name": "MSI MAG PANO M110R - Black",
+  "brand": "MSI",
+  "model": "MAG PANO M110R - Black",
+  "imagen": "https://media.solotodo.com/media/products/2370317.jpg",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 410,
+   "max_cooler_mm": 165,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 9,
+  "precio_al_generar": 65900
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 418445,
+  "name": "MSI PRO FORGE M050A",
+  "brand": "MSI",
+  "model": "PRO FORGE M050A",
+  "imagen": "https://media.solotodo.com/media/products/2370277.jpg",
+  "pc": {
+   "form_factors": [
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 300,
+   "max_cooler_mm": 160,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    140,
+    240,
+    280,
+    360
+   ]
+  },
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 34900
+ },
+ {
+  "slot": "case",
+  "tipo": "case",
+  "solotodo_id": 265801,
+  "name": "XPG Valor Air Plus - Black (VALORAIRPLUSMTA-BKCWW)",
+  "brand": "XPG",
+  "model": "Valor Air Plus - Black (VALORAIRPLUSMTA-BKCWW)",
+  "imagen": "https://media.solotodo.com/media/products/2018130_picture_1743228069.png",
+  "pc": {
+   "form_factors": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "max_gpu_mm": 340,
+   "max_cooler_mm": 160,
+   "psu_form_factors": [
+    "ATX"
+   ],
+   "radiators_mm": [
+    120,
+    240,
+    360
+   ]
+  },
+  "ofertas_al_generar": 9,
+  "precio_al_generar": 51890
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 129564,
+  "name": "AMD Wraith Spire (No RGB)",
+  "brand": "AMD",
+  "model": "Wraith Spire (No RGB)",
+  "imagen": "https://media.solotodo.com/media/products/1526637_picture_1642168397.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5"
+   ],
+   "height_mm": 60,
+   "tdp_rating_w": 65
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 17990
  },
  {
   "slot": "cooler",
@@ -486,16 +1110,16 @@
    "tdp_rating_w": 65
   },
   "ofertas_al_generar": 11,
-  "precio_al_generar": 9490
+  "precio_al_generar": 9300
  },
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 368757,
-  "name": "ASUS ROG Ryuo IV SLC 360 ARGB",
+  "solotodo_id": 265633,
+  "name": "ASUS ROG Ryujin III 360 ARGB Extreme",
   "brand": "ASUS",
-  "model": "ROG Ryuo IV SLC 360 ARGB",
-  "imagen": "https://media.solotodo.com/media/products/2623203_picture_1768846050.webp",
+  "model": "ROG Ryujin III 360 ARGB Extreme",
+  "imagen": "https://media.solotodo.com/media/products/2017027_picture_1739213402.png",
   "pc": {
    "type": "liquida",
    "sockets": [
@@ -507,17 +1131,17 @@
    "radiator_mm": 360,
    "tdp_rating_w": 350
   },
-  "ofertas_al_generar": 11,
-  "precio_al_generar": 349900
+  "ofertas_al_generar": 21,
+  "precio_al_generar": 240900
  },
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 177276,
-  "name": "ASUS ROG STRIX LC II 280 ARGB",
-  "brand": "ASUS",
-  "model": "ROG STRIX LC II 280 ARGB",
-  "imagen": "https://media.solotodo.com/media/products/1717431_picture_1675589092.jpg",
+  "solotodo_id": 255400,
+  "name": "Arctic Liquid Freezer III 280 A-RGB - White (ACFRE00151A)",
+  "brand": "Arctic",
+  "model": "Liquid Freezer III 280 A-RGB - White (ACFRE00151A)",
+  "imagen": "https://media.solotodo.com/media/products/1963764_picture_1727539981.jpg",
   "pc": {
    "type": "liquida",
    "sockets": [
@@ -530,28 +1154,7 @@
    "tdp_rating_w": 300
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 179000
- },
- {
-  "slot": "cooler",
-  "tipo": "cooler",
-  "solotodo_id": 386233,
-  "name": "Antec A35 FRGB",
-  "brand": "Antec",
-  "model": "A35 FRGB",
-  "imagen": "https://media.solotodo.com/media/products/2726492_picture_1775563985.jpg",
-  "pc": {
-   "type": "aire",
-   "sockets": [
-    "AM4",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "height_mm": 128,
-   "tdp_rating_w": 150
-  },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 12990
+  "precio_al_generar": 87990
  },
  {
   "slot": "cooler",
@@ -578,6 +1181,94 @@
  {
   "slot": "cooler",
   "tipo": "cooler",
+  "solotodo_id": 354520,
+  "name": "Arctic Liquid Freezer III Pro 280 - Black (ACFRE00179A)",
+  "brand": "Arctic",
+  "model": "Liquid Freezer III Pro 280 - Black (ACFRE00179A)",
+  "imagen": "https://media.solotodo.com/media/products/2544293_picture_1757328609.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 280,
+   "tdp_rating_w": 300
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 71990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 354524,
+  "name": "Arctic Liquid Freezer III Pro 280 A-RGB - Black (ACFRE00183A)",
+  "brand": "Arctic",
+  "model": "Liquid Freezer III Pro 280 A-RGB - Black (ACFRE00183A)",
+  "imagen": "https://media.solotodo.com/media/products/2544341_picture_1757329545.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 280,
+   "tdp_rating_w": 300
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 78990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 354522,
+  "name": "Arctic Liquid Freezer III Pro 360 - Black (ACFRE00180A)",
+  "brand": "Arctic",
+  "model": "Liquid Freezer III Pro 360 - Black (ACFRE00180A)",
+  "imagen": "https://media.solotodo.com/media/products/2544317_picture_1757329087.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 360,
+   "tdp_rating_w": 350
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 97590
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 354521,
+  "name": "Arctic Liquid Freezer III Pro 360 A-RGB - Black (ACFRE00184A)",
+  "brand": "Arctic",
+  "model": "Liquid Freezer III Pro 360 A-RGB - Black (ACFRE00184A)",
+  "imagen": "https://media.solotodo.com/media/products/2544305_picture_1757328927.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 360,
+   "tdp_rating_w": 350
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 103290
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
   "solotodo_id": 354519,
   "name": "Arctic Liquid Freezer III Pro 420 - Black (ACFRE00181A)",
   "brand": "Arctic",
@@ -595,29 +1286,47 @@
    "tdp_rating_w": 350
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 99910
+  "precio_al_generar": 98300
  },
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 406573,
-  "name": "Cooler Master MasterLiquid Core Nex Series 360 - Black",
-  "brand": "Cooler Master",
-  "model": "MasterLiquid Core Nex Series 360 - Black",
-  "imagen": "https://media.solotodo.com/media/products/2826578_picture_1789201315.png",
+  "solotodo_id": 84287,
+  "name": "Azza Blizzard Cooler 120 (LCAZ-120R-ARGB)",
+  "brand": "Azza",
+  "model": "Blizzard Cooler 120 (LCAZ-120R-ARGB)",
+  "imagen": "https://media.solotodo.com/media/products/1207287_picture_1596098273.png",
   "pc": {
    "type": "liquida",
    "sockets": [
     "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
+    "AM5"
    ],
-   "radiator_mm": 360,
-   "tdp_rating_w": 350
+   "radiator_mm": 120,
+   "tdp_rating_w": 200
   },
-  "ofertas_al_generar": 9,
-  "precio_al_generar": 86990
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 49900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 253835,
+  "name": "Coolmoon P22 RGB",
+  "brand": "Coolmoon",
+  "model": "P22 RGB",
+  "imagen": "https://media.solotodo.com/media/products/1951459_picture_1725014618.jpg",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5"
+   ],
+   "height_mm": 130,
+   "tdp_rating_w": 150
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 8491
  },
  {
   "slot": "cooler",
@@ -644,6 +1353,116 @@
  {
   "slot": "cooler",
   "tipo": "cooler",
+  "solotodo_id": 266044,
+  "name": "Corsair iCUE LINK TITAN 240 RX RGB - Black (CW-9061016-WW)",
+  "brand": "Corsair",
+  "model": "iCUE LINK TITAN 240 RX RGB - Black (CW-9061016-WW)",
+  "imagen": "https://media.solotodo.com/media/products/2018678_picture_1739538549.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 240,
+   "tdp_rating_w": 280
+  },
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 53900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 393234,
+  "name": "Corsair iCUE LINK TITAN 240 RX RGB - White (CW-9061020-WW)",
+  "brand": "Corsair",
+  "model": "iCUE LINK TITAN 240 RX RGB - White (CW-9061020-WW)",
+  "imagen": "https://media.solotodo.com/media/products/2764493_picture_1779475760.avif",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 240,
+   "tdp_rating_w": 280
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 49990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 243672,
+  "name": "EVGA CLCx 280 (400-HY-CX28-V1)",
+  "brand": "EVGA",
+  "model": "CLCx 280 (400-HY-CX28-V1)",
+  "imagen": "https://media.solotodo.com/media/products/1913390_picture_1715608570.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 280,
+   "tdp_rating_w": 300
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 227900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 248165,
+  "name": "Enermax Liqmaxflo 420 (ELC-LMF420T-ARGB)",
+  "brand": "Enermax",
+  "model": "Liqmaxflo 420 (ELC-LMF420T-ARGB)",
+  "imagen": "https://media.solotodo.com/media/products/1928042_picture_1719293895.jpg",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 420,
+   "tdp_rating_w": 350
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 99990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 251739,
+  "name": "GameMax Gamma 90 Digital BK",
+  "brand": "GameMax",
+  "model": "Gamma 90 Digital BK",
+  "imagen": "https://media.solotodo.com/media/products/1938995_picture_1722321749.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 132,
+   "tdp_rating_w": 150
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 22900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
   "solotodo_id": 220756,
   "name": "GameMax Iceberg 120 Infinity",
   "brand": "GameMax",
@@ -666,11 +1485,92 @@
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 221501,
-  "name": "GameMax Iceberg 120 Infinity - White",
+  "solotodo_id": 69828,
+  "name": "GameMax Iceberg 120 Rainbow",
   "brand": "GameMax",
-  "model": "Iceberg 120 Infinity - White",
-  "imagen": "https://media.solotodo.com/media/products/1827494_picture_1697147306.png",
+  "model": "Iceberg 120 Rainbow",
+  "imagen": "https://media.solotodo.com/media/products/1027477_picture_1575482377.png",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "AM5"
+   ],
+   "radiator_mm": 120,
+   "tdp_rating_w": 200
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 45500
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 230903,
+  "name": "GameMax Iceburg 120 Black",
+  "brand": "GameMax",
+  "model": "Iceburg 120 Black",
+  "imagen": "https://media.solotodo.com/media/products/1868998_picture_1705873308.jpg",
+  "pc": {
+   "type": "liquida",
+   "sockets": [
+    "AM4",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "radiator_mm": 120,
+   "tdp_rating_w": 200
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 44384
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 393970,
+  "name": "Intel RH1",
+  "brand": "Intel",
+  "model": "RH1",
+  "imagen": "https://media.solotodo.com/media/products/2259765.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 69,
+   "tdp_rating_w": 65
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 19990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 216983,
+  "name": "Intel RM1",
+  "brand": "Intel",
+  "model": "RM1",
+  "imagen": "https://media.solotodo.com/media/products/1809017_picture_1693235848.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 47,
+   "tdp_rating_w": 65
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 24990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 264202,
+  "name": "MSI MAG CORELIQUID A13 360 ARGB",
+  "brand": "MSI",
+  "model": "MAG CORELIQUID A13 360 ARGB",
+  "imagen": "https://media.solotodo.com/media/products/2009533_picture_1736440050.webp",
   "pc": {
    "type": "liquida",
    "sockets": [
@@ -679,11 +1579,11 @@
     "LGA1700",
     "LGA1851"
    ],
-   "radiator_mm": 120,
-   "tdp_rating_w": 200
+   "radiator_mm": 360,
+   "tdp_rating_w": 350
   },
-  "ofertas_al_generar": 5,
-  "precio_al_generar": 41900
+  "ofertas_al_generar": 12,
+  "precio_al_generar": 59990
  },
  {
   "slot": "cooler",
@@ -705,7 +1605,7 @@
    "tdp_rating_w": 280
   },
   "ofertas_al_generar": 20,
-  "precio_al_generar": 39900
+  "precio_al_generar": 35900
  },
  {
   "slot": "cooler",
@@ -726,17 +1626,17 @@
    "height_mm": 152,
    "tdp_rating_w": 200
   },
-  "ofertas_al_generar": 8,
-  "precio_al_generar": 19900
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 19456
  },
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 158446,
-  "name": "Thermalright Assassin X 120 Refined SE ARGB",
-  "brand": "Thermalright",
-  "model": "Assassin X 120 Refined SE ARGB",
-  "imagen": "https://media.solotodo.com/media/products/1683111_picture_1671201747.jpg",
+  "solotodo_id": 354136,
+  "name": "Newgen Vortex Infinity ARGB- White",
+  "brand": "Newgen",
+  "model": "Vortex Infinity ARGB- White",
+  "imagen": "https://media.solotodo.com/media/products/2541965_picture_1756997664.png",
   "pc": {
    "type": "aire",
    "sockets": [
@@ -745,20 +1645,108 @@
     "LGA1700",
     "LGA1851"
    ],
-   "height_mm": 148,
+   "height_mm": 134,
    "tdp_rating_w": 150
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 27000
+  "precio_al_generar": 11900
  },
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 280414,
-  "name": "Thermalright Frozen Warframe 280 ARGB - White",
+  "solotodo_id": 263573,
+  "name": "Noctua NH-L12Sx77",
+  "brand": "Noctua",
+  "model": "NH-L12Sx77",
+  "imagen": "https://media.solotodo.com/media/products/2007274_picture_1735364270.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 77,
+   "tdp_rating_w": 65
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 99000
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 428019,
+  "name": "Ocypus Gamma A20 BK ARGB",
+  "brand": "Ocypus",
+  "model": "Gamma A20 BK ARGB",
+  "imagen": "https://media.solotodo.com/media/products/2883979_picture_1795778832.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 123,
+   "tdp_rating_w": 150
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 10900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 427884,
+  "name": "Ocypus Gamma A40 BK",
+  "brand": "Ocypus",
+  "model": "Gamma A40 BK",
+  "imagen": "https://media.solotodo.com/media/products/2883673_picture_1795718253.png",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 133,
+   "tdp_rating_w": 150
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 15900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 269675,
+  "name": "Thermalright Assassin X 120 R Digital ARGB - Black",
   "brand": "Thermalright",
-  "model": "Frozen Warframe 280 ARGB - White",
-  "imagen": "https://media.solotodo.com/media/products/2113403_picture_1754048787.webp",
+  "model": "Assassin X 120 R Digital ARGB - Black",
+  "imagen": "https://media.solotodo.com/media/products/2044583_picture_1742476618.jpg",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 151,
+   "tdp_rating_w": 200
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 29900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 255257,
+  "name": "Thermalright Frozen Warframe 420 ARGB - Black",
+  "brand": "Thermalright",
+  "model": "Frozen Warframe 420 ARGB - Black",
+  "imagen": "https://media.solotodo.com/media/products/1962286_picture_1727325417.jpg",
   "pc": {
    "type": "liquida",
    "sockets": [
@@ -767,11 +1755,33 @@
     "LGA1700",
     "LGA1851"
    ],
-   "radiator_mm": 280,
-   "tdp_rating_w": 300
+   "radiator_mm": 420,
+   "tdp_rating_w": 350
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 102990
+  "precio_al_generar": 149990
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 270441,
+  "name": "Thermalright Peerless Assassin 120 Digital ARGB - Black",
+  "brand": "Thermalright",
+  "model": "Peerless Assassin 120 Digital ARGB - Black",
+  "imagen": "https://media.solotodo.com/media/products/2052973_picture_1743098478.jpg",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 162,
+   "tdp_rating_w": 200
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 49900
  },
  {
   "slot": "cooler",
@@ -792,28 +1802,52 @@
    "height_mm": 155,
    "tdp_rating_w": 200
   },
-  "ofertas_al_generar": 3,
-  "precio_al_generar": 39950
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 41890
  },
  {
   "slot": "cooler",
   "tipo": "cooler",
-  "solotodo_id": 76574,
-  "name": "Thermaltake UX100 (CL-P064-AL12SW-A)",
-  "brand": "Thermaltake",
-  "model": "UX100 (CL-P064-AL12SW-A)",
-  "imagen": "https://media.solotodo.com/media/products/1103994_picture_1583856854.jpg",
+  "solotodo_id": 167871,
+  "name": "Thermalright Peerless Assassin 120 SE ARGB",
+  "brand": "Thermalright",
+  "model": "Peerless Assassin 120 SE ARGB",
+  "imagen": "https://media.solotodo.com/media/products/1698421_picture_1673583872.jpg",
   "pc": {
    "type": "aire",
    "sockets": [
     "AM4",
-    "AM5"
+    "AM5",
+    "LGA1700",
+    "LGA1851"
    ],
-   "height_mm": 61,
-   "tdp_rating_w": 65
+   "height_mm": 155,
+   "tdp_rating_w": 200
   },
   "ofertas_al_generar": 3,
-  "precio_al_generar": 19590
+  "precio_al_generar": 41900
+ },
+ {
+  "slot": "cooler",
+  "tipo": "cooler",
+  "solotodo_id": 368146,
+  "name": "Thermalright Peerless Assassin 120 SE Extrem",
+  "brand": "Thermalright",
+  "model": "Peerless Assassin 120 SE Extrem",
+  "imagen": "https://media.solotodo.com/media/products/2620916_picture_1767702984.jpg",
+  "pc": {
+   "type": "aire",
+   "sockets": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "height_mm": 154,
+   "tdp_rating_w": 200
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 39990
  },
  {
   "slot": "cooler",
@@ -858,26 +1892,64 @@
   "precio_al_generar": 12990
  },
  {
-  "slot": "cooler",
-  "tipo": "cooler",
-  "solotodo_id": 358049,
-  "name": "be quiet! Pure Rock Pro 3 LX (BK043)",
-  "brand": "be quiet!",
-  "model": "Pure Rock Pro 3 LX (BK043)",
-  "imagen": "https://media.solotodo.com/media/products/2567406_picture_1759847921.jpg",
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 63489,
+  "name": "AMD Ryzen 3 3200G",
+  "brand": "AMD",
+  "model": "Ryzen 3 3200G",
+  "imagen": "https://media.solotodo.com/media/products/956169_picture_1562591863.jpg",
   "pc": {
-   "type": "aire",
-   "sockets": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
+   "socket": "AM4",
+   "cores": 4,
+   "threads": 4,
+   "base_ghz": 3.6,
+   "boost_ghz": 4.0,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": true,
+   "memory_types": [
+    "DDR4"
    ],
-   "height_mm": 155,
-   "tdp_rating_w": 200
+   "max_mem_mts": 2933,
+   "includes_cooler": true,
+   "cpu_score": 16,
+   "gaming_score": 52,
+   "igpu_name": "Radeon Vega 8",
+   "igpu_score": 13
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 39990
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 79900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 254356,
+  "name": "AMD Ryzen 3 5300G",
+  "brand": "AMD",
+  "model": "Ryzen 3 5300G",
+  "imagen": "https://media.solotodo.com/media/products/1956338_picture_1790877043.png",
+  "pc": {
+   "socket": "AM4",
+   "cores": 4,
+   "threads": 8,
+   "base_ghz": 4.0,
+   "boost_ghz": 4.2,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": true,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": true,
+   "cpu_score": 29,
+   "gaming_score": 61,
+   "igpu_name": "Radeon Vega 6",
+   "igpu_score": 5
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 113500
  },
  {
   "slot": "cpu",
@@ -906,8 +1978,8 @@
    "igpu_name": "Radeon RX Vega 11",
    "igpu_score": 5
   },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 99900
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 98500
  },
  {
   "slot": "cpu",
@@ -934,8 +2006,36 @@
    "cpu_score": 45,
    "gaming_score": 64
   },
-  "ofertas_al_generar": 19,
-  "precio_al_generar": 99655
+  "ofertas_al_generar": 16,
+  "precio_al_generar": 104990
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 241308,
+  "name": "AMD Ryzen 5 5600 Tray",
+  "brand": "AMD",
+  "model": "Ryzen 5 5600 Tray",
+  "imagen": "https://media.solotodo.com/media/products/1906388_picture_1713802279.webp",
+  "pc": {
+   "socket": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base_ghz": 3.5,
+   "boost_ghz": 4.4,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": false,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": false,
+   "cpu_score": 49,
+   "gaming_score": 68
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 138990
  },
  {
   "slot": "cpu",
@@ -964,8 +2064,8 @@
    "igpu_name": "Radeon Vega 7",
    "igpu_score": 12
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 230850
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 271890
  },
  {
   "slot": "cpu",
@@ -994,8 +2094,64 @@
    "igpu_name": "Radeon Vega 7",
    "igpu_score": 12
   },
-  "ofertas_al_generar": 4,
+  "ofertas_al_generar": 3,
   "precio_al_generar": 249900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 196151,
+  "name": "AMD Ryzen 5 5600X Tray",
+  "brand": "AMD",
+  "model": "Ryzen 5 5600X Tray",
+  "imagen": "https://media.solotodo.com/media/products/1746923_picture_1680711198.jpg",
+  "pc": {
+   "socket": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base_ghz": 3.7,
+   "boost_ghz": 4.6,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": false,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": true,
+   "cpu_score": 49,
+   "gaming_score": 70
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 129990
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 261032,
+  "name": "AMD Ryzen 5 5600XT",
+  "brand": "AMD",
+  "model": "Ryzen 5 5600XT",
+  "imagen": "https://media.solotodo.com/media/products/1997891_picture_1733202715.png",
+  "pc": {
+   "socket": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base_ghz": 3.8,
+   "boost_ghz": 4.7,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": false,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": true,
+   "cpu_score": 50,
+   "gaming_score": 70
+  },
+  "ofertas_al_generar": 22,
+  "precio_al_generar": 179900
  },
  {
   "slot": "cpu",
@@ -1080,17 +2236,17 @@
    "igpu_name": "RDNA 2",
    "igpu_score": 5
   },
-  "ofertas_al_generar": 17,
-  "precio_al_generar": 216900
+  "ofertas_al_generar": 20,
+  "precio_al_generar": 224990
  },
  {
   "slot": "cpu",
   "tipo": "cpu",
-  "solotodo_id": 268157,
-  "name": "AMD Ryzen 5 8400F Tray",
+  "solotodo_id": 244031,
+  "name": "AMD Ryzen 5 8400F",
   "brand": "AMD",
-  "model": "Ryzen 5 8400F Tray",
-  "imagen": "https://media.solotodo.com/media/products/2031117_picture_1741789695.avif",
+  "model": "Ryzen 5 8400F",
+  "imagen": "https://media.solotodo.com/media/products/1874814_picture_1706850158.jpg",
   "pc": {
    "socket": "AM5",
    "cores": 6,
@@ -1104,12 +2260,42 @@
     "DDR5"
    ],
    "max_mem_mts": 5200,
-   "includes_cooler": false,
+   "includes_cooler": true,
    "cpu_score": 54,
    "gaming_score": 72
   },
-  "ofertas_al_generar": 3,
-  "precio_al_generar": 104970
+  "ofertas_al_generar": 26,
+  "precio_al_generar": 145900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 232386,
+  "name": "AMD Ryzen 5 8600G",
+  "brand": "AMD",
+  "model": "Ryzen 5 8600G",
+  "imagen": "https://media.solotodo.com/media/products/1874814_picture_1706850158.jpg",
+  "pc": {
+   "socket": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base_ghz": 4.3,
+   "boost_ghz": 5.0,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 5200,
+   "includes_cooler": true,
+   "cpu_score": 57,
+   "gaming_score": 78,
+   "igpu_name": "Radeon 760M",
+   "igpu_score": 20
+  },
+  "ofertas_al_generar": 16,
+  "precio_al_generar": 168990
  },
  {
   "slot": "cpu",
@@ -1138,8 +2324,38 @@
    "igpu_name": "Radeon Graphics",
    "igpu_score": 5
   },
-  "ofertas_al_generar": 24,
+  "ofertas_al_generar": 19,
   "precio_al_generar": 219850
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 425737,
+  "name": "AMD Ryzen 5 PRO 5650GE Tray",
+  "brand": "AMD",
+  "model": "Ryzen 5 PRO 5650GE Tray",
+  "imagen": "https://media.solotodo.com/media/products/2877136_picture_1795024462.webp",
+  "pc": {
+   "socket": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base_ghz": 3.4,
+   "boost_ghz": 4.4,
+   "tdp_w": 35,
+   "max_power_w": 47,
+   "igpu": true,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": false,
+   "cpu_score": 40,
+   "gaming_score": 66,
+   "igpu_name": "Radeon Vega 7",
+   "igpu_score": 12
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 178350
  },
  {
   "slot": "cpu",
@@ -1166,8 +2382,8 @@
    "cpu_score": 55,
    "gaming_score": 73
   },
-  "ofertas_al_generar": 16,
-  "precio_al_generar": 160990
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 165900
  },
  {
   "slot": "cpu",
@@ -1196,8 +2412,8 @@
    "igpu_name": "Radeon Vega 8",
    "igpu_score": 13
   },
-  "ofertas_al_generar": 17,
-  "precio_al_generar": 234990
+  "ofertas_al_generar": 15,
+  "precio_al_generar": 239900
  },
  {
   "slot": "cpu",
@@ -1225,7 +2441,35 @@
    "gaming_score": 69
   },
   "ofertas_al_generar": 6,
-  "precio_al_generar": 174980
+  "precio_al_generar": 169980
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 136097,
+  "name": "AMD Ryzen 7 5800X3D",
+  "brand": "AMD",
+  "model": "Ryzen 7 5800X3D",
+  "imagen": "https://media.solotodo.com/media/products/1570382_picture_1672268384.jpg",
+  "pc": {
+   "socket": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base_ghz": 3.4,
+   "boost_ghz": 4.5,
+   "tdp_w": 105,
+   "max_power_w": 142,
+   "igpu": false,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": false,
+   "cpu_score": 63,
+   "gaming_score": 84
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 438000
  },
  {
   "slot": "cpu",
@@ -1252,8 +2496,8 @@
    "cpu_score": 63,
    "gaming_score": 84
   },
-  "ofertas_al_generar": 9,
-  "precio_al_generar": 435900
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 444448
  },
  {
   "slot": "cpu",
@@ -1282,17 +2526,17 @@
    "igpu_name": "RDNA 2",
    "igpu_score": 5
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 349000
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 339980
  },
  {
   "slot": "cpu",
   "tipo": "cpu",
-  "solotodo_id": 276384,
-  "name": "AMD Ryzen 7 8700F Tray",
+  "solotodo_id": 244032,
+  "name": "AMD Ryzen 7 8700F",
   "brand": "AMD",
-  "model": "Ryzen 7 8700F Tray",
-  "imagen": "https://media.solotodo.com/media/products/2087877_picture_1748030135.webp",
+  "model": "Ryzen 7 8700F",
+  "imagen": "https://media.solotodo.com/media/products/1914443_picture_1715838960.jpg",
   "pc": {
    "socket": "AM5",
    "cores": 8,
@@ -1306,12 +2550,72 @@
     "DDR5"
    ],
    "max_mem_mts": 5200,
-   "includes_cooler": false,
+   "includes_cooler": true,
    "cpu_score": 69,
    "gaming_score": 79
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 154970
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 231270
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 232388,
+  "name": "AMD Ryzen 7 8700G",
+  "brand": "AMD",
+  "model": "Ryzen 7 8700G",
+  "imagen": "https://media.solotodo.com/media/products/1874858_picture_1706850523.webp",
+  "pc": {
+   "socket": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base_ghz": 4.2,
+   "boost_ghz": 5.1,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 5200,
+   "includes_cooler": true,
+   "cpu_score": 72,
+   "gaming_score": 79,
+   "igpu_name": "Radeon 780M",
+   "igpu_score": 26
+  },
+  "ofertas_al_generar": 18,
+  "precio_al_generar": 265900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 257167,
+  "name": "AMD Ryzen 7 9700X Tray",
+  "brand": "AMD",
+  "model": "Ryzen 7 9700X Tray",
+  "imagen": "https://media.solotodo.com/media/products/1975106_picture_1730720582.webp",
+  "pc": {
+   "socket": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base_ghz": 3.8,
+   "boost_ghz": 5.5,
+   "tdp_w": 65,
+   "max_power_w": 88,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 5600,
+   "includes_cooler": false,
+   "cpu_score": 84,
+   "gaming_score": 93,
+   "igpu_name": "RDNA 2",
+   "igpu_score": 5
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 283890
  },
  {
   "slot": "cpu",
@@ -1340,8 +2644,98 @@
    "igpu_name": "Radeon Graphics",
    "igpu_score": 5
   },
-  "ofertas_al_generar": 28,
+  "ofertas_al_generar": 23,
   "precio_al_generar": 503405
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 422144,
+  "name": "AMD Ryzen 7 Pro 5750GE",
+  "brand": "AMD",
+  "model": "Ryzen 7 Pro 5750GE",
+  "imagen": "https://media.solotodo.com/media/products/2861505_picture_1794319867.jpeg",
+  "pc": {
+   "socket": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base_ghz": 3.2,
+   "boost_ghz": 4.6,
+   "tdp_w": 35,
+   "max_power_w": 47,
+   "igpu": true,
+   "memory_types": [
+    "DDR4"
+   ],
+   "max_mem_mts": 3200,
+   "includes_cooler": true,
+   "cpu_score": 47,
+   "gaming_score": 69,
+   "igpu_name": "Radeon Vega 8",
+   "igpu_score": 13
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 219900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 269507,
+  "name": "AMD Ryzen 9 9950X3D",
+  "brand": "AMD",
+  "model": "Ryzen 9 9950X3D",
+  "imagen": "https://media.solotodo.com/media/products/2041762_picture_1742376003.png",
+  "pc": {
+   "socket": "AM5",
+   "cores": 16,
+   "threads": 32,
+   "base_ghz": 4.3,
+   "boost_ghz": 5.7,
+   "tdp_w": 170,
+   "max_power_w": 230,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 5600,
+   "includes_cooler": false,
+   "cpu_score": 159,
+   "gaming_score": 100,
+   "igpu_name": "RDNA 2",
+   "igpu_score": 5
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 779900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 266046,
+  "name": "Intel Core Ultra 5 225",
+  "brand": "Intel",
+  "model": "Core Ultra 5 225",
+  "imagen": "https://media.solotodo.com/media/products/2018694_picture_1748278554.jpg",
+  "pc": {
+   "socket": "LGA1851",
+   "cores": 6,
+   "threads": 10,
+   "base_ghz": 3.3,
+   "boost_ghz": 4.9,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 6400,
+   "includes_cooler": false,
+   "cpu_score": 72,
+   "gaming_score": 80,
+   "igpu_name": "Arc Xe-LPG Graphics 16EU",
+   "igpu_score": 14
+  },
+  "ofertas_al_generar": 17,
+  "precio_al_generar": 225980
  },
  {
   "slot": "cpu",
@@ -1374,6 +2768,36 @@
  {
   "slot": "cpu",
   "tipo": "cpu",
+  "solotodo_id": 278311,
+  "name": "Intel Core Ultra 5 235",
+  "brand": "Intel",
+  "model": "Core Ultra 5 235",
+  "imagen": "https://media.solotodo.com/media/products/2098884_picture_1750819776.png",
+  "pc": {
+   "socket": "LGA1851",
+   "cores": 6,
+   "threads": 14,
+   "base_ghz": 3.4,
+   "boost_ghz": 5.0,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 6400,
+   "includes_cooler": false,
+   "cpu_score": 91,
+   "gaming_score": 89,
+   "igpu_name": "Arc Xe-LPG Graphics 16EU",
+   "igpu_score": 14
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 297900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
   "solotodo_id": 258694,
   "name": "Intel Core Ultra 5 245K",
   "brand": "Intel",
@@ -1398,7 +2822,7 @@
    "igpu_name": "Arc Xe2 Graphics 64EU",
    "igpu_score": 14
   },
-  "ofertas_al_generar": 22,
+  "ofertas_al_generar": 21,
   "precio_al_generar": 228000
  },
  {
@@ -1426,8 +2850,8 @@
    "cpu_score": 99,
    "gaming_score": 93
   },
-  "ofertas_al_generar": 26,
-  "precio_al_generar": 224700
+  "ofertas_al_generar": 22,
+  "precio_al_generar": 220490
  },
  {
   "slot": "cpu",
@@ -1485,7 +2909,35 @@
    "gaming_score": 100
   },
   "ofertas_al_generar": 3,
-  "precio_al_generar": 258980
+  "precio_al_generar": 254490
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 269564,
+  "name": "Intel Core Ultra 7 265F",
+  "brand": "Intel",
+  "model": "Core Ultra 7 265F",
+  "imagen": "https://media.solotodo.com/media/products/2041968_picture_1742393823.png",
+  "pc": {
+   "socket": "LGA1851",
+   "cores": 8,
+   "threads": 20,
+   "base_ghz": 2.4,
+   "boost_ghz": 5.3,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": false,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 6400,
+   "includes_cooler": false,
+   "cpu_score": 114,
+   "gaming_score": 99
+  },
+  "ofertas_al_generar": 12,
+  "precio_al_generar": 390030
  },
  {
   "slot": "cpu",
@@ -1514,8 +2966,8 @@
    "igpu_name": "Arc Xe2 Graphics 64EU",
    "igpu_score": 14
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 443990
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 499900
  },
  {
   "slot": "cpu",
@@ -1542,8 +2994,8 @@
    "cpu_score": 140,
    "gaming_score": 100
   },
-  "ofertas_al_generar": 10,
-  "precio_al_generar": 367924
+  "ofertas_al_generar": 8,
+  "precio_al_generar": 368990
  },
  {
   "slot": "cpu",
@@ -1573,7 +3025,127 @@
    "igpu_score": 14
   },
   "ofertas_al_generar": 3,
-  "precio_al_generar": 405980
+  "precio_al_generar": 409980
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 268763,
+  "name": "Intel Core Ultra 9 285",
+  "brand": "Intel",
+  "model": "Core Ultra 9 285",
+  "imagen": "https://media.solotodo.com/media/products/2035103_picture_1741977507.jpg",
+  "pc": {
+   "socket": "LGA1851",
+   "cores": 8,
+   "threads": 24,
+   "base_ghz": 2.5,
+   "boost_ghz": 5.6,
+   "tdp_w": 65,
+   "max_power_w": 181,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 6400,
+   "includes_cooler": false,
+   "cpu_score": 107,
+   "gaming_score": 96,
+   "igpu_name": "Arc Xe2 Graphics 64EU",
+   "igpu_score": 14
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 679990
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 260864,
+  "name": "Intel Core Ultra 9 285K",
+  "brand": "Intel",
+  "model": "Core Ultra 9 285K",
+  "imagen": "https://media.solotodo.com/media/products/1997228_picture_1732928072.png",
+  "pc": {
+   "socket": "LGA1851",
+   "cores": 8,
+   "threads": 24,
+   "base_ghz": 3.7,
+   "boost_ghz": 5.7,
+   "tdp_w": 125,
+   "max_power_w": 181,
+   "igpu": true,
+   "memory_types": [
+    "DDR5"
+   ],
+   "max_mem_mts": 6400,
+   "includes_cooler": false,
+   "cpu_score": 155,
+   "gaming_score": 100,
+   "igpu_name": "Arc Xe2 Graphics 64EU",
+   "igpu_score": 14
+  },
+  "ofertas_al_generar": 18,
+  "precio_al_generar": 722250
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 129578,
+  "name": "Intel Core i3-12100F",
+  "brand": "Intel",
+  "model": "Core i3-12100F",
+  "imagen": "https://media.solotodo.com/media/products/1526791_picture_1642173704.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 4,
+   "threads": 8,
+   "base_ghz": 3.3,
+   "boost_ghz": 4.3,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": false,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 4800,
+   "includes_cooler": true,
+   "cpu_score": 32,
+   "gaming_score": 74
+  },
+  "ofertas_al_generar": 19,
+  "precio_al_generar": 99900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 127943,
+  "name": "Intel Core i5-12400",
+  "brand": "Intel",
+  "model": "Core i5-12400",
+  "imagen": "https://media.solotodo.com/media/products/1514024_picture_1640156807.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 6,
+   "threads": 12,
+   "base_ghz": 2.5,
+   "boost_ghz": 4.4,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": true,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 4800,
+   "includes_cooler": true,
+   "cpu_score": 53,
+   "gaming_score": 75,
+   "igpu_name": "UHD 730",
+   "igpu_score": 6
+  },
+  "ofertas_al_generar": 20,
+  "precio_al_generar": 197990
  },
  {
   "slot": "cpu",
@@ -1607,6 +3179,97 @@
  {
   "slot": "cpu",
   "tipo": "cpu",
+  "solotodo_id": 125306,
+  "name": "Intel Core i5-12600K",
+  "brand": "Intel",
+  "model": "Core i5-12600K",
+  "imagen": "https://media.solotodo.com/media/products/1495167_picture_1637010032.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 6,
+   "threads": 16,
+   "base_ghz": 3.7,
+   "boost_ghz": 4.9,
+   "tdp_w": 125,
+   "max_power_w": 181,
+   "igpu": true,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 4800,
+   "includes_cooler": false,
+   "cpu_score": 54,
+   "gaming_score": 82,
+   "igpu_name": "UHD 770",
+   "igpu_score": 7
+  },
+  "ofertas_al_generar": 18,
+  "precio_al_generar": 257990
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 127941,
+  "name": "Intel Core i5-12600KF",
+  "brand": "Intel",
+  "model": "Core i5-12600KF",
+  "imagen": "https://media.solotodo.com/media/products/1514007_picture_1640156514.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 6,
+   "threads": 16,
+   "base_ghz": 3.7,
+   "boost_ghz": 4.9,
+   "tdp_w": 125,
+   "max_power_w": 181,
+   "igpu": false,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 4800,
+   "includes_cooler": false,
+   "cpu_score": 54,
+   "gaming_score": 82
+  },
+  "ofertas_al_generar": 14,
+  "precio_al_generar": 215490
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 178563,
+  "name": "Intel Core i5-13400",
+  "brand": "Intel",
+  "model": "Core i5-13400",
+  "imagen": "https://media.solotodo.com/media/products/1719352_picture_1675848872.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 6,
+   "threads": 16,
+   "base_ghz": 2.5,
+   "boost_ghz": 4.6,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": true,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 5600,
+   "includes_cooler": true,
+   "cpu_score": 52,
+   "gaming_score": 77,
+   "igpu_name": "UHD 730",
+   "igpu_score": 6
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 264900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
   "solotodo_id": 233325,
   "name": "Intel Core i5-14400",
   "brand": "Intel",
@@ -1632,8 +3295,8 @@
    "igpu_name": "UHD 730",
    "igpu_score": 6
   },
-  "ofertas_al_generar": 25,
-  "precio_al_generar": 221981
+  "ofertas_al_generar": 23,
+  "precio_al_generar": 220990
  },
  {
   "slot": "cpu",
@@ -1661,8 +3324,39 @@
    "cpu_score": 58,
    "gaming_score": 74
   },
-  "ofertas_al_generar": 22,
-  "precio_al_generar": 185990
+  "ofertas_al_generar": 20,
+  "precio_al_generar": 197990
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 222319,
+  "name": "Intel Core i5-14600K",
+  "brand": "Intel",
+  "model": "Core i5-14600K",
+  "imagen": "https://media.solotodo.com/media/products/1833267_picture_1707949193.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 6,
+   "threads": 20,
+   "base_ghz": 3.5,
+   "boost_ghz": 5.3,
+   "tdp_w": 125,
+   "max_power_w": 181,
+   "igpu": true,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 5600,
+   "includes_cooler": false,
+   "cpu_score": 89,
+   "gaming_score": 88,
+   "igpu_name": "UHD 770",
+   "igpu_score": 7
+  },
+  "ofertas_al_generar": 14,
+  "precio_al_generar": 298900
  },
  {
   "slot": "cpu",
@@ -1690,8 +3384,37 @@
    "cpu_score": 88,
    "gaming_score": 88
   },
-  "ofertas_al_generar": 17,
-  "precio_al_generar": 284990
+  "ofertas_al_generar": 15,
+  "precio_al_generar": 279290
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 129410,
+  "name": "Intel Core i7-12700F",
+  "brand": "Intel",
+  "model": "Core i7-12700F",
+  "imagen": "https://media.solotodo.com/media/products/1525367_picture_1641998224.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 8,
+   "threads": 20,
+   "base_ghz": 2.1,
+   "boost_ghz": 4.9,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": false,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 4800,
+   "includes_cooler": true,
+   "cpu_score": 73,
+   "gaming_score": 100
+  },
+  "ofertas_al_generar": 14,
+  "precio_al_generar": 347490
  },
  {
   "slot": "cpu",
@@ -1721,8 +3444,37 @@
    "igpu_name": "UHD 770",
    "igpu_score": 7
   },
-  "ofertas_al_generar": 18,
-  "precio_al_generar": 413990
+  "ofertas_al_generar": 20,
+  "precio_al_generar": 418990
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 232815,
+  "name": "Intel Core i7-14700F",
+  "brand": "Intel",
+  "model": "Core i7-14700F",
+  "imagen": "https://media.solotodo.com/media/products/1875800_picture_1707949369.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 8,
+   "threads": 28,
+   "base_ghz": 2.1,
+   "boost_ghz": 5.4,
+   "tdp_w": 65,
+   "max_power_w": 148,
+   "igpu": false,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 5600,
+   "includes_cooler": true,
+   "cpu_score": 105,
+   "gaming_score": 95
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 409900
  },
  {
   "slot": "cpu",
@@ -1752,8 +3504,37 @@
    "igpu_name": "UHD 770",
    "igpu_score": 7
   },
-  "ofertas_al_generar": 16,
-  "precio_al_generar": 437782
+  "ofertas_al_generar": 15,
+  "precio_al_generar": 449900
+ },
+ {
+  "slot": "cpu",
+  "tipo": "cpu",
+  "solotodo_id": 222077,
+  "name": "Intel Core i7-14700KF",
+  "brand": "Intel",
+  "model": "Core i7-14700KF",
+  "imagen": "https://media.solotodo.com/media/products/1831724_picture_1707949336.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "cores": 8,
+   "threads": 28,
+   "base_ghz": 3.4,
+   "boost_ghz": 5.6,
+   "tdp_w": 125,
+   "max_power_w": 181,
+   "igpu": false,
+   "memory_types": [
+    "DDR4",
+    "DDR5"
+   ],
+   "max_mem_mts": 5600,
+   "includes_cooler": false,
+   "cpu_score": 120,
+   "gaming_score": 100
+  },
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 424900
  },
  {
   "slot": "cpu",
@@ -1783,37 +3564,28 @@
    "igpu_name": "UHD 770",
    "igpu_score": 7
   },
-  "ofertas_al_generar": 16,
-  "precio_al_generar": 612256
+  "ofertas_al_generar": 15,
+  "precio_al_generar": 635360
  },
  {
-  "slot": "cpu",
-  "tipo": "cpu",
-  "solotodo_id": 222289,
-  "name": "Intel Core i9-14900KF",
-  "brand": "Intel",
-  "model": "Core i9-14900KF",
-  "imagen": "https://media.solotodo.com/media/products/1833256_picture_1707949298.jpg",
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 187383,
+  "name": "ASRock Arc A380 Challenger ITX 6GB OC",
+  "brand": "ASRock",
+  "model": "Arc A380 Challenger ITX 6GB OC",
+  "imagen": "https://media.solotodo.com/media/products/1733041_picture_1678277731.png",
   "pc": {
-   "socket": "LGA1700",
-   "cores": 8,
-   "threads": 32,
-   "base_ghz": 3.2,
-   "boost_ghz": 6.0,
-   "tdp_w": 125,
-   "max_power_w": 181,
-   "igpu": false,
-   "memory_types": [
-    "DDR4",
-    "DDR5"
-   ],
-   "max_mem_mts": 5600,
-   "includes_cooler": false,
-   "cpu_score": 135,
-   "gaming_score": 100
+   "chip": "Intel",
+   "vram_gb": 6,
+   "length_mm": 190,
+   "board_power_w": 75,
+   "recommended_psu_w": 500,
+   "pcie_gen": 4,
+   "perf": 25
   },
-  "ofertas_al_generar": 17,
-  "precio_al_generar": 549900
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 205900
  },
  {
   "slot": "gpu",
@@ -1852,7 +3624,7 @@
    "pcie_gen": 4,
    "perf": 64
   },
-  "ofertas_al_generar": 1,
+  "ofertas_al_generar": 2,
   "precio_al_generar": 449000
  },
  {
@@ -1878,6 +3650,26 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
+  "solotodo_id": 369220,
+  "name": "ASRock Challenger 8GB OC",
+  "brand": "ASRock",
+  "model": "Challenger 8GB OC",
+  "imagen": "https://media.solotodo.com/media/products/2175896.png",
+  "pc": {
+   "chip": "Intel",
+   "vram_gb": 8,
+   "length_mm": 271,
+   "board_power_w": 175,
+   "recommended_psu_w": 600,
+   "pcie_gen": 4,
+   "perf": 48
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 299900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
   "solotodo_id": 130428,
   "name": "ASRock Challenger D 8GB OC RX 6600 XT",
   "brand": "ASRock",
@@ -1898,22 +3690,42 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 404254,
-  "name": "ASRock Radeon RX 9060 Challenger 8GB",
+  "solotodo_id": 117440,
+  "name": "ASRock Radeon RX 6800 XT Phantom Gaming D 16G OC",
   "brand": "ASRock",
-  "model": "Radeon RX 9060 Challenger 8GB",
-  "imagen": "https://media.solotodo.com/media/products/2289643.jpg",
+  "model": "Radeon RX 6800 XT Phantom Gaming D 16G OC",
+  "imagen": "https://media.solotodo.com/media/products/1436974_picture_1628624642.png",
   "pc": {
    "chip": "AMD",
-   "vram_gb": 8,
-   "length_mm": 249,
-   "board_power_w": 132,
-   "recommended_psu_w": 550,
-   "pcie_gen": 5,
-   "perf": 60
+   "vram_gb": 16,
+   "length_mm": 330,
+   "board_power_w": 300,
+   "recommended_psu_w": 700,
+   "pcie_gen": 4,
+   "perf": 79
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 467990
+  "precio_al_generar": 999900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 278239,
+  "name": "ASRock Radeon RX 9060 XT Challenger 16GB OC",
+  "brand": "ASRock",
+  "model": "Radeon RX 9060 XT Challenger 16GB OC",
+  "imagen": "https://media.solotodo.com/media/products/2098340_picture_1750709006.png",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 16,
+   "length_mm": 249,
+   "board_power_w": 160,
+   "recommended_psu_w": 600,
+   "pcie_gen": 5,
+   "perf": 70
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 649900
  },
  {
   "slot": "gpu",
@@ -1932,8 +3744,8 @@
    "pcie_gen": 5,
    "perf": 104
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 879900
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 889900
  },
  {
   "slot": "gpu",
@@ -1958,42 +3770,62 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 387590,
-  "name": "ASUS Dual GeForce RTX 5060 EVO OC Edition 8GB GDDR7",
+  "solotodo_id": 238236,
+  "name": "ASUS DUAL-RTX3050-O6G",
   "brand": "ASUS",
-  "model": "Dual GeForce RTX 5060 EVO OC Edition 8GB GDDR7",
-  "imagen": "https://media.solotodo.com/media/products/2733026_picture_1776218463.webp",
+  "model": "DUAL-RTX3050-O6G",
+  "imagen": "https://media.solotodo.com/media/products/1895861_picture_1710911371.jpg",
   "pc": {
    "chip": "NVIDIA",
-   "vram_gb": 8,
-   "length_mm": 225,
-   "board_power_w": 145,
+   "vram_gb": 6,
+   "length_mm": 200,
+   "board_power_w": 130,
    "recommended_psu_w": 550,
-   "pcie_gen": 5,
-   "perf": 63
+   "pcie_gen": 4,
+   "perf": 30
   },
-  "ofertas_al_generar": 11,
-  "precio_al_generar": 547808
+  "ofertas_al_generar": 28,
+  "precio_al_generar": 269990
  },
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 270835,
-  "name": "ASUS Dual Radeon RX 7600 EVO OC Edition 8GB GDDR6",
+  "solotodo_id": 118841,
+  "name": "ASUS Dual GeForce RTX 3060 V2 OC Edition 12GB GDDR6",
   "brand": "ASUS",
-  "model": "Dual Radeon RX 7600 EVO OC Edition 8GB GDDR6",
-  "imagen": "https://media.solotodo.com/media/products/2055806_picture_1743427648.webp",
+  "model": "Dual GeForce RTX 3060 V2 OC Edition 12GB GDDR6",
+  "imagen": "https://media.solotodo.com/media/products/1446876_picture_1635163306.jpg",
   "pc": {
-   "chip": "AMD",
-   "vram_gb": 8,
-   "length_mm": 229,
-   "board_power_w": 165,
+   "chip": "NVIDIA",
+   "vram_gb": 12,
+   "length_mm": 200,
+   "board_power_w": 170,
    "recommended_psu_w": 600,
    "pcie_gen": 4,
-   "perf": 48
+   "perf": 41
   },
   "ofertas_al_generar": 2,
-  "precio_al_generar": 395990
+  "precio_al_generar": 536120
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 278072,
+  "name": "ASUS Dual GeForce RTX 5070 12GB GDDR7 OC Edition",
+  "brand": "ASUS",
+  "model": "Dual GeForce RTX 5070 12GB GDDR7 OC Edition",
+  "imagen": "https://media.solotodo.com/media/products/2097236_picture_1750262295.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 12,
+   "length_mm": 249,
+   "board_power_w": 250,
+   "recommended_psu_w": 650,
+   "pcie_gen": 5,
+   "perf": 94
+  },
+  "ofertas_al_generar": 11,
+  "precio_al_generar": 1049990
  },
  {
   "slot": "gpu",
@@ -2013,7 +3845,27 @@
    "perf": 70
   },
   "ofertas_al_generar": 15,
-  "precio_al_generar": 639990
+  "precio_al_generar": 657900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 127644,
+  "name": "ASUS KO-RTX3070-O8G-V2-GAMING",
+  "brand": "ASUS",
+  "model": "KO-RTX3070-O8G-V2-GAMING",
+  "imagen": "https://media.solotodo.com/media/products/1511683_picture_1639756666.jpg",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 8,
+   "length_mm": 275,
+   "board_power_w": 220,
+   "recommended_psu_w": 650,
+   "pcie_gen": 4,
+   "perf": 59
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 639900
  },
  {
   "slot": "gpu",
@@ -2058,6 +3910,66 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
+  "solotodo_id": 266750,
+  "name": "ASUS PRIME GeForce RTX 5070 Ti 16GB GDDR7 OC Edition",
+  "brand": "ASUS",
+  "model": "PRIME GeForce RTX 5070 Ti 16GB GDDR7 OC Edition",
+  "imagen": "https://media.solotodo.com/media/products/2021169_picture_1740499938.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 16,
+   "length_mm": 304,
+   "board_power_w": 300,
+   "recommended_psu_w": 700,
+   "pcie_gen": 5,
+   "perf": 111
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 1529990
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 292325,
+  "name": "ASUS Prime GeForce RTX 5050 8GB GDDR6 OC Edition",
+  "brand": "ASUS",
+  "model": "Prime GeForce RTX 5050 8GB GDDR6 OC Edition",
+  "imagen": "https://media.solotodo.com/media/products/2177308_picture_1755080390.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 8,
+   "length_mm": 268,
+   "board_power_w": 130,
+   "recommended_psu_w": 550,
+   "pcie_gen": 5,
+   "perf": 49
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 499000
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 408706,
+  "name": "ASUS Prime Radeon RX 9070 GRE",
+  "brand": "ASUS",
+  "model": "Prime Radeon RX 9070 GRE",
+  "imagen": "https://media.solotodo.com/media/products/2834165_picture_1790341152.webp",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 12,
+   "length_mm": 312,
+   "board_power_w": 220,
+   "recommended_psu_w": 650,
+   "pcie_gen": 5,
+   "perf": 104
+  },
+  "ofertas_al_generar": 17,
+  "precio_al_generar": 769890
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
   "solotodo_id": 276343,
   "name": "ASUS Prime Radeon RX 9070 XT OC Edition 16GB",
   "brand": "ASUS",
@@ -2072,28 +3984,28 @@
    "pcie_gen": 5,
    "perf": 117
   },
-  "ofertas_al_generar": 20,
-  "precio_al_generar": 986990
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 994990
  },
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 269748,
-  "name": "ASUS ROG Astral GeForce RTX 5080 16GB GDDR7 OC Edition",
+  "solotodo_id": 269747,
+  "name": "ASUS ROG Astral GeForce RTX 5090 32GB GDDR7 OC Edition",
   "brand": "ASUS",
-  "model": "ROG Astral GeForce RTX 5080 16GB GDDR7 OC Edition",
-  "imagen": "https://media.solotodo.com/media/products/2045149_picture_1742548830.png",
+  "model": "ROG Astral GeForce RTX 5090 32GB GDDR7 OC Edition",
+  "imagen": "https://media.solotodo.com/media/products/2045141_picture_1742547900.png",
   "pc": {
    "chip": "NVIDIA",
-   "vram_gb": 16,
+   "vram_gb": 32,
    "length_mm": 358,
-   "board_power_w": 360,
-   "recommended_psu_w": 800,
+   "board_power_w": 575,
+   "recommended_psu_w": 1000,
    "pcie_gen": 5,
-   "perf": 129
+   "perf": 166
   },
-  "ofertas_al_generar": 3,
-  "precio_al_generar": 2599990
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 8999990
  },
  {
   "slot": "gpu",
@@ -2114,6 +4026,46 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 639900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 118409,
+  "name": "ASUS ROG-STRIX-RTX3070TI-8G-GAMING",
+  "brand": "ASUS",
+  "model": "ROG-STRIX-RTX3070TI-8G-GAMING",
+  "imagen": "https://media.solotodo.com/media/products/1444000_picture_1629798150.jpg",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 8,
+   "length_mm": 319,
+   "board_power_w": 290,
+   "recommended_psu_w": 700,
+   "pcie_gen": 4,
+   "perf": 63
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 819900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 270043,
+  "name": "ASUS TUF Gaming Radeon RX 9070 XT 16GB GDDR6 OC Edition",
+  "brand": "ASUS",
+  "model": "TUF Gaming Radeon RX 9070 XT 16GB GDDR6 OC Edition",
+  "imagen": "https://media.solotodo.com/media/products/2047311_picture_1742797991.png",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 16,
+   "length_mm": 330,
+   "board_power_w": 304,
+   "recommended_psu_w": 750,
+   "pcie_gen": 5,
+   "perf": 117
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1109900
  },
  {
   "slot": "gpu",
@@ -2158,6 +4110,46 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
+  "solotodo_id": 428442,
+  "name": "Biostar GeForce GTX 1050 Ti",
+  "brand": "Biostar",
+  "model": "GeForce GTX 1050 Ti",
+  "imagen": "https://media.solotodo.com/media/products/2885181_picture_1795806491.webp",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 4,
+   "length_mm": 195,
+   "board_power_w": 75,
+   "recommended_psu_w": 500,
+   "pcie_gen": 3,
+   "perf": 12
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 179990
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 428438,
+  "name": "Biostar Radeon RX7600 OC",
+  "brand": "Biostar",
+  "model": "Radeon RX7600 OC",
+  "imagen": "https://media.solotodo.com/media/products/2885153_picture_1795805766.png",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 8,
+   "length_mm": 235,
+   "board_power_w": 165,
+   "recommended_psu_w": 600,
+   "pcie_gen": 4,
+   "perf": 48
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 389990
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
   "solotodo_id": 68748,
   "name": "EVGA GeForce GTX 1660 SUPER SC ULTRA GAMING",
   "brand": "EVGA",
@@ -2198,6 +4190,26 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
+  "solotodo_id": 118674,
+  "name": "EVGA GeForce RTX 3080 FTW3 ULTRA GAMING LHR",
+  "brand": "EVGA",
+  "model": "GeForce RTX 3080 FTW3 ULTRA GAMING LHR",
+  "imagen": "https://media.solotodo.com/media/products/1445549_picture_1630078865.jpg",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 10,
+   "length_mm": 300,
+   "board_power_w": 320,
+   "recommended_psu_w": 750,
+   "pcie_gen": 4,
+   "perf": 72
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 878900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
   "solotodo_id": 113038,
   "name": "EVGA GeForce RTX 3080 Ti FTW3 ULTRA GAMING",
   "brand": "EVGA",
@@ -2214,6 +4226,26 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 1299900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 121270,
+  "name": "Gigabyte AORUS RTX 3080 Ti MASTER 12G",
+  "brand": "Gigabyte",
+  "model": "AORUS RTX 3080 Ti MASTER 12G",
+  "imagen": "https://media.solotodo.com/media/products/1465536_picture_1632868937.jpg",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 12,
+   "length_mm": 319,
+   "board_power_w": 350,
+   "recommended_psu_w": 750,
+   "pcie_gen": 4,
+   "perf": 81
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1699990
  },
  {
   "slot": "gpu",
@@ -2238,42 +4270,42 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 211157,
-  "name": "Gigabyte GeForce RTX 3060 WINDFORCE OC 12G",
+  "solotodo_id": 277967,
+  "name": "Gigabyte GeForce RTX 5060 WINDFORCE OC 8G",
   "brand": "Gigabyte",
-  "model": "GeForce RTX 3060 WINDFORCE OC 12G",
-  "imagen": "https://media.solotodo.com/media/products/1774308_picture_1687696992.jpg",
+  "model": "GeForce RTX 5060 WINDFORCE OC 8G",
+  "imagen": "https://media.solotodo.com/media/products/2096213_picture_1750156190.png",
   "pc": {
    "chip": "NVIDIA",
-   "vram_gb": 12,
-   "length_mm": 242,
-   "board_power_w": 170,
-   "recommended_psu_w": 600,
-   "pcie_gen": 4,
-   "perf": 41
+   "vram_gb": 8,
+   "length_mm": 199,
+   "board_power_w": 145,
+   "recommended_psu_w": 550,
+   "pcie_gen": 5,
+   "perf": 63
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 419990
+  "ofertas_al_generar": 8,
+  "precio_al_generar": 550905
  },
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 211519,
-  "name": "Gigabyte GeForce RTX 4060 EAGLE OC 8G",
+  "solotodo_id": 121729,
+  "name": "Gigabyte Radeon RX 6600 XT GAMING OC PRO 8G",
   "brand": "Gigabyte",
-  "model": "GeForce RTX 4060 EAGLE OC 8G",
-  "imagen": "https://media.solotodo.com/media/products/1777560_picture_1688535231.webp",
+  "model": "Radeon RX 6600 XT GAMING OC PRO 8G",
+  "imagen": "https://media.solotodo.com/media/products/1469334_picture_1633220808.png",
   "pc": {
-   "chip": "NVIDIA",
+   "chip": "AMD",
    "vram_gb": 8,
-   "length_mm": 272,
-   "board_power_w": 115,
-   "recommended_psu_w": 550,
+   "length_mm": 282,
+   "board_power_w": 160,
+   "recommended_psu_w": 600,
    "pcie_gen": 4,
-   "perf": 48
+   "perf": 44
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 574990
+  "precio_al_generar": 699990
  },
  {
   "slot": "gpu",
@@ -2332,8 +4364,48 @@
    "pcie_gen": 5,
    "perf": 88
   },
-  "ofertas_al_generar": 6,
-  "precio_al_generar": 718990
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 714410
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 422516,
+  "name": "Golden Memory RX 7600S 8GB",
+  "brand": "Golden Memory",
+  "model": "RX 7600S 8GB",
+  "imagen": "https://media.solotodo.com/media/products/2862198_picture_1794406412.avif",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 8,
+   "length_mm": 218,
+   "board_power_w": 165,
+   "recommended_psu_w": 600,
+   "pcie_gen": 4,
+   "perf": 48
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 319000
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 105998,
+  "name": "MSI GeForce RTX 3060 VENTUS 2X 12G OC",
+  "brand": "MSI",
+  "model": "GeForce RTX 3060 VENTUS 2X 12G OC",
+  "imagen": "https://media.solotodo.com/media/products/1368899_picture_1674048076.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 12,
+   "length_mm": 235,
+   "board_power_w": 170,
+   "recommended_psu_w": 600,
+   "pcie_gen": 4,
+   "perf": 41
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 579980
  },
  {
   "slot": "gpu",
@@ -2358,11 +4430,11 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 280212,
-  "name": "MSI GeForce RTX 5050 8G VENTUS 2X OC",
+  "solotodo_id": 280092,
+  "name": "MSI GeForce RTX 5050 8G SHADOW 2X OC",
   "brand": "MSI",
-  "model": "GeForce RTX 5050 8G VENTUS 2X OC",
-  "imagen": "https://media.solotodo.com/media/products/2111616_picture_1753776652.png",
+  "model": "GeForce RTX 5050 8G SHADOW 2X OC",
+  "imagen": "https://media.solotodo.com/media/products/2110729_picture_1753441597.png",
   "pc": {
    "chip": "NVIDIA",
    "vram_gb": 8,
@@ -2372,28 +4444,68 @@
    "pcie_gen": 5,
    "perf": 49
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 449900
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 519900
  },
  {
   "slot": "gpu",
   "tipo": "gpu",
-  "solotodo_id": 276358,
-  "name": "MSI GeForce RTX 5070 12G SHADOW 3X OC",
+  "solotodo_id": 277572,
+  "name": "MSI GeForce RTX 5060 8G SHADOW 2X OC",
   "brand": "MSI",
-  "model": "GeForce RTX 5070 12G SHADOW 3X OC",
-  "imagen": "https://media.solotodo.com/media/products/2087736_picture_1748002682.png",
+  "model": "GeForce RTX 5060 8G SHADOW 2X OC",
+  "imagen": "https://media.solotodo.com/media/products/2093535_picture_1749568653.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 8,
+   "length_mm": 197,
+   "board_power_w": 145,
+   "recommended_psu_w": 550,
+   "pcie_gen": 5,
+   "perf": 63
+  },
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 555900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 273173,
+  "name": "MSI GeForce RTX 5060 Ti 8G VENTUS 2X OC PLUS",
+  "brand": "MSI",
+  "model": "GeForce RTX 5060 Ti 8G VENTUS 2X OC PLUS",
+  "imagen": "https://media.solotodo.com/media/products/2071605_picture_1746223230.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 8,
+   "length_mm": 227,
+   "board_power_w": 180,
+   "recommended_psu_w": 600,
+   "pcie_gen": 5,
+   "perf": 70
+  },
+  "ofertas_al_generar": 18,
+  "precio_al_generar": 621984
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 271705,
+  "name": "MSI GeForce RTX 5070 12G VENTUS 2X OC",
+  "brand": "MSI",
+  "model": "GeForce RTX 5070 12G VENTUS 2X OC",
+  "imagen": "https://media.solotodo.com/media/products/2061871_picture_1744365987.png",
   "pc": {
    "chip": "NVIDIA",
    "vram_gb": 12,
-   "length_mm": 303,
+   "length_mm": 236,
    "board_power_w": 250,
    "recommended_psu_w": 650,
    "pcie_gen": 5,
    "perf": 94
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 1044544
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1039900
  },
  {
   "slot": "gpu",
@@ -2412,8 +4524,28 @@
    "pcie_gen": 5,
    "perf": 111
   },
-  "ofertas_al_generar": 5,
-  "precio_al_generar": 1478900
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 1479900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 415369,
+  "name": "MSI GeForce RTX 5080 16G VENTUS 3X OC",
+  "brand": "MSI",
+  "model": "GeForce RTX 5080 16G VENTUS 3X OC",
+  "imagen": "https://media.solotodo.com/media/products/2015363_picture_1738690995.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 16,
+   "length_mm": 303,
+   "board_power_w": 360,
+   "recommended_psu_w": 800,
+   "pcie_gen": 5,
+   "perf": 129
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1999500
  },
  {
   "slot": "gpu",
@@ -2438,6 +4570,86 @@
  {
   "slot": "gpu",
   "tipo": "gpu",
+  "solotodo_id": 394910,
+  "name": "Palit GeForce RTX 5080 Infinity 3 OC",
+  "brand": "Palit",
+  "model": "GeForce RTX 5080 Infinity 3 OC",
+  "imagen": "https://media.solotodo.com/media/products/2771569_picture_1780511391.png",
+  "pc": {
+   "chip": "NVIDIA",
+   "vram_gb": 16,
+   "length_mm": 332,
+   "board_power_w": 360,
+   "recommended_psu_w": 800,
+   "pcie_gen": 5,
+   "perf": 129
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1899990
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 114533,
+  "name": "PowerColor Radeon RX 6700 XT Red Devil 12GB",
+  "brand": "PowerColor",
+  "model": "Radeon RX 6700 XT Red Devil 12GB",
+  "imagen": "https://media.solotodo.com/media/products/1415924_picture_1625174705.png",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 12,
+   "length_mm": 320,
+   "board_power_w": 230,
+   "recommended_psu_w": 650,
+   "pcie_gen": 4,
+   "perf": 55
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 985900
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 117538,
+  "name": "PowerColor Radeon RX 6900 XT Red Devil 16GB",
+  "brand": "PowerColor",
+  "model": "Radeon RX 6900 XT Red Devil 16GB",
+  "imagen": "https://media.solotodo.com/media/products/1437655_picture_1628713192.png",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 16,
+   "length_mm": 320,
+   "board_power_w": 300,
+   "recommended_psu_w": 700,
+   "pcie_gen": 4,
+   "perf": 85
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1099000
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
+  "solotodo_id": 404408,
+  "name": "PowerColor Red Devil AMD Radeon RX 9070 GRE 12GB GDDR6",
+  "brand": "PowerColor",
+  "model": "Red Devil AMD Radeon RX 9070 GRE 12GB GDDR6",
+  "imagen": "https://media.solotodo.com/media/products/2317112.jpg",
+  "pc": {
+   "chip": "AMD",
+   "vram_gb": 12,
+   "length_mm": 340,
+   "board_power_w": 220,
+   "recommended_psu_w": 650,
+   "pcie_gen": 5,
+   "perf": 88
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 779000
+ },
+ {
+  "slot": "gpu",
+  "tipo": "gpu",
   "solotodo_id": 238853,
   "name": "Sparkle Arc A310 ECO",
   "brand": "Sparkle",
@@ -2454,26 +4666,6 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 156650
- },
- {
-  "slot": "gpu",
-  "tipo": "gpu",
-  "solotodo_id": 238842,
-  "name": "Sparkle Arc A580 ORC OC Edition",
-  "brand": "Sparkle",
-  "model": "Arc A580 ORC OC Edition",
-  "imagen": "https://media.solotodo.com/media/products/1899046_picture_1746479742.jpg",
-  "pc": {
-   "chip": "Intel",
-   "vram_gb": 8,
-   "length_mm": 222,
-   "board_power_w": 175,
-   "recommended_psu_w": 600,
-   "pcie_gen": 4,
-   "perf": 48
-  },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 269990
  },
  {
   "slot": "gpu",
@@ -2533,7 +4725,7 @@
    "perf": 30
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 274900
+  "precio_al_generar": 289900
  },
  {
   "slot": "gpu",
@@ -2552,32 +4744,56 @@
    "pcie_gen": 5,
    "perf": 70
   },
-  "ofertas_al_generar": 6,
+  "ofertas_al_generar": 5,
   "precio_al_generar": 605900
  },
  {
   "slot": "motherboard",
   "tipo": "motherboard",
-  "solotodo_id": 367670,
-  "name": "ASRock B860 Steel Legend WiFi",
+  "solotodo_id": 389862,
+  "name": "ASRock B760M Pro RS WiFi White",
   "brand": "ASRock",
-  "model": "B860 Steel Legend WiFi",
-  "imagen": "https://media.solotodo.com/media/products/2619025_picture_1767088672.png",
+  "model": "B760M Pro RS WiFi White",
+  "imagen": "https://media.solotodo.com/media/products/2742466_picture_1777296081.png",
   "pc": {
-   "socket": "LGA1851",
-   "chipset": "B860",
-   "form_factor": "ATX",
+   "socket": "LGA1700",
+   "chipset": "B760",
+   "form_factor": "mATX",
    "memory_type": "DDR5",
    "ram_slots": 4,
    "max_ram_gb": 192,
    "max_mem_mts": 6400,
-   "m2_slots": 4,
+   "m2_slots": 3,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 145900
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 416933,
+  "name": "ASRock B760M Pro-A/D4 WiFi",
+  "brand": "ASRock",
+  "model": "B760M Pro-A/D4 WiFi",
+  "imagen": "https://media.solotodo.com/media/products/2851422_picture_1792756044.png",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "B760",
+   "form_factor": "mATX",
+   "memory_type": "DDR4",
+   "ram_slots": 4,
+   "max_ram_gb": 128,
+   "max_mem_mts": 4400,
+   "m2_slots": 2,
    "sata_ports": 4,
    "wifi": true,
    "pcie_gen": 4
   },
   "ofertas_al_generar": 2,
-  "precio_al_generar": 243900
+  "precio_al_generar": 139900
  },
  {
   "slot": "motherboard",
@@ -2630,6 +4846,54 @@
  {
   "slot": "motherboard",
   "tipo": "motherboard",
+  "solotodo_id": 384987,
+  "name": "ASUS B860M AYW GAMING WIFI",
+  "brand": "ASUS",
+  "model": "B860M AYW GAMING WIFI",
+  "imagen": "https://media.solotodo.com/media/products/2719027_picture_1774028126.png",
+  "pc": {
+   "socket": "LGA1851",
+   "chipset": "B860",
+   "form_factor": "mATX",
+   "memory_type": "DDR5",
+   "ram_slots": 2,
+   "max_ram_gb": 96,
+   "max_mem_mts": 6400,
+   "m2_slots": 2,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 145700
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 227843,
+  "name": "ASUS PRIME A620M-K",
+  "brand": "ASUS",
+  "model": "PRIME A620M-K",
+  "imagen": "https://media.solotodo.com/media/products/1855314_picture_1702965898.jpg",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "A620",
+   "form_factor": "mATX",
+   "memory_type": "DDR5",
+   "ram_slots": 2,
+   "max_ram_gb": 96,
+   "max_mem_mts": 6400,
+   "m2_slots": 1,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 23,
+  "precio_al_generar": 71900
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
   "solotodo_id": 237936,
   "name": "ASUS PRIME B760M-A",
   "brand": "ASUS",
@@ -2648,8 +4912,32 @@
    "wifi": false,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 14,
-  "precio_al_generar": 114990
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 116900
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 271048,
+  "name": "ASUS PRIME B760M-A AX6 II",
+  "brand": "ASUS",
+  "model": "PRIME B760M-A AX6 II",
+  "imagen": "https://media.solotodo.com/media/products/2057449_picture_1743596717.png",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "B760",
+   "form_factor": "mATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 3,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 139900
  },
  {
   "slot": "motherboard",
@@ -2678,6 +4966,30 @@
  {
   "slot": "motherboard",
   "tipo": "motherboard",
+  "solotodo_id": 199951,
+  "name": "ASUS PRIME B760M-K D4",
+  "brand": "ASUS",
+  "model": "PRIME B760M-K D4",
+  "imagen": "https://media.solotodo.com/media/products/1752703_picture_1682583006.png",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "B760",
+   "form_factor": "mATX",
+   "memory_type": "DDR4",
+   "ram_slots": 2,
+   "max_ram_gb": 64,
+   "max_mem_mts": 4400,
+   "m2_slots": 2,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 23,
+  "precio_al_generar": 96900
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
   "solotodo_id": 277891,
   "name": "ASUS PRIME B860M-A WiFi",
   "brand": "ASUS",
@@ -2696,32 +5008,8 @@
    "wifi": true,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 171990
- },
- {
-  "slot": "motherboard",
-  "tipo": "motherboard",
-  "solotodo_id": 238237,
-  "name": "ASUS PRIME H610M-K",
-  "brand": "ASUS",
-  "model": "PRIME H610M-K",
-  "imagen": "https://media.solotodo.com/media/products/1895869_picture_1710911377.jpg",
-  "pc": {
-   "socket": "LGA1700",
-   "chipset": "H610",
-   "form_factor": "mATX",
-   "memory_type": "DDR5",
-   "ram_slots": 2,
-   "max_ram_gb": 96,
-   "max_mem_mts": 6400,
-   "m2_slots": 1,
-   "sata_ports": 4,
-   "wifi": false,
-   "pcie_gen": 4
-  },
-  "ofertas_al_generar": 14,
-  "precio_al_generar": 54990
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 166592
  },
  {
   "slot": "motherboard",
@@ -2774,78 +5062,6 @@
  {
   "slot": "motherboard",
   "tipo": "motherboard",
-  "solotodo_id": 154675,
-  "name": "ASUS ROG STRIX B650-A GAMING WIFI",
-  "brand": "ASUS",
-  "model": "ROG STRIX B650-A GAMING WIFI",
-  "imagen": "https://media.solotodo.com/media/products/1662746_picture_1667825250.png",
-  "pc": {
-   "socket": "AM5",
-   "chipset": "B650",
-   "form_factor": "ATX",
-   "memory_type": "DDR5",
-   "ram_slots": 4,
-   "max_ram_gb": 192,
-   "max_mem_mts": 6400,
-   "m2_slots": 3,
-   "sata_ports": 4,
-   "wifi": true,
-   "pcie_gen": 4
-  },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 219978
- },
- {
-  "slot": "motherboard",
-  "tipo": "motherboard",
-  "solotodo_id": 219991,
-  "name": "ASUS ROG STRIX B760-A GAMING WIFI",
-  "brand": "ASUS",
-  "model": "ROG STRIX B760-A GAMING WIFI",
-  "imagen": "https://media.solotodo.com/media/products/1819868_picture_1695724723.jpg",
-  "pc": {
-   "socket": "LGA1700",
-   "chipset": "B760",
-   "form_factor": "ATX",
-   "memory_type": "DDR5",
-   "ram_slots": 4,
-   "max_ram_gb": 192,
-   "max_mem_mts": 6400,
-   "m2_slots": 3,
-   "sata_ports": 4,
-   "wifi": true,
-   "pcie_gen": 4
-  },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 289900
- },
- {
-  "slot": "motherboard",
-  "tipo": "motherboard",
-  "solotodo_id": 266541,
-  "name": "ASUS ROG STRIX B860-F GAMING WIFI",
-  "brand": "ASUS",
-  "model": "ROG STRIX B860-F GAMING WIFI",
-  "imagen": "https://media.solotodo.com/media/products/2020362_picture_1740128424.png",
-  "pc": {
-   "socket": "LGA1851",
-   "chipset": "B860",
-   "form_factor": "ATX",
-   "memory_type": "DDR5",
-   "ram_slots": 4,
-   "max_ram_gb": 192,
-   "max_mem_mts": 6400,
-   "m2_slots": 4,
-   "sata_ports": 4,
-   "wifi": true,
-   "pcie_gen": 4
-  },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 279000
- },
- {
-  "slot": "motherboard",
-  "tipo": "motherboard",
   "solotodo_id": 393821,
   "name": "ASUS ROG STRIX X870-I GAMING WIFI",
   "brand": "ASUS",
@@ -2864,8 +5080,176 @@
    "wifi": true,
    "pcie_gen": 5
   },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 566430
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 259229,
+  "name": "ASUS ROG STRIX Z890-E GAMING WIFI",
+  "brand": "ASUS",
+  "model": "ROG STRIX Z890-E GAMING WIFI",
+  "imagen": "https://media.solotodo.com/media/products/1986189_picture_1732249358.png",
+  "pc": {
+   "socket": "LGA1851",
+   "chipset": "Z890",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 8,
+   "sata_ports": 1,
+   "wifi": true,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 527136
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 143749,
+  "name": "ASUS TUF GAMING B550-PLUS WIFI II",
+  "brand": "ASUS",
+  "model": "TUF GAMING B550-PLUS WIFI II",
+  "imagen": "https://media.solotodo.com/media/products/1611664_picture_1655297888.png",
+  "pc": {
+   "socket": "AM4",
+   "chipset": "B550",
+   "form_factor": "ATX",
+   "memory_type": "DDR4",
+   "ram_slots": 4,
+   "max_ram_gb": 128,
+   "max_mem_mts": 4400,
+   "m2_slots": 2,
+   "sata_ports": 6,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 184990
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 64090,
+  "name": "ASUS TUF GAMING X570-PLUS (WI-FI)",
+  "brand": "ASUS",
+  "model": "TUF GAMING X570-PLUS (WI-FI)",
+  "imagen": "https://media.solotodo.com/media/products/962800_picture_1564124321.jpg",
+  "pc": {
+   "socket": "AM4",
+   "chipset": "X570",
+   "form_factor": "ATX",
+   "memory_type": "DDR4",
+   "ram_slots": 4,
+   "max_ram_gb": 128,
+   "max_mem_mts": 4400,
+   "m2_slots": 2,
+   "sata_ports": 8,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 209990
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 255490,
+  "name": "ASUS TUF GAMING X870-PLUS WIFI",
+  "brand": "ASUS",
+  "model": "TUF GAMING X870-PLUS WIFI",
+  "imagen": "https://media.solotodo.com/media/products/1964399_picture_1727682040.webp",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "X870",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 2,
+   "wifi": true,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 25,
+  "precio_al_generar": 318500
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 213359,
+  "name": "ASUS TUF GAMING Z790-PLUS WIFI",
+  "brand": "ASUS",
+  "model": "TUF GAMING Z790-PLUS WIFI",
+  "imagen": "https://media.solotodo.com/media/products/1786417_picture_1690319244.jpg",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "Z790",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 11,
+  "precio_al_generar": 283960
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 257964,
+  "name": "ASUS TUF GAMING Z890-PLUS WIFI",
+  "brand": "ASUS",
+  "model": "TUF GAMING Z890-PLUS WIFI",
+  "imagen": "https://media.solotodo.com/media/products/1979852_picture_1731742589.jpg",
+  "pc": {
+   "socket": "LGA1851",
+   "chipset": "Z890",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 0,
+   "wifi": true,
+   "pcie_gen": 5
+  },
   "ofertas_al_generar": 3,
-  "precio_al_generar": 567990
+  "precio_al_generar": 329990
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 206282,
+  "name": "Gigabyte A520M K V2",
+  "brand": "Gigabyte",
+  "model": "A520M K V2",
+  "imagen": "https://media.solotodo.com/media/products/1761438_picture_1684238411.png",
+  "pc": {
+   "socket": "AM4",
+   "chipset": "A520",
+   "form_factor": "mATX",
+   "memory_type": "DDR4",
+   "ram_slots": 2,
+   "max_ram_gb": 64,
+   "max_mem_mts": 4400,
+   "m2_slots": 1,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 3
+  },
+  "ofertas_al_generar": 16,
+  "precio_al_generar": 49990
  },
  {
   "slot": "motherboard",
@@ -2888,7 +5272,7 @@
    "wifi": false,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 2,
+  "ofertas_al_generar": 3,
   "precio_al_generar": 141989
  },
  {
@@ -2912,8 +5296,56 @@
    "wifi": true,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 3,
-  "precio_al_generar": 223890
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 222500
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 252563,
+  "name": "Gigabyte B650 EAGLE AX",
+  "brand": "Gigabyte",
+  "model": "B650 EAGLE AX",
+  "imagen": "https://media.solotodo.com/media/products/1943217_picture_1723277609.webp",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "B650",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 3,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 181441
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 267826,
+  "name": "Gigabyte B850M D3HP",
+  "brand": "Gigabyte",
+  "model": "B850M D3HP",
+  "imagen": "https://media.solotodo.com/media/products/2028962_picture_1741693288.webp",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "B850",
+   "form_factor": "mATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 2,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 156790
  },
  {
   "slot": "motherboard",
@@ -2942,6 +5374,30 @@
  {
   "slot": "motherboard",
   "tipo": "motherboard",
+  "solotodo_id": 258685,
+  "name": "Gigabyte Z890 Gaming X WIFI7",
+  "brand": "Gigabyte",
+  "model": "Z890 Gaming X WIFI7",
+  "imagen": "https://media.solotodo.com/media/products/1983264_picture_1732091228.webp",
+  "pc": {
+   "socket": "LGA1851",
+   "chipset": "Z890",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 375764
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
   "solotodo_id": 416935,
   "name": "MSI B550M GAMING PLUS WIFI6E",
   "brand": "MSI",
@@ -2960,8 +5416,8 @@
    "wifi": true,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 6,
-  "precio_al_generar": 115890
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 115900
  },
  {
   "slot": "motherboard",
@@ -3008,32 +5464,32 @@
    "wifi": true,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 5,
+  "ofertas_al_generar": 3,
   "precio_al_generar": 134890
  },
  {
   "slot": "motherboard",
   "tipo": "motherboard",
-  "solotodo_id": 356069,
-  "name": "MSI B840M GAMING WIFI6E",
+  "solotodo_id": 383295,
+  "name": "MSI B850M GAMING PRO WIFI6E",
   "brand": "MSI",
-  "model": "B840M GAMING WIFI6E",
-  "imagen": "https://media.solotodo.com/media/products/2554625_picture_1759232674.png",
+  "model": "B850M GAMING PRO WIFI6E",
+  "imagen": "https://media.solotodo.com/media/products/2708545_picture_1772607521.png",
   "pc": {
    "socket": "AM5",
-   "chipset": "B840",
+   "chipset": "B850",
    "form_factor": "mATX",
    "memory_type": "DDR5",
-   "ram_slots": 2,
-   "max_ram_gb": 96,
+   "ram_slots": 4,
+   "max_ram_gb": 192,
    "max_mem_mts": 6400,
    "m2_slots": 2,
    "sata_ports": 4,
    "wifi": true,
-   "pcie_gen": 3
+   "pcie_gen": 4
   },
-  "ofertas_al_generar": 12,
-  "precio_al_generar": 127990
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 185700
  },
  {
   "slot": "motherboard",
@@ -3056,8 +5512,80 @@
    "wifi": true,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 7,
-  "precio_al_generar": 179900
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 184363
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 407056,
+  "name": "MSI MAG B850 GAMING PLUS MAX WIFI",
+  "brand": "MSI",
+  "model": "MAG B850 GAMING PLUS MAX WIFI",
+  "imagen": "https://media.solotodo.com/media/products/2828020_picture_1789494679.png",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "B850",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 3,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 238900
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 265097,
+  "name": "MSI MAG B860 TOMAHAWK WIFI",
+  "brand": "MSI",
+  "model": "MAG B860 TOMAHAWK WIFI",
+  "imagen": "https://media.solotodo.com/media/products/2014122_picture_1738177569.png",
+  "pc": {
+   "socket": "LGA1851",
+   "chipset": "B860",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 3,
+   "sata_ports": 4,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 259990
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 360985,
+  "name": "MSI MEG X870E GODLIKE",
+  "brand": "MSI",
+  "model": "MEG X870E GODLIKE",
+  "imagen": "https://media.solotodo.com/media/products/2585285_picture_1762453114.png",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "X870E",
+   "form_factor": "E-ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1595990
  },
  {
   "slot": "motherboard",
@@ -3086,6 +5614,54 @@
  {
   "slot": "motherboard",
   "tipo": "motherboard",
+  "solotodo_id": 402178,
+  "name": "MSI MPG B850I EDGE TI WIFI",
+  "brand": "MSI",
+  "model": "MPG B850I EDGE TI WIFI",
+  "imagen": "https://media.solotodo.com/media/products/2809305_picture_1786456675.png",
+  "pc": {
+   "socket": "AM5",
+   "chipset": "B850",
+   "form_factor": "ITX",
+   "memory_type": "DDR5",
+   "ram_slots": 2,
+   "max_ram_gb": 96,
+   "max_mem_mts": 6400,
+   "m2_slots": 2,
+   "sata_ports": 2,
+   "wifi": true,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 385000
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 417350,
+  "name": "MSI PRO B550M-P",
+  "brand": "MSI",
+  "model": "PRO B550M-P",
+  "imagen": "https://media.solotodo.com/media/products/2852154_picture_1793014223.png",
+  "pc": {
+   "socket": "AM4",
+   "chipset": "B550",
+   "form_factor": "mATX",
+   "memory_type": "DDR4",
+   "ram_slots": 4,
+   "max_ram_gb": 128,
+   "max_mem_mts": 4400,
+   "m2_slots": 2,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 87990
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
   "solotodo_id": 223962,
   "name": "MSI PRO B760M-P DDR4",
   "brand": "MSI",
@@ -3104,8 +5680,80 @@
    "wifi": false,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 5,
-  "precio_al_generar": 108900
+  "ofertas_al_generar": 11,
+  "precio_al_generar": 108182
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 220022,
+  "name": "MSI PRO B760M-P DDR5",
+  "brand": "MSI",
+  "model": "PRO B760M-P DDR5",
+  "imagen": "https://media.solotodo.com/media/products/1820118_picture_1695735684.png",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "B760",
+   "form_factor": "mATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 2,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 98900
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 414589,
+  "name": "MSI PRO H810M-E",
+  "brand": "MSI",
+  "model": "PRO H810M-E",
+  "imagen": "https://media.solotodo.com/media/products/2846439_picture_1792076670.png",
+  "pc": {
+   "socket": "LGA1851",
+   "chipset": "H810",
+   "form_factor": "mATX",
+   "memory_type": "DDR5",
+   "ram_slots": 2,
+   "max_ram_gb": 96,
+   "max_mem_mts": 6400,
+   "m2_slots": 1,
+   "sata_ports": 4,
+   "wifi": false,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 17,
+  "precio_al_generar": 109980
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 153053,
+  "name": "MSI PRO Z790-P WIFI",
+  "brand": "MSI",
+  "model": "PRO Z790-P WIFI",
+  "imagen": "https://media.solotodo.com/media/products/1653172_picture_1775121442.png",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "Z790",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 6,
+   "wifi": true,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 239990
  },
  {
   "slot": "motherboard",
@@ -3129,7 +5777,31 @@
    "pcie_gen": 5
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 259990
+  "precio_al_generar": 269990
+ },
+ {
+  "slot": "motherboard",
+  "tipo": "motherboard",
+  "solotodo_id": 244530,
+  "name": "MSI Z790 GAMING PLUS WIFI",
+  "brand": "MSI",
+  "model": "Z790 GAMING PLUS WIFI",
+  "imagen": "https://media.solotodo.com/media/products/1915920_picture_1716212691.png",
+  "pc": {
+   "socket": "LGA1700",
+   "chipset": "Z790",
+   "form_factor": "ATX",
+   "memory_type": "DDR5",
+   "ram_slots": 4,
+   "max_ram_gb": 192,
+   "max_mem_mts": 6400,
+   "m2_slots": 4,
+   "sata_ports": 6,
+   "wifi": true,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 289900
  },
  {
   "slot": "psu",
@@ -3146,7 +5818,41 @@
    "form_factor": "ATX"
   },
   "ofertas_al_generar": 13,
-  "precio_al_generar": 225900
+  "precio_al_generar": 210900
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 362976,
+  "name": "ASUS ROG-STRIX-1000P-GAMING (1000 W)",
+  "brand": "ASUS",
+  "model": "ROG-STRIX-1000P-GAMING (1000 W)",
+  "imagen": "https://media.solotodo.com/media/products/2156596",
+  "pc": {
+   "watts": 1000,
+   "efficiency": "80 Plus Platinum",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 22,
+  "precio_al_generar": 177702
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 362973,
+  "name": "ASUS ROG-THOR-1200P3-GAMING (1200 W)",
+  "brand": "ASUS",
+  "model": "ROG-THOR-1200P3-GAMING (1200 W)",
+  "imagen": "https://media.solotodo.com/media/products/2597855_picture_1763738438.png",
+  "pc": {
+   "watts": 1200,
+   "efficiency": "80 Plus Platinum",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 22,
+  "precio_al_generar": 339264
  },
  {
   "slot": "psu",
@@ -3163,7 +5869,41 @@
    "form_factor": "ATX"
   },
   "ofertas_al_generar": 15,
-  "precio_al_generar": 99990
+  "precio_al_generar": 104990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 251001,
+  "name": "Clio AC-700W (700 W)",
+  "brand": "Clio",
+  "model": "AC-700W (700 W)",
+  "imagen": "https://media.solotodo.com/media/products/1936905_picture_1754579516.png",
+  "pc": {
+   "watts": 700,
+   "efficiency": "Sin certificación",
+   "modular": false,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 23500
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 361731,
+  "name": "Corsair HX Series HX1200i 2025 (CP-9020307-NA) (1200 W)",
+  "brand": "Corsair",
+  "model": "HX Series HX1200i 2025 (CP-9020307-NA) (1200 W)",
+  "imagen": "https://media.solotodo.com/media/products/2590527_picture_1763120462.avif",
+  "pc": {
+   "watts": 1200,
+   "efficiency": "80 Plus Platinum",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 339990
  },
  {
   "slot": "psu",
@@ -3253,6 +5993,23 @@
  {
   "slot": "psu",
   "tipo": "psu",
+  "solotodo_id": 28746,
+  "name": "Gamemax GP-500 (500 W)",
+  "brand": "Gamemax",
+  "model": "GP-500 (500 W)",
+  "imagen": "https://media.solotodo.com/media/products/GP650_1-500x476.jpg",
+  "pc": {
+   "watts": 500,
+   "efficiency": "80 Plus Bronze",
+   "modular": false,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 40900
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
   "solotodo_id": 279631,
   "name": "Gamemax GS-650G (650 W)",
   "brand": "Gamemax",
@@ -3281,7 +6038,7 @@
    "modular": true,
    "form_factor": "SFX"
   },
-  "ofertas_al_generar": 3,
+  "ofertas_al_generar": 2,
   "precio_al_generar": 101500
  },
  {
@@ -3298,8 +6055,42 @@
    "modular": true,
    "form_factor": "SFX"
   },
-  "ofertas_al_generar": 3,
+  "ofertas_al_generar": 2,
   "precio_al_generar": 75900
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 384144,
+  "name": "Gamemax GS-750G WHITE (750 W)",
+  "brand": "Gamemax",
+  "model": "GS-750G WHITE (750 W)",
+  "imagen": "https://media.solotodo.com/media/products/2713672_picture_1773166151.webp",
+  "pc": {
+   "watts": 750,
+   "efficiency": "80 Plus Gold",
+   "modular": true,
+   "form_factor": "SFX"
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 112900
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 380528,
+  "name": "Gamemax GS-850G BK (850 W)",
+  "brand": "Gamemax",
+  "model": "GS-850G BK (850 W)",
+  "imagen": "https://media.solotodo.com/media/products/2694253_picture_1770370034.png",
+  "pc": {
+   "watts": 850,
+   "efficiency": "80 Plus",
+   "modular": true,
+   "form_factor": "SFX"
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 85900
  },
  {
   "slot": "psu",
@@ -3321,19 +6112,19 @@
  {
   "slot": "psu",
   "tipo": "psu",
-  "solotodo_id": 393680,
-  "name": "MSI MAG A1000GL PCIE5 WHITE (1000 W)",
-  "brand": "MSI",
-  "model": "MAG A1000GL PCIE5 WHITE (1000 W)",
-  "imagen": "https://media.solotodo.com/media/products/2767170_picture_1779888562.webp",
+  "solotodo_id": 84800,
+  "name": "Gigabyte GP-P450B (450 W)",
+  "brand": "Gigabyte",
+  "model": "GP-P450B (450 W)",
+  "imagen": "https://media.solotodo.com/media/products/1213261_picture_1597160931.jpg",
   "pc": {
-   "watts": 1000,
-   "efficiency": "80 Plus Gold",
-   "modular": true,
+   "watts": 450,
+   "efficiency": "80 Plus Bronze",
+   "modular": false,
    "form_factor": "ATX"
   },
-  "ofertas_al_generar": 2,
-  "precio_al_generar": 119900
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 39900
  },
  {
   "slot": "psu",
@@ -3349,25 +6140,25 @@
    "modular": true,
    "form_factor": "ATX"
   },
-  "ofertas_al_generar": 21,
-  "precio_al_generar": 109650
+  "ofertas_al_generar": 12,
+  "precio_al_generar": 109990
  },
  {
   "slot": "psu",
   "tipo": "psu",
-  "solotodo_id": 403641,
-  "name": "MSI MAG A1200PLS PCIE5 (1200 W)",
+  "solotodo_id": 421771,
+  "name": "MSI MAG A600DN II (600 W)",
   "brand": "MSI",
-  "model": "MAG A1200PLS PCIE5 (1200 W)",
-  "imagen": "https://media.solotodo.com/media/products/2314302",
+  "model": "MAG A600DN II (600 W)",
+  "imagen": "https://media.solotodo.com/media/products/2860863_picture_1794234807.webp",
   "pc": {
-   "watts": 1200,
-   "efficiency": "80 Plus Platinum",
-   "modular": true,
+   "watts": 600,
+   "efficiency": "80 Plus",
+   "modular": false,
    "form_factor": "ATX"
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 187990
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 36900
  },
  {
   "slot": "psu",
@@ -3383,8 +6174,25 @@
    "modular": false,
    "form_factor": "ATX"
   },
-  "ofertas_al_generar": 20,
+  "ofertas_al_generar": 16,
   "precio_al_generar": 43900
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 406700,
+  "name": "MSI MAG A700DN II (700 W)",
+  "brand": "MSI",
+  "model": "MAG A700DN II (700 W)",
+  "imagen": "https://media.solotodo.com/media/products/2336577",
+  "pc": {
+   "watts": 700,
+   "efficiency": "80 Plus",
+   "modular": false,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 49900
  },
  {
   "slot": "psu",
@@ -3401,7 +6209,109 @@
    "form_factor": "ATX"
   },
   "ofertas_al_generar": 4,
-  "precio_al_generar": 85990
+  "precio_al_generar": 74990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 394043,
+  "name": "MSI MAG A750GN PCIE5 (750 W)",
+  "brand": "MSI",
+  "model": "MAG A750GN PCIE5 (750 W)",
+  "imagen": "https://media.solotodo.com/media/products/2261437.png",
+  "pc": {
+   "watts": 750,
+   "efficiency": "80 Plus Gold",
+   "modular": false,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 73990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 394045,
+  "name": "MSI MAG A850GN PCIE5 (850 W)",
+  "brand": "MSI",
+  "model": "MAG A850GN PCIE5 (850 W)",
+  "imagen": "https://media.solotodo.com/media/products/2261250.png",
+  "pc": {
+   "watts": 850,
+   "efficiency": "80 Plus Gold",
+   "modular": false,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 74990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 280436,
+  "name": "Thermalright TR-KG650 (650 W)",
+  "brand": "Thermalright",
+  "model": "TR-KG650 (650 W)",
+  "imagen": "https://media.solotodo.com/media/products/2113634_picture_1754075333.jpg",
+  "pc": {
+   "watts": 650,
+   "efficiency": "80 Plus Gold",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 54990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 280358,
+  "name": "Thermalright TR-SP1000 (1000 W)",
+  "brand": "Thermalright",
+  "model": "TR-SP1000 (1000 W)",
+  "imagen": "https://media.solotodo.com/media/products/2113053_picture_1753964347.png",
+  "pc": {
+   "watts": 1000,
+   "efficiency": "80 Plus Platinum",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 89990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 360564,
+  "name": "Voltix Slim 500W (500 W)",
+  "brand": "Voltix",
+  "model": "Slim 500W (500 W)",
+  "imagen": "https://media.solotodo.com/media/products/2140466",
+  "pc": {
+   "watts": 500,
+   "efficiency": "Sin certificación",
+   "modular": false,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 20990
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 375110,
+  "name": "XPG Core Reactor II COREREACTORII1000G-BKCEU (1000 W)",
+  "brand": "XPG",
+  "model": "Core Reactor II COREREACTORII1000G-BKCEU (1000 W)",
+  "imagen": "https://media.solotodo.com/media/products/2663628_picture_1768996694.jpg",
+  "pc": {
+   "watts": 1000,
+   "efficiency": "80 Plus Gold",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 10,
+  "precio_al_generar": 119900
  },
  {
   "slot": "psu",
@@ -3417,7 +6327,7 @@
    "modular": false,
    "form_factor": "ATX"
   },
-  "ofertas_al_generar": 10,
+  "ofertas_al_generar": 9,
   "precio_al_generar": 42850
  },
  {
@@ -3436,6 +6346,23 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 219900
+ },
+ {
+  "slot": "psu",
+  "tipo": "psu",
+  "solotodo_id": 385343,
+  "name": "be quiet! Pure Power 13 M 1200W (BP029U2) (1200 W)",
+  "brand": "be quiet!",
+  "model": "Pure Power 13 M 1200W (BP029U2) (1200 W)",
+  "imagen": "https://media.solotodo.com/media/products/2721265_picture_1774538539.jpg",
+  "pc": {
+   "watts": 1200,
+   "efficiency": "80 Plus Gold",
+   "modular": true,
+   "form_factor": "ATX"
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 140900
  },
  {
   "slot": "psu",
@@ -3475,6 +6402,60 @@
  {
   "slot": "ram",
   "tipo": "ram",
+  "solotodo_id": 213778,
+  "name": "A-DATA XPG Gammix D35 AX4U320016G16A-SBKD35 (1 x 16 GB | DIMM DDR4-3200)",
+  "brand": "A-DATA",
+  "model": "XPG Gammix D35 AX4U320016G16A-SBKD35 (1 x 16 GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/1789429_picture_1690608995.webp",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 16,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 16
+  },
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 147500
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 213782,
+  "name": "A-DATA XPG Gammix D35 AX4U32008G16A-SBKD35 (1 x 8 GB | DIMM DDR4-3200)",
+  "brand": "A-DATA",
+  "model": "XPG Gammix D35 AX4U32008G16A-SBKD35 (1 x 8 GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/1789449_picture_1690609182.webp",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 8,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 16
+  },
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 79900
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 250364,
+  "name": "A-DATA XPG Lancer Blade AX5U5600C4616G-SLABBK (1 x 16 GB | DIMM DDR5-5600)",
+  "brand": "A-DATA",
+  "model": "XPG Lancer Blade AX5U5600C4616G-SLABBK (1 x 16 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/1935287_picture_1747923313.webp",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 16,
+   "modules": 1,
+   "speed_mts": 5600,
+   "cas": 46
+  },
+  "ofertas_al_generar": 12,
+  "precio_al_generar": 287990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
   "solotodo_id": 266857,
   "name": "A-DATA XPG Lancer Blade AX5U5600C468G-SLABBK (1 x 8 GB | DIMM DDR5-5600)",
   "brand": "A-DATA",
@@ -3489,6 +6470,24 @@
   },
   "ofertas_al_generar": 5,
   "precio_al_generar": 144990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 266685,
+  "name": "A-DATA XPG Lancer Blade RGB AX5U5600C468G-SLABRBK (1 x 8 GB | DIMM DDR5-5600)",
+  "brand": "A-DATA",
+  "model": "XPG Lancer Blade RGB AX5U5600C468G-SLABRBK (1 x 8 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/1926060_picture_1718382530.jpg",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 8,
+   "modules": 1,
+   "speed_mts": 5600,
+   "cas": 46
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 169900
  },
  {
   "slot": "ram",
@@ -3523,8 +6522,62 @@
    "speed_mts": 3200,
    "cas": 16
   },
-  "ofertas_al_generar": 9,
+  "ofertas_al_generar": 8,
   "precio_al_generar": 149490
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 254837,
+  "name": "A-DATA XPG Spectrix D35G AX4U320032G16A-SBKD35G (1 x 32 GB | DIMM DDR4-3200)",
+  "brand": "A-DATA",
+  "model": "XPG Spectrix D35G AX4U320032G16A-SBKD35G (1 x 32 GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/1770397_picture_1686720694.jpg",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 32,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 16
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 309950
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 129261,
+  "name": "Corsair Dominator Platinum RGB CMT32GX5M2B5200C40 (2 x 16GB | DIMM DDR5-5200)",
+  "brand": "Corsair",
+  "model": "Dominator Platinum RGB CMT32GX5M2B5200C40 (2 x 16GB | DIMM DDR5-5200)",
+  "imagen": "https://media.solotodo.com/media/products/1524340_picture_1641881226.jpg",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 32,
+   "modules": 2,
+   "speed_mts": 5200,
+   "cas": 40
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 579900
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 223840,
+  "name": "Corsair Dominator Platinum RGB CMT32GX5M2B5200C40W (2 x 16 GB | DIMM DDR5-5200)",
+  "brand": "Corsair",
+  "model": "Dominator Platinum RGB CMT32GX5M2B5200C40W (2 x 16 GB | DIMM DDR5-5200)",
+  "imagen": "https://media.solotodo.com/media/products/1838922_picture_1699427483.webp",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 32,
+   "modules": 2,
+   "speed_mts": 5200,
+   "cas": 40
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 579900
  },
  {
   "slot": "ram",
@@ -3577,26 +6630,26 @@
    "speed_mts": 5200,
    "cas": 40
   },
-  "ofertas_al_generar": 2,
+  "ofertas_al_generar": 1,
   "precio_al_generar": 139990
  },
  {
   "slot": "ram",
   "tipo": "ram",
-  "solotodo_id": 225488,
-  "name": "Corsair Vengeance RGB CMH32GX5M2B5600Z40 (2 x 16 GB | DIMM DDR5-5600)",
+  "solotodo_id": 426722,
+  "name": "Corsair Vengeance RGB CMH32GX5M1B5600Z40 (1 x 32 GB | DIMM DDR5-5600)",
   "brand": "Corsair",
-  "model": "Vengeance RGB CMH32GX5M2B5600Z40 (2 x 16 GB | DIMM DDR5-5600)",
-  "imagen": "https://media.solotodo.com/media/products/1647680_picture_1664436667.jpg",
+  "model": "Vengeance RGB CMH32GX5M1B5600Z40 (1 x 32 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/2879873_picture_1795447784.jfif",
   "pc": {
    "memory_type": "DDR5",
    "capacity_gb": 32,
-   "modules": 2,
+   "modules": 1,
    "speed_mts": 5600,
    "cas": 40
   },
   "ofertas_al_generar": 2,
-  "precio_al_generar": 637990
+  "precio_al_generar": 589990
  },
  {
   "slot": "ram",
@@ -3619,56 +6672,38 @@
  {
   "slot": "ram",
   "tipo": "ram",
-  "solotodo_id": 120644,
-  "name": "Corsair Vengeance RGB Pro SL CMH32GX4M2E3200C16W (2 x 16GB | DIMM DDR4-3200)",
-  "brand": "Corsair",
-  "model": "Vengeance RGB Pro SL CMH32GX4M2E3200C16W (2 x 16GB | DIMM DDR4-3200)",
-  "imagen": "https://media.solotodo.com/media/products/1461074_picture_1632171641.jpg",
-  "pc": {
-   "memory_type": "DDR4",
-   "capacity_gb": 32,
-   "modules": 2,
-   "speed_mts": 3200,
-   "cas": 16
-  },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 339872
- },
- {
-  "slot": "ram",
-  "tipo": "ram",
-  "solotodo_id": 422960,
-  "name": "Crucial Ballistix Sport AT BLS4K8G4D32AESTK (4 x 8 GB | DIMM DDR4-3200)",
+  "solotodo_id": 263308,
+  "name": "Crucial Pro CP16G60C36U5B (1 x 16 GB | DIMM DDR5-6000)",
   "brand": "Crucial",
-  "model": "Ballistix Sport AT BLS4K8G4D32AESTK (4 x 8 GB | DIMM DDR4-3200)",
-  "imagen": "https://media.solotodo.com/media/products/2365597.jpg",
+  "model": "Pro CP16G60C36U5B (1 x 16 GB | DIMM DDR5-6000)",
+  "imagen": "https://media.solotodo.com/media/products/2006209_picture_1735044164.png",
   "pc": {
-   "memory_type": "DDR4",
-   "capacity_gb": 32,
-   "modules": 4,
-   "speed_mts": 3200,
-   "cas": 16
+   "memory_type": "DDR5",
+   "capacity_gb": 16,
+   "modules": 1,
+   "speed_mts": 6000,
+   "cas": 36
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 259990
+  "precio_al_generar": 307990
  },
  {
   "slot": "ram",
   "tipo": "ram",
-  "solotodo_id": 413013,
-  "name": "EsGaming ESG32008S2 (1 x 8 GB | DIMM DDR4-3200)",
-  "brand": "EsGaming",
-  "model": "ESG32008S2 (1 x 8 GB | DIMM DDR4-3200)",
-  "imagen": "https://media.solotodo.com/media/products/2844095_picture_1791554159.jpg",
+  "solotodo_id": 73572,
+  "name": "G.Skill Trident Z F4-3000C15D-16GTZB (2 x 8GB | DIMM DDR4-3000)",
+  "brand": "G.Skill",
+  "model": "Trident Z F4-3000C15D-16GTZB (2 x 8GB | DIMM DDR4-3000)",
+  "imagen": "https://media.solotodo.com/media/products/F4-3000C15D-32GTZ.jpg",
   "pc": {
    "memory_type": "DDR4",
-   "capacity_gb": 8,
-   "modules": 1,
-   "speed_mts": 3200,
-   "cas": 16
+   "capacity_gb": 16,
+   "modules": 2,
+   "speed_mts": 3000,
+   "cas": 15
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 63990
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 149990
  },
  {
   "slot": "ram",
@@ -3687,6 +6722,42 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 199990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 426295,
+  "name": "Golden Memory GMD4G8HS3200CL19W (1 x 8 GB | DIMM DDR4-3200)",
+  "brand": "Golden Memory",
+  "model": "GMD4G8HS3200CL19W (1 x 8 GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/2392328.jpg",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 8,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 19
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 66990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 114342,
+  "name": "Hikvision Urien U10 HKED4161DAA2D1ZA2/8G (1 x 8GB | DIMM DDR4-3000)",
+  "brand": "Hikvision",
+  "model": "Urien U10 HKED4161DAA2D1ZA2/8G (1 x 8GB | DIMM DDR4-3000)",
+  "imagen": "https://media.solotodo.com/media/products/1414308_picture_1624992524.png",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 8,
+   "modules": 1,
+   "speed_mts": 3000,
+   "cas": 16
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 64900
  },
  {
   "slot": "ram",
@@ -3721,8 +6792,44 @@
    "speed_mts": 3200,
    "cas": 16
   },
-  "ofertas_al_generar": 11,
-  "precio_al_generar": 159990
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 127990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 145858,
+  "name": "Kingston Fury Beast KF432C16BB/32 (1 x 32GB | DIMM DDR4-3200)",
+  "brand": "Kingston",
+  "model": "Fury Beast KF432C16BB/32 (1 x 32GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/1473181_picture_1633952073.jpg",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 32,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 16
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 319990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 117945,
+  "name": "Kingston Fury Beast KF432C16BB/8 (1 x 8 GB | DIMM DDR4-3200)",
+  "brand": "Kingston",
+  "model": "Fury Beast KF432C16BB/8 (1 x 8 GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/1437078_picture_1628627252.jpg",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 8,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 16
+  },
+  "ofertas_al_generar": 16,
+  "precio_al_generar": 89500
  },
  {
   "slot": "ram",
@@ -3739,7 +6846,7 @@
    "speed_mts": 5600,
    "cas": 36
   },
-  "ofertas_al_generar": 10,
+  "ofertas_al_generar": 11,
   "precio_al_generar": 305900
  },
  {
@@ -3758,7 +6865,97 @@
    "cas": 36
   },
   "ofertas_al_generar": 11,
-  "precio_al_generar": 1309620
+  "precio_al_generar": 1339990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 406990,
+  "name": "Kingston Fury Beast KF556C36BBE2K2-64 (2 x 32 GB | DIMM DDR5-5600)",
+  "brand": "Kingston",
+  "model": "Fury Beast KF556C36BBE2K2-64 (2 x 32 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/2338529",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 64,
+   "modules": 2,
+   "speed_mts": 5600,
+   "cas": 36
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1590010
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 264856,
+  "name": "Kingston Fury Beast KF560C30BBEK2-32 (2 x 16 GB | DIMM DDR5-6000)",
+  "brand": "Kingston",
+  "model": "Fury Beast KF560C30BBEK2-32 (2 x 16 GB | DIMM DDR5-6000)",
+  "imagen": "https://media.solotodo.com/media/products/2012660_picture_1737639746.png",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 32,
+   "modules": 2,
+   "speed_mts": 6000,
+   "cas": 30
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 819990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 265390,
+  "name": "Kingston Fury Beast KF560C30BBEK2-64 (2 x 32 GB | DIMM DDR5-6000)",
+  "brand": "Kingston",
+  "model": "Fury Beast KF560C30BBEK2-64 (2 x 32 GB | DIMM DDR5-6000)",
+  "imagen": "https://media.solotodo.com/media/products/2012660_picture_1737639746.png",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 64,
+   "modules": 2,
+   "speed_mts": 6000,
+   "cas": 30
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 1736858
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 375308,
+  "name": "Kingston Fury Beast KF560C36BBE2-32 (1 x 32 GB | DIMM DDR5-6000)",
+  "brand": "Kingston",
+  "model": "Fury Beast KF560C36BBE2-32 (1 x 32 GB | DIMM DDR5-6000)",
+  "imagen": "https://media.solotodo.com/media/products/2665108_picture_1769086577.webp",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 32,
+   "modules": 1,
+   "speed_mts": 6000,
+   "cas": 36
+  },
+  "ofertas_al_generar": 13,
+  "precio_al_generar": 699490
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 219780,
+  "name": "Kingston Fury Beast RGB KF432C16BB2A/16 (1 x 16 GB | DIMM DDR4-3200)",
+  "brand": "Kingston",
+  "model": "Fury Beast RGB KF432C16BB2A/16 (1 x 16 GB | DIMM DDR4-3200)",
+  "imagen": "https://media.solotodo.com/media/products/1819087_picture_1695496351.jpg",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 16,
+   "modules": 1,
+   "speed_mts": 3200,
+   "cas": 16
+  },
+  "ofertas_al_generar": 5,
+  "precio_al_generar": 159990
  },
  {
   "slot": "ram",
@@ -3781,38 +6978,20 @@
  {
   "slot": "ram",
   "tipo": "ram",
-  "solotodo_id": 117457,
-  "name": "Kingston Fury Beast RGB KF432C16BBA/8 (1 x 8GB | DIMM DDR4-3200)",
+  "solotodo_id": 354683,
+  "name": "Kingston Fury Beast RGB KF556C36BBEA-64 (1 x 64 GB | DIMM DDR5-5600)",
   "brand": "Kingston",
-  "model": "Fury Beast RGB KF432C16BBA/8 (1 x 8GB | DIMM DDR4-3200)",
-  "imagen": "https://media.solotodo.com/media/products/1437088_picture_1628627449.jpg",
-  "pc": {
-   "memory_type": "DDR4",
-   "capacity_gb": 8,
-   "modules": 1,
-   "speed_mts": 3200,
-   "cas": 16
-  },
-  "ofertas_al_generar": 1,
-  "precio_al_generar": 900000
- },
- {
-  "slot": "ram",
-  "tipo": "ram",
-  "solotodo_id": 378138,
-  "name": "Kingston Fury Beast RGB KF552C40BB2A-32 (1 x 32 GB | DIMM DDR5-5200)",
-  "brand": "Kingston",
-  "model": "Fury Beast RGB KF552C40BB2A-32 (1 x 32 GB | DIMM DDR5-5200)",
-  "imagen": "https://media.solotodo.com/media/products/1668564_picture_1668671759.jpg",
+  "model": "Fury Beast RGB KF556C36BBEA-64 (1 x 64 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/1710187_picture_1674887725.jpg",
   "pc": {
    "memory_type": "DDR5",
-   "capacity_gb": 32,
+   "capacity_gb": 64,
    "modules": 1,
-   "speed_mts": 5200,
-   "cas": 40
+   "speed_mts": 5600,
+   "cas": 36
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 499990
+  "precio_al_generar": 1469990
  },
  {
   "slot": "ram",
@@ -3847,7 +7026,7 @@
    "speed_mts": 6000,
    "cas": 30
   },
-  "ofertas_al_generar": 6,
+  "ofertas_al_generar": 8,
   "precio_al_generar": 838990
  },
  {
@@ -3867,6 +7046,42 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 1699990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 265496,
+  "name": "Kingston KCP556UD8-32 (1 x 32 GB | DIMM DDR5-5600)",
+  "brand": "Kingston",
+  "model": "KCP556UD8-32 (1 x 32 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/2016280_picture_1738938962.avif",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 32,
+   "modules": 1,
+   "speed_mts": 5600,
+   "cas": 46
+  },
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 669990
+ },
+ {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 405342,
+  "name": "Macrovip Max MVX56N46/8 (1 x 8 GB | DIMM DDR5-5600)",
+  "brand": "Macrovip",
+  "model": "Max MVX56N46/8 (1 x 8 GB | DIMM DDR5-5600)",
+  "imagen": "https://media.solotodo.com/media/products/2822143_picture_1788523279.png",
+  "pc": {
+   "memory_type": "DDR5",
+   "capacity_gb": 8,
+   "modules": 1,
+   "speed_mts": 5600,
+   "cas": 46
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 139990
  },
  {
   "slot": "ram",
@@ -3905,20 +7120,86 @@
   "precio_al_generar": 139990
  },
  {
+  "slot": "ram",
+  "tipo": "ram",
+  "solotodo_id": 425683,
+  "name": "Team T-Force Vulcan Z TLZRD48G3000HC16CBK (2 x 8 GB | DIMM DDR4-3000)",
+  "brand": "Team",
+  "model": "T-Force Vulcan Z TLZRD48G3000HC16CBK (2 x 8 GB | DIMM DDR4-3000)",
+  "imagen": "https://media.solotodo.com/media/products/1286881_picture_1607955003.jpg",
+  "pc": {
+   "memory_type": "DDR4",
+   "capacity_gb": 16,
+   "modules": 2,
+   "speed_mts": 3000,
+   "cas": 16
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 139990
+ },
+ {
   "slot": "storage",
   "tipo": "hdd",
-  "solotodo_id": 4538,
-  "name": "Seagate Barracuda 1 TB (ST31000524AS)",
+  "solotodo_id": 41869,
+  "name": "Seagate Barracuda 4 TB (ST4000DM004)",
   "brand": "Seagate",
-  "model": "Barracuda 1 TB (ST31000524AS)",
-  "imagen": "https://media.solotodo.com/media/products/c31a11e2d9d806d15bd2f4b9447df35b_13113987501296944409_1.jpg",
+  "model": "Barracuda 4 TB (ST4000DM004)",
+  "imagen": "https://media.solotodo.com/media/products/709591_picture_1514644519.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 4000
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 197990
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 255325,
+  "name": "Toshiba N300 NAS 4 TB (HDWG740XZSTC)",
+  "brand": "Toshiba",
+  "model": "N300 NAS 4 TB (HDWG740XZSTC)",
+  "imagen": "https://media.solotodo.com/media/products/1962931_picture_1727426727.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 4000
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 269344
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 27364,
+  "name": "Toshiba P300 1 TB (HDWD110UZSVA)",
+  "brand": "Toshiba",
+  "model": "P300 1 TB (HDWD110UZSVA)",
+  "imagen": "https://media.solotodo.com/media/products/HDWD110XZSTA.jpg",
   "pc": {
    "interface": "SATA",
    "form": "3.5",
    "capacity_gb": 1000
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 109990
+  "precio_al_generar": 58990
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 256743,
+  "name": "Toshiba S300 8 TB (HDWTA80UZSVAR)",
+  "brand": "Toshiba",
+  "model": "S300 8 TB (HDWTA80UZSVAR)",
+  "imagen": "https://media.solotodo.com/media/products/1972039_picture_1729894766.png",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 8000
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 409990
  },
  {
   "slot": "storage",
@@ -3934,23 +7215,140 @@
    "capacity_gb": 2000
   },
   "ofertas_al_generar": 12,
-  "precio_al_generar": 193900
+  "precio_al_generar": 183008
  },
  {
   "slot": "storage",
   "tipo": "hdd",
-  "solotodo_id": 382217,
-  "name": "Western Digital Red Plus 4 TB (WD40EFZZ)",
+  "solotodo_id": 213779,
+  "name": "Western Digital Purple 1 TB (WD11PURZ)",
   "brand": "Western Digital",
-  "model": "Red Plus 4 TB (WD40EFZZ)",
-  "imagen": "https://media.solotodo.com/media/products/2703565_picture_1771927771.webp",
+  "model": "Purple 1 TB (WD11PURZ)",
+  "imagen": "https://media.solotodo.com/media/products/1789436_picture_1690609063.webp",
   "pc": {
    "interface": "SATA",
    "form": "3.5",
-   "capacity_gb": 4000
+   "capacity_gb": 1000
+  },
+  "ofertas_al_generar": 19,
+  "precio_al_generar": 119000
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 208856,
+  "name": "Western Digital Purple 6 TB (WD64PURZ)",
+  "brand": "Western Digital",
+  "model": "Purple 6 TB (WD64PURZ)",
+  "imagen": "https://media.solotodo.com/media/products/1764577_picture_1684907334.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 6000
+  },
+  "ofertas_al_generar": 10,
+  "precio_al_generar": 349990
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 211932,
+  "name": "Western Digital Purple Surveillance 2 TB (WD23PURZ)",
+  "brand": "Western Digital",
+  "model": "Purple Surveillance 2 TB (WD23PURZ)",
+  "imagen": "https://media.solotodo.com/media/products/1781198_picture_1697816519.webp",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 2000
+  },
+  "ofertas_al_generar": 11,
+  "precio_al_generar": 195000
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 230371,
+  "name": "Western Digital Purple Surveillance 8 TB (WD85PURZ)",
+  "brand": "Western Digital",
+  "model": "Purple Surveillance 8 TB (WD85PURZ)",
+  "imagen": "https://media.solotodo.com/media/products/1865876_picture_1705555587.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 8000
+  },
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 479990
+ },
+ {
+  "slot": "storage",
+  "tipo": "hdd",
+  "solotodo_id": 196810,
+  "name": "Western Digital Red Plus 6 TB (WD60EFPX)",
+  "brand": "Western Digital",
+  "model": "Red Plus 6 TB (WD60EFPX)",
+  "imagen": "https://media.solotodo.com/media/products/1747978_picture_1681074703.webp",
+  "pc": {
+   "interface": "SATA",
+   "form": "3.5",
+   "capacity_gb": 6000
   },
   "ofertas_al_generar": 5,
-  "precio_al_generar": 259844
+  "precio_al_generar": 399990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 219857,
+  "name": "A-DATA Legend 710 256 GB (ALEG-710-256GCS)",
+  "brand": "A-DATA",
+  "model": "Legend 710 256 GB (ALEG-710-256GCS)",
+  "imagen": "https://media.solotodo.com/media/products/1789502_picture_1690610077.jpg",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 256,
+   "read_mbps": 2400,
+   "pcie_gen": 3
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 68600
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 266706,
+  "name": "A-DATA Legend 860 500 GB (SLEG-860-500GCS)",
+  "brand": "A-DATA",
+  "model": "Legend 860 500 GB (SLEG-860-500GCS)",
+  "imagen": "https://media.solotodo.com/media/products/2020921_picture_1740459389.png",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 500,
+   "read_mbps": 6000,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 16,
+  "precio_al_generar": 95900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 237178,
+  "name": "A-DATA Ultimate SU650 2 TB (ASU650SS-2TT-R)",
+  "brand": "A-DATA",
+  "model": "Ultimate SU650 2 TB (ASU650SS-2TT-R)",
+  "imagen": "https://media.solotodo.com/media/products/1868161_picture_1705639306.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 2000,
+   "read_mbps": 520
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 279900
  },
  {
   "slot": "storage",
@@ -3966,8 +7364,95 @@
    "capacity_gb": 240,
    "read_mbps": 520
   },
-  "ofertas_al_generar": 17,
-  "precio_al_generar": 39900
+  "ofertas_al_generar": 15,
+  "precio_al_generar": 39990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 145308,
+  "name": "A-DATA Ultimate SU650 256 GB (ASU650SS-256GT-R)",
+  "brand": "A-DATA",
+  "model": "Ultimate SU650 256 GB (ASU650SS-256GT-R)",
+  "imagen": "https://media.solotodo.com/media/products/686512_picture_1508598119.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 256,
+   "read_mbps": 520
+  },
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 44990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 145307,
+  "name": "A-DATA Ultimate SU650 512 GB (ASU650SS-512GT-R)",
+  "brand": "A-DATA",
+  "model": "Ultimate SU650 512 GB (ASU650SS-512GT-R)",
+  "imagen": "https://media.solotodo.com/media/products/686512_picture_1508598119.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 512,
+   "read_mbps": 520
+  },
+  "ofertas_al_generar": 8,
+  "precio_al_generar": 74900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 127680,
+  "name": "A-DATA XPG Gammix S70 BLADE 1 TB (AGAMMIXS70B-1T-CS)",
+  "brand": "A-DATA",
+  "model": "XPG Gammix S70 BLADE 1 TB (AGAMMIXS70B-1T-CS)",
+  "imagen": "https://media.solotodo.com/media/products/1511911_picture_1639830542.png",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 1000,
+   "read_mbps": 7400,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 233850
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 65394,
+  "name": "A-DATA XPG Spectrix S40G RGB 512 GB (AS40G-512GT-C)",
+  "brand": "A-DATA",
+  "model": "XPG Spectrix S40G RGB 512 GB (AS40G-512GT-C)",
+  "imagen": "https://media.solotodo.com/media/products/978462_picture_1567007211.jpg",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 512,
+   "read_mbps": 3500,
+   "pcie_gen": 3
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 83990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 398347,
+  "name": "Advantech 1920 GB (SQF-S25C9-1K9GDSCC)",
+  "brand": "Advantech",
+  "model": "1920 GB (SQF-S25C9-1K9GDSCC)",
+  "imagen": "https://media.solotodo.com/media/products/2790813_picture_1783538926.webp",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 1920,
+   "read_mbps": 530
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 269910
  },
  {
   "slot": "storage",
@@ -4034,8 +7519,8 @@
    "capacity_gb": 2000,
    "read_mbps": 540
   },
-  "ofertas_al_generar": 4,
-  "precio_al_generar": 279900
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 269900
  },
  {
   "slot": "storage",
@@ -4053,6 +7538,23 @@
   },
   "ofertas_al_generar": 1,
   "precio_al_generar": 369900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 150086,
+  "name": "Crucial BX500 500 GB (CT500BX500SSD1)",
+  "brand": "Crucial",
+  "model": "BX500 500 GB (CT500BX500SSD1)",
+  "imagen": "https://media.solotodo.com/media/products/816995_picture_1536947993.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 500,
+   "read_mbps": 550
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 109900
  },
  {
   "slot": "storage",
@@ -4075,52 +7577,206 @@
  {
   "slot": "storage",
   "tipo": "ssd",
-  "solotodo_id": 395519,
-  "name": "Dell 3840 GB (345-BGSV)",
+  "solotodo_id": 397846,
+  "name": "Dell 1920 GB (345-BGSF)",
   "brand": "Dell",
-  "model": "3840 GB (345-BGSV)",
-  "imagen": "https://media.solotodo.com/media/products/2775865_picture_1780989537.png",
+  "model": "1920 GB (345-BGSF)",
+  "imagen": "https://media.solotodo.com/media/products/2788424_picture_1783156350.png",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 1920,
+   "read_mbps": 600
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 1169759
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 153321,
+  "name": "HP 1920 GB (P40504-B21)",
+  "brand": "HP",
+  "model": "1920 GB (P40504-B21)",
+  "imagen": "https://media.solotodo.com/media/products/1514275_picture_1640236049.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 1920
+  },
+  "ofertas_al_generar": 8,
+  "precio_al_generar": 7738150
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 403192,
+  "name": "HP 3840 GB (P18428-B21)",
+  "brand": "HP",
+  "model": "3840 GB (P18428-B21)",
+  "imagen": "https://media.solotodo.com/media/products/2312235",
   "pc": {
    "interface": "SATA",
    "form": "2.5",
    "capacity_gb": 3840
   },
-  "ofertas_al_generar": 3,
-  "precio_al_generar": 1491710
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1830900
  },
  {
   "slot": "storage",
   "tipo": "ssd",
-  "solotodo_id": 211934,
-  "name": "Kingston DC600M 1920 GB (SEDC600M/1920G)",
-  "brand": "Kingston",
-  "model": "DC600M 1920 GB (SEDC600M/1920G)",
-  "imagen": "https://media.solotodo.com/media/products/1781204_picture_1689366200.webp",
+  "solotodo_id": 384647,
+  "name": "HP 960 GB (P40498-B21)",
+  "brand": "HP",
+  "model": "960 GB (P40498-B21)",
+  "imagen": "https://media.solotodo.com/media/products/2208693.png",
   "pc": {
    "interface": "SATA",
    "form": "2.5",
-   "capacity_gb": 1920,
-   "read_mbps": 560
+   "capacity_gb": 960
   },
-  "ofertas_al_generar": 17,
-  "precio_al_generar": 1149990
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 7350284
  },
  {
   "slot": "storage",
   "tipo": "ssd",
-  "solotodo_id": 211873,
-  "name": "Kingston DC600M 960 GB (SEDC600M/960G)",
-  "brand": "Kingston",
-  "model": "DC600M 960 GB (SEDC600M/960G)",
-  "imagen": "https://media.solotodo.com/media/products/1780884_picture_1689260365.jpg",
+  "solotodo_id": 152950,
+  "name": "HP 960 GB (P47808-B21)",
+  "brand": "HP",
+  "model": "960 GB (P47808-B21)",
+  "imagen": "https://media.solotodo.com/media/products/1652897_picture_1665764132.jpg",
   "pc": {
    "interface": "SATA",
    "form": "2.5",
-   "capacity_gb": 960,
+   "capacity_gb": 960
+  },
+  "ofertas_al_generar": 7,
+  "precio_al_generar": 1155780
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 308599,
+  "name": "KingSpec 256 GB (NX-256GB-2280)",
+  "brand": "KingSpec",
+  "model": "256 GB (NX-256GB-2280)",
+  "imagen": "https://media.solotodo.com/media/products/1951873_picture_1725082776.webp",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 256,
+   "read_mbps": 3400,
+   "pcie_gen": 3
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 58900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 236250,
+  "name": "KingSpec 512 GB (P3-512GB)",
+  "brand": "KingSpec",
+  "model": "512 GB (P3-512GB)",
+  "imagen": "https://media.solotodo.com/media/products/1889048_picture_1709274095.png",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 512,
+   "read_mbps": 580
+  },
+  "ofertas_al_generar": 8,
+  "precio_al_generar": 74784
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 163547,
+  "name": "KingSpec P3 1 TB (P3-1TB)",
+  "brand": "KingSpec",
+  "model": "P3 1 TB (P3-1TB)",
+  "imagen": "https://media.solotodo.com/media/products/1693235_picture_1672874049.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 1000,
+   "read_mbps": 550
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 137181
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 211874,
+  "name": "Kingston DC600M 3840 GB (SEDC600M/3840G)",
+  "brand": "Kingston",
+  "model": "DC600M 3840 GB (SEDC600M/3840G)",
+  "imagen": "https://media.solotodo.com/media/products/1780895_picture_1689260544.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 3840,
    "read_mbps": 560
   },
   "ofertas_al_generar": 15,
-  "precio_al_generar": 719480
+  "precio_al_generar": 1899990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 160975,
+  "name": "Kingston FURY Renegade 4 TB (SFYRDK/4000G)",
+  "brand": "Kingston",
+  "model": "FURY Renegade 4 TB (SFYRDK/4000G)",
+  "imagen": "https://media.solotodo.com/media/products/1678015_picture_1670325749.jpg",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 4000,
+   "read_mbps": 7300,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 1399990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 273865,
+  "name": "Kingston FURY Renegade G5 1 TB (SFYR2S/1T0)",
+  "brand": "Kingston",
+  "model": "FURY Renegade G5 1 TB (SFYR2S/1T0)",
+  "imagen": "https://media.solotodo.com/media/products/2075864_picture_1747076063.webp",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 1000,
+   "read_mbps": 14200,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 17,
+  "precio_al_generar": 254990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 273866,
+  "name": "Kingston FURY Renegade G5 2 TB (SFYR2S/2T0)",
+  "brand": "Kingston",
+  "model": "FURY Renegade G5 2 TB (SFYR2S/2T0)",
+  "imagen": "https://media.solotodo.com/media/products/2075864_picture_1747076063.webp",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 2000,
+   "read_mbps": 14700,
+   "pcie_gen": 5
+  },
+  "ofertas_al_generar": 15,
+  "precio_al_generar": 466336
  },
  {
   "slot": "storage",
@@ -4143,6 +7799,60 @@
  {
   "slot": "storage",
   "tipo": "ssd",
+  "solotodo_id": 125630,
+  "name": "Kingston KC3000 2 TB (SKC3000D/2048G)",
+  "brand": "Kingston",
+  "model": "KC3000 2 TB (SKC3000D/2048G)",
+  "imagen": "https://media.solotodo.com/media/products/1497832_picture_1637408178.png",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 2000,
+   "read_mbps": 7000,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 429900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 125631,
+  "name": "Kingston KC3000 4 TB (SKC3000D/4096G)",
+  "brand": "Kingston",
+  "model": "KC3000 4 TB (SKC3000D/4096G)",
+  "imagen": "https://media.solotodo.com/media/products/1497832_picture_1637408178.png",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 4000,
+   "read_mbps": 7000,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 778490
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 125633,
+  "name": "Kingston KC3000 512 GB (SKC3000S/512G)",
+  "brand": "Kingston",
+  "model": "KC3000 512 GB (SKC3000S/512G)",
+  "imagen": "https://media.solotodo.com/media/products/1497853_picture_1637408388.jpg",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 512,
+   "read_mbps": 7000,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 174836
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
   "solotodo_id": 253373,
   "name": "Kingston NV3 1 TB (SNV3S/1000G)",
   "brand": "Kingston",
@@ -4155,8 +7865,8 @@
    "read_mbps": 6000,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 32,
-  "precio_al_generar": 149800
+  "ofertas_al_generar": 30,
+  "precio_al_generar": 149900
  },
  {
   "slot": "storage",
@@ -4173,8 +7883,8 @@
    "read_mbps": 6000,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 18,
-  "precio_al_generar": 299900
+  "ofertas_al_generar": 20,
+  "precio_al_generar": 308990
  },
  {
   "slot": "storage",
@@ -4191,7 +7901,7 @@
    "read_mbps": 6000,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 19,
+  "ofertas_al_generar": 18,
   "precio_al_generar": 599000
  },
  {
@@ -4209,8 +7919,76 @@
    "read_mbps": 5000,
    "pcie_gen": 4
   },
-  "ofertas_al_generar": 19,
-  "precio_al_generar": 99900
+  "ofertas_al_generar": 18,
+  "precio_al_generar": 101536
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 33674,
+  "name": "Kingston SSDNow A400 240 GB (SA400S37/240G)",
+  "brand": "Kingston",
+  "model": "SSDNow A400 240 GB (SA400S37/240G)",
+  "imagen": "https://media.solotodo.com/media/products/596745_picture_1490303275.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 240,
+   "read_mbps": 500
+  },
+  "ofertas_al_generar": 21,
+  "precio_al_generar": 59000
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 72887,
+  "name": "Kingston SSDNow A400 480 GB (SA400M8/480G)",
+  "brand": "Kingston",
+  "model": "SSDNow A400 480 GB (SA400M8/480G)",
+  "imagen": "https://media.solotodo.com/media/products/1058769_picture_1579915054.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "M.2",
+   "capacity_gb": 480,
+   "read_mbps": 500
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 72990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 33675,
+  "name": "Kingston SSDNow A400 480 GB (SA400S37/480G)",
+  "brand": "Kingston",
+  "model": "SSDNow A400 480 GB (SA400S37/480G)",
+  "imagen": "https://media.solotodo.com/media/products/596745_picture_1490303275.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 480,
+   "read_mbps": 500
+  },
+  "ofertas_al_generar": 27,
+  "precio_al_generar": 89000
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 43025,
+  "name": "Kingston SSDNow A400 960 GB (SA400S37/960G)",
+  "brand": "Kingston",
+  "model": "SSDNow A400 960 GB (SA400S37/960G)",
+  "imagen": "https://media.solotodo.com/media/products/596745_picture_1490303275.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 960,
+   "read_mbps": 500
+  },
+  "ofertas_al_generar": 22,
+  "precio_al_generar": 149000
  },
  {
   "slot": "storage",
@@ -4226,8 +8004,42 @@
    "capacity_gb": 480,
    "read_mbps": 500
   },
-  "ofertas_al_generar": 15,
+  "ofertas_al_generar": 14,
   "precio_al_generar": 69900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 407398,
+  "name": "Macrovip 240 GB (MV240GB)",
+  "brand": "Macrovip",
+  "model": "240 GB (MV240GB)",
+  "imagen": "https://media.solotodo.com/media/products/2829974_picture_1789664465.webp",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 240,
+   "read_mbps": 550
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 39990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 400796,
+  "name": "Macrovip 256 GB (MV256GB)",
+  "brand": "Macrovip",
+  "model": "256 GB (MV256GB)",
+  "imagen": "https://media.solotodo.com/media/products/2293151.png",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 256,
+   "read_mbps": 520
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 39990
  },
  {
   "slot": "storage",
@@ -4245,7 +8057,7 @@
    "pcie_gen": 4
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 49990
+  "precio_al_generar": 50990
  },
  {
   "slot": "storage",
@@ -4280,7 +8092,24 @@
    "read_mbps": 545
   },
   "ofertas_al_generar": 2,
-  "precio_al_generar": 99990
+  "precio_al_generar": 89990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 403373,
+  "name": "SanDisk SSD SATA 320 500 GB (SDSS31500GBB-000G0)",
+  "brand": "SanDisk",
+  "model": "SSD SATA 320 500 GB (SDSS31500GBB-000G0)",
+  "imagen": "https://media.solotodo.com/media/products/2311458.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 500,
+   "read_mbps": 545
+  },
+  "ofertas_al_generar": 2,
+  "precio_al_generar": 119990
  },
  {
   "slot": "storage",
@@ -4314,7 +8143,7 @@
    "capacity_gb": 512
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 104405
+  "precio_al_generar": 98910
  },
  {
   "slot": "storage",
@@ -4330,8 +8159,26 @@
    "capacity_gb": 256,
    "read_mbps": 520
   },
-  "ofertas_al_generar": 4,
+  "ofertas_al_generar": 3,
   "precio_al_generar": 40900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 124573,
+  "name": "Western Digital Blue SN570 250 GB (WDS250G3B0C)",
+  "brand": "Western Digital",
+  "model": "Blue SN570 250 GB (WDS250G3B0C)",
+  "imagen": "https://media.solotodo.com/media/products/1489610_picture_1636192959.jpg",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 250,
+   "read_mbps": 3300,
+   "pcie_gen": 3
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 84900
  },
  {
   "slot": "storage",
@@ -4347,8 +8194,59 @@
    "capacity_gb": 1000,
    "read_mbps": 545
   },
-  "ofertas_al_generar": 4,
+  "ofertas_al_generar": 3,
   "precio_al_generar": 139900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 355828,
+  "name": "Western Digital Green 1 TB (WDS100T5G0A)",
+  "brand": "Western Digital",
+  "model": "Green 1 TB (WDS100T5G0A)",
+  "imagen": "https://media.solotodo.com/media/products/2552350_picture_1758737727.webp",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 1000,
+   "read_mbps": 545
+  },
+  "ofertas_al_generar": 9,
+  "precio_al_generar": 129990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 363645,
+  "name": "Western Digital Green 250 GB (WDS250G5G0A)",
+  "brand": "Western Digital",
+  "model": "Green 250 GB (WDS250G5G0A)",
+  "imagen": "https://media.solotodo.com/media/products/2158325",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 250,
+   "read_mbps": 545
+  },
+  "ofertas_al_generar": 3,
+  "precio_al_generar": 98990
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 136354,
+  "name": "Western Digital Green 480 GB (WDS480G3G0A)",
+  "brand": "Western Digital",
+  "model": "Green 480 GB (WDS480G3G0A)",
+  "imagen": "https://media.solotodo.com/media/products/1571912_picture_1651038136.jpg",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 480,
+   "read_mbps": 545
+  },
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 89000
  },
  {
   "slot": "storage",
@@ -4365,7 +8263,7 @@
    "read_mbps": 545
   },
   "ofertas_al_generar": 1,
-  "precio_al_generar": 149990
+  "precio_al_generar": 139990
  },
  {
   "slot": "storage",
@@ -4383,5 +8281,57 @@
   },
   "ofertas_al_generar": 2,
   "precio_al_generar": 84900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 362977,
+  "name": "Western Digital Green SN3000 500 GB (WDS500G4G0E)",
+  "brand": "Western Digital",
+  "model": "Green SN3000 500 GB (WDS500G4G0E)",
+  "imagen": "https://media.solotodo.com/media/products/2597887_picture_1763749782.webp",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 500,
+   "read_mbps": 5000,
+   "pcie_gen": 4
+  },
+  "ofertas_al_generar": 6,
+  "precio_al_generar": 89900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 223048,
+  "name": "Western Digital Green SN350 250 GB (WDS250G2G0C)",
+  "brand": "Western Digital",
+  "model": "Green SN350 250 GB (WDS250G2G0C)",
+  "imagen": "https://media.solotodo.com/media/products/1836723_picture_1698840255.jpg",
+  "pc": {
+   "interface": "NVMe",
+   "form": "M.2",
+   "capacity_gb": 250,
+   "read_mbps": 2400,
+   "pcie_gen": 3
+  },
+  "ofertas_al_generar": 4,
+  "precio_al_generar": 69900
+ },
+ {
+  "slot": "storage",
+  "tipo": "ssd",
+  "solotodo_id": 410362,
+  "name": "X5 Data Pro 2 TB (B0GVMMR61L)",
+  "brand": "X5 Data Pro",
+  "model": "2 TB (B0GVMMR61L)",
+  "imagen": "https://media.solotodo.com/media/products/2345697",
+  "pc": {
+   "interface": "SATA",
+   "form": "2.5",
+   "capacity_gb": 2000
+  },
+  "ofertas_al_generar": 1,
+  "precio_al_generar": 222210
  }
 ]
