@@ -32,7 +32,8 @@ img { max-width: 100%; } blockquote { margin: 6pt 0; padding: 2pt 10pt; border-l
 .ref { padding-left: 1.27cm; text-indent: -1.27cm }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f3f6; padding: 6pt 8pt; margin: 4pt 0 10pt }
 pre code { font-size: 8pt; background: none; padding: 0 } p > img:only-child { display: block; max-height: 110mm; margin: 6pt auto }
-.mermaid { text-align: center; margin: 8pt 0; page-break-inside: avoid } .mermaid svg { max-height: 115mm }
+.mermaid { text-align: center; margin: 8pt 0; page-break-inside: avoid }
+p:has(+ ul), p:has(+ ol), p:has(+ table), p:has(+ .mermaid), p:has(+ p > img) { break-after: avoid } .mermaid svg { max-height: 115mm }
 @page { @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #666 } }
 @page :first { @bottom-right { content: none } }
 .portada { text-align: center; padding-top: 4.5cm; break-after: page } .portada p { margin: 3pt 0 }
