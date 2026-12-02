@@ -30,6 +30,8 @@ th, td { border: 1px solid #bbb; padding: 3pt 5pt; text-align: left; vertical-al
 tr { page-break-inside: avoid } code { font: 9pt 'DejaVu Sans Mono', monospace; background: #f1f3f6; padding: 0 2pt }
 img { max-width: 100%; } blockquote { margin: 6pt 0; padding: 2pt 10pt; border-left: 3px solid #c9a227; background: #fbf7e8 }
 .ref { padding-left: 1.27cm; text-indent: -1.27cm }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f3f6; padding: 6pt 8pt; margin: 4pt 0 10pt }
+pre code { font-size: 8pt; background: none; padding: 0 } p > img:only-child { display: block; max-height: 110mm; margin: 6pt auto }
 .mermaid { text-align: center; margin: 8pt 0; page-break-inside: avoid } .mermaid svg { max-height: 115mm }
 @page { @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #666 } }
 @page :first { @bottom-right { content: none } }
