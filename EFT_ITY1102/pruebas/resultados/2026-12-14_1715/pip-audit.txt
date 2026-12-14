@@ -1,0 +1,4 @@
+No known vulnerabilities found
+Name        Skip Reason
+----------- --------------------------------------------------------------------------
+solotodo-ai Dependency not found on PyPI and could not be audited: solotodo-ai (0.1.0)

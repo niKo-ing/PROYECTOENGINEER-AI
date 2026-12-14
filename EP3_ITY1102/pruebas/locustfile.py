@@ -24,8 +24,13 @@ PARES = [
 class Cliente(HttpUser):
     wait_time = between(0.05, 0.3)
 
+    _siguiente = 0
+
     def on_start(self):
-        self.key = {"X-API-Key": random.choice(KEYS)}
+        # Reparto en ronda: con llaves suficientes, cada usuario virtual tiene su propio cupo del límite de tasa
+        # (con random.choice dos usuarios podían compartir llave y recibir 429 que no son fallas de rendimiento).
+        self.key = {"X-API-Key": KEYS[Cliente._siguiente % len(KEYS)]}
+        Cliente._siguiente += 1
 
     def par(self):
         a, b = random.choice(PARES)

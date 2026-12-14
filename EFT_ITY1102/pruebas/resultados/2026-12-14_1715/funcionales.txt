@@ -1,0 +1,23 @@
+API (http://localhost)
+  [32m✔[0m /health
+  [32m✔[0m modelo de emparejamiento (remote)
+  [31m✘[0m el catálogo del armador está vacío (la siembra no corrió)
+  [33m![0m los procesadores aún no tienen precio: la API sincroniza con SoloTodo al minuto de arrancar (o: python -m app.pcbuilder.solotodo)
+  [32m✔[0m Swagger /docs
+  [32m✔[0m /metrics no es público sin token (401)
+  [33m![0m sin DEMO_EMAIL/DEMO_PASSWORD: se omiten cuenta, panel y asistente
+Monitoreo (http://localhost:3001)
+  [32m✔[0m Grafana responde
+  [32m✔[0m Prometheus lee: ['api', 'nodo', 'prometheus', 'worker']
+  [32m✔[0m dashboard «TodoBarato AI · Monitoreo en producción» cargado
+Frontend (http://localhost:3000)
+  [32m✔[0m /
+  [32m✔[0m /armar
+  [32m✔[0m /armar/asistente
+  [32m✔[0m /mis-pc
+  [32m✔[0m /guias
+  [32m✔[0m /observabilidad
+  [32m✔[0m archivos de Next (compilación de producción)
+  [32m✔[0m el frontend llega a la API (/api/v1)
+
+1 verificación(es) fallaron.
