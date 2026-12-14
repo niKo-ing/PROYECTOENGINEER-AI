@@ -125,6 +125,7 @@ enviaba a un LLM, lo que era lento y caro.</p>
 <tr><th>Origen</th><th>Observación</th><th>Cómo se incorporó</th></tr>
 <tr><td>EP1</td><td>Faltaba relacionar CPU/GPU/TPU y frameworks con la demanda, y comparar alternativas de integración</td><td>Sección 1.6 a (cómputo según la carga, GPU propia frente a API) y 1.3 c (alternativas)</td></tr>
 <tr><td>EP3 (docente)</td><td>SageMaker no disponible en el laboratorio</td><td>Entrenamiento en Google Colab y servicio con contrato SageMaker sobre EC2 + Auto Scaling (1.8 a)</td></tr>
+<tr><td>EFT</td><td>Cierre del curso de AWS Academy antes de grabar el demo final</td><td>Demo con la misma pila en local + evidencia medida en AWS en la EP2 y la EP3 (1.5 b, Anexo A)</td></tr>
 <tr><td>EFT (docente)</td><td>Se aprueba usar TodoBarato AI como caso en lugar de ShopFast</td><td>Todo el informe usa el caso propio; los requisitos del anexo (latencia, presupuesto, monitoreo, seguridad) se aplican igual</td></tr>
 </table>
 <div class="aviso"><b>Para el equipo:</b> agregar aquí, antes de entregar, cualquier otra observación que el docente haya dado en la retroalimentación de la EP3 o en los seguimientos.</div>
@@ -265,6 +266,7 @@ modelo → respuesta con decisión, probabilidad y razones (≈ 5 ms de inferenc
 (web, API, worker, modelo, RabbitMQ, Prometheus, Grafana, node-exporter), alarma de CloudWatch y regla de EventBridge; (2) la versión escalable:
 CloudFront (HTTPS) → ALB → Auto Scaling de 2 a 4 EC2 en dos zonas → RDS PostgreSQL. Los secretos (llave de API, token de métricas, contraseña de
 Grafana) se generan en cada despliegue y viajan cifrados por S3; nunca están en el repositorio.</p>
+<div class="aviso"><b>Estado al 14-12-2026: el curso de AWS Academy fue cerrado.</b> La arquitectura se desplegó y midió en AWS el 25-10-2026 (EP2: ALB, ASG en dos zonas, RDS, CloudFront, failover) y el 16-11-2026 (EP3: modelo, RabbitMQ, Locust, Auto Scaling de 2 a 4 réplicas). Esa evidencia se conserva en <code>EP2_ITY1102/evidencia/</code> y <code>EP3_ITY1102/evidencia/</code> (Anexo A). Después del cierre ya no es posible volver a levantar la cuenta, por lo que el demo final corre con <b>la misma pila</b> (<code>docker-compose.aws.yml</code>, las mismas imágenes y la misma configuración) en un computador local. Prometheus y Grafana se agregaron en la EFT y se verificaron con esa pila; en AWS el monitoreo verificado fue CloudWatch. Los scripts de despliegue siguen en el repositorio y funcionan con cualquier cuenta AWS que permita EC2.</div>
 <table>
 <tr><th>Falla</th><th>Mecanismo</th><th>Recuperación medida</th></tr>
 <tr><td>Proceso colgado</td><td>HEALTHCHECK de Docker + <code>restart: unless-stopped</code></td><td>&lt; 1 min</td></tr>
@@ -366,7 +368,7 @@ dependencia vulnerable (pytest 8.4.2, PYSEC-2026-1845). Detalle de controles y h
 <tr><td>Dashboard del modelo</td><td>Decisiones recientes, profundidad de la cola, métricas del modelo</td><td><code>/api/v1/ml/dashboard</code></td></tr>
 <tr><td>Trazas del asistente</td><td>Plan, herramientas, tokens y latencia por consulta</td><td><code>/observabilidad</code> (solo administradores)</td></tr>
 </table>
-<div class="fig"><img src="../evidencia/grafana-local.png" style="width:96%"><br>Figura 6. Dashboard de Grafana provisionado automáticamente (prueba con la misma pila de AWS en Docker; la captura en AWS se toma en el demo).</div>
+<div class="fig"><img src="../evidencia/grafana-local.png" style="width:96%"><br>Figura 6. Dashboard de Grafana provisionado automáticamente (misma pila de <code>docker-compose.aws.yml</code> ejecutada en local, porque el curso de AWS Academy se cerró antes de desplegarla con monitoreo).</div>
 
 <!-- ======================= 1.7 ======================= -->
 <h2 class="pb">1.7 Decisiones y calidad</h2>
@@ -447,7 +449,7 @@ y reconexión: 0 fallos en 3.870 solicitudes con la misma carga.</p>
 <tr><td>3</td><td>Entorno y datos de prueba</td><td>SQLite en memoria, 97 pares reservados, Docker</td><td class="ok">Aislado y reproducible</td></tr>
 <tr><td>4</td><td>Pruebas unitarias</td><td>pytest</td><td class="ok">21 de 21</td></tr>
 <tr><td>5</td><td>Pruebas de integración</td><td>pytest + TestClient + broker</td><td class="ok">19 de 19</td></tr>
-<tr><td>6</td><td>Funcionales de punta a punta</td><td><code>verificar_defensa.sh</code>, Postman</td><td>Contra AWS en el demo</td></tr>
+<tr><td>6</td><td>Funcionales de punta a punta</td><td><code>verificar_defensa.sh</code>, Postman</td><td>En el demo, con la pila local idéntica a la de AWS</td></tr>
 <tr><td>7</td><td>Validación del modelo</td><td><code>evaluar_modelo.py</code></td><td class="ok">5 de 5 criterios</td></tr>
 <tr><td>8</td><td>Rendimiento y escalabilidad</td><td>Locust, Auto Scaling</td><td class="ok">0 fallos; 2 → 4 réplicas</td></tr>
 <tr><td>9</td><td>Seguridad</td><td>pytest, bandit, pip-audit, escaneo dinámico, ZAP</td><td class="ok">31 de 31; 0 altas; 0 medias tras corregir</td></tr>
@@ -487,7 +489,7 @@ otra variante bajan a 67 % (la tienda omite la capacidad en el título) y los po
 <tr><td>El modelo se degrada con tiendas o categorías nuevas (deriva de datos)</td><td class="n">Media</td><td class="n">Alto</td><td>Panel de distribución de probabilidad y proporción de «ambiguos» en Grafana; reentrenamiento con decisiones auditadas</td><td>Ambiguos &gt; 20 %</td></tr>
 <tr><td>Dataset sintético de una sola tienda sobrestima la exactitud</td><td class="n">Alta</td><td class="n">Medio</td><td>Partición por producto, negativos difíciles, ruido realista; etiquetar pares reales entre tiendas</td><td>F1 en pares reales</td></tr>
 <tr><td>Una tienda cambia su HTML y rompe un conector</td><td class="n">Alta</td><td class="n">Medio</td><td>Conectores aislados; validación y auditoría de la ingesta</td><td>Ingesta con 0 productos</td></tr>
-<tr><td>El laboratorio borra la cuenta antes o durante el demo</td><td class="n">Alta</td><td class="n">Alto</td><td>Despliegue en un comando (~20 min), verificación automática y video grabado de respaldo</td><td>—</td></tr>
+<tr><td>El laboratorio borra la cuenta antes o durante el demo</td><td class="n">Alta</td><td class="n">Alto</td><td>Despliegue en un comando (~20 min), verificación automática, evidencia guardada y plan B local. <b>Se materializó el 14-12-2026</b> con el cierre del curso: el demo usa la pila local</td><td>—</td></tr>
 <tr><td>Fuga de llaves o secretos</td><td class="n">Baja</td><td class="n">Alto</td><td>Secretos generados en cada despliegue, cifrados en S3, nunca en el repositorio; llaves revocables</td><td>Alertas 401/429 en Grafana</td></tr>
 <tr><td>Abuso de la API (scraping, denegación de servicio)</td><td class="n">Media</td><td class="n">Medio</td><td>Límite de tasa por identidad, Auto Scaling, CloudFront (WAF en producción)</td><td>Tasa de 429</td></tr>
 <tr><td>Costo del LLM crece más que el tráfico</td><td class="n">Media</td><td class="n">Medio</td><td>Límite de herramientas y tokens, caché; el modelo propio reemplaza al LLM en el emparejamiento</td><td>Tokens por consulta</td></tr>
@@ -548,7 +550,16 @@ bash EFT_ITY1102/diagramas/renderizar.sh</pre>
 <tr><td>Entrenamiento en Colab</td><td><code>EP3_ITY1102/notebooks/EP3_ITY1102_Colab.ipynb</code></td></tr>
 <tr><td>Guion del demo funcional</td><td><code>EFT_ITY1102/GUION_DEMO.md</code></td></tr>
 </table>
-<div class="fig"><img src="../../EP3_ITY1102/evidencia/aws-dashboard.png" style="width:90%"><br>Figura A1. Dashboard del modelo servido desde AWS (URL, hora e instancia en la franja superior).</div>
+<h3>Evidencia del sistema funcionando en AWS (EP2 y EP3)</h3>
+<div class="fig"><img src="../../EP3_ITY1102/evidencia/aws-dashboard.png" style="width:90%"><br>Figura A1. Dashboard del modelo servido desde AWS (URL, hora e instancia en la franja superior), EP3.</div>
+<div class="fig"><img src="../../EP3_ITY1102/evidencia/aws-swagger.png" style="width:90%"><br>Figura A2. API REST documentada (Swagger) servida desde EC2 en AWS, EP3.</div>
+<div class="fig"><img src="../../EP2_ITY1102/evidencia/app-alb.png" style="width:90%"><br>Figura A3. La aplicación servida por el ALB con el catálogo leído desde RDS, EP2 (25-10-2026).</div>
+<div class="fig"><img src="../../EP2_ITY1102/evidencia/cw-replicas.png" style="width:48%"> <img src="../../EP2_ITY1102/evidencia/cw-cpu.png" style="width:48%"><br>Figura A4. CloudWatch: réplicas sanas y CPU durante la prueba de carga y el failover, EP2.</div>
+<table><tr><th>Auto Scaling (EP3, 16-11-2026, <code>asg-escalado.txt</code>)</th><th>Instancias</th><th>CPU media</th></tr>
+<tr><td>13:33:35 UTC, inicio de la carga (150 usuarios)</td><td class="n">2</td><td class="n">1,9 %</td></tr>
+<tr><td>13:38:00 UTC</td><td class="n">2</td><td class="n">98,2 %</td></tr>
+<tr><td>13:39:06 UTC, después de la alarma de la política</td><td class="n">4</td><td class="n">99,3 %</td></tr>
+<tr><td>13:42:23 UTC, réplicas nuevas en servicio</td><td class="n">4</td><td class="n">51,0 %</td></tr></table>
 
 <h2>Anexo B. Glosario</h2>
 <table>

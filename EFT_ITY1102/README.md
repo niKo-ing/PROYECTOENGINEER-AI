@@ -15,4 +15,4 @@ Caso: TodoBarato AI, aprobado por el docente en lugar de ShopFast.
 | Despliegue en AWS | `EP3_ITY1102/infra/desplegar_todo.sh` y `docs/entrega/DEPLOY_DEFENSA.md` |
 
 Pendiente del equipo antes de entregar: revisar los dos recuadros «Para el equipo» del informe (retroalimentación y declaración de uso de IA),
-desplegar, grabar el video siguiendo el guion y guardar la corrida de los 10 pasos contra AWS.
+grabar el video con la variante local del guion (el curso de AWS Academy se cerró el 14-12-2026; la evidencia en AWS es de la EP2 y la EP3) y guardar esa corrida de los 10 pasos.
