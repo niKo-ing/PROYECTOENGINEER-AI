@@ -3,7 +3,50 @@
 Qué debe verse: el sistema funcionando en AWS, el consumo de las APIs, un dashboard en tiempo real, al menos 8 de los 10 pasos de testeo,
 Grafana y las pruebas de seguridad. El guion dura ~7 min. **Grabar apenas termine el despliegue**: AWS Academy borra la cuenta ~2 h después.
 
-## Antes de grabar (fuera del video, ~25 min)
+> **14-12-2026: el curso de AWS Academy se cerró.** El demo se graba con la **misma pila** de AWS (`docker-compose.aws.yml`) en local,
+> y la parte de AWS se muestra con la evidencia medida en la EP2 y la EP3. Decirlo al inicio del video, sin rodeos. La variante
+> original con AWS queda más abajo por si el docente reabre el curso.
+
+## Variante local (la que corresponde ahora)
+
+### Antes de grabar (~15 min, fuera del video)
+
+Desde `wt-entregas`, con `GEMINI_API_KEY` en `.env`:
+
+```bash
+git pull origin master
+set -a; . ./.env; set +a
+( umask 077; printf 'GEMINI_API_KEY=%s\nAUTH_JWT_SECRET=%s\nMETRICS_TOKEN=%s\nGRAFANA_ADMIN_PASSWORD=clave-local\n' \
+  "$GEMINI_API_KEY" "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" > EP3_ITY1102/infra/secretos.env )
+cd EP3_ITY1102/infra && ln -sf secretos.env .env && ML_API_KEYS=clave-local docker compose -f docker-compose.aws.yml up -d --build && cd ../..
+GRAFANA_URL=http://localhost:3001 GRAFANA_PASSWORD=clave-local bash EP3_ITY1102/infra/verificar_defensa.sh --esperar http://localhost http://localhost:3000
+```
+
+Pestañas: web `http://localhost`, Swagger `http://localhost/docs`, dashboard del modelo `http://localhost/api/v1/ml/dashboard`,
+Grafana `http://localhost:3001` (admin / clave-local), el informe PDF abierto en el Anexo A y la carpeta `EP3_ITY1102/evidencia/`.
+Tráfico de fondo para Grafana:
+`ML_API_KEYS=clave-local .venv/bin/locust -f EP3_ITY1102/pruebas/locustfile.py --headless -u 20 -r 2 -t 600s --host http://localhost --only-summary &`
+
+### Guion (~7 min)
+
+| Tiempo | Pantalla | Qué mostrar | Idea a decir | Indicador |
+|---|---|---|---|---|
+| 0:00–0:30 | Web | Producto con precios por tienda | Problema del emparejamiento y modelo propio | IE1, IE2 |
+| 0:30–1:30 | Informe (figura 5 y Anexo A) | Diagrama de despliegue; capturas del dashboard y Swagger en AWS; CloudWatch; tabla del Auto Scaling 2 → 4 | «Esto corrió en AWS el 25-10 y el 16-11; el curso se cerró, así que hoy muestro la misma pila en local» | IE20, IE13 |
+| 1:30–2:45 | Postman o Swagger | `POST /api/v1/ml/match` iPhone 128 vs 256 GB → `no_match` con razón; par igual → `match`; sin llave → 401 | Modelo con datos reales y API protegida | IE18, IE21, IE22 |
+| 2:45–3:30 | Postman + dashboard | `POST /api/v1/ml/match/async` → 202; la decisión aparece en el dashboard | API → RabbitMQ → worker → modelo → BD | IE21, IE22 |
+| 3:30–4:45 | Grafana | Paneles en movimiento y las 7 reglas en *Alerting*; detener el modelo (en `EP3_ITY1102/infra`: `ML_API_KEYS=x docker compose -f docker-compose.aws.yml stop modelo`), esperar ~1 min y mostrar «ModeloNoResponde»; levantarlo con `start modelo` | Monitoreo y alertas en tiempo real | IE16, IE15 |
+| 4:45–6:30 | Terminal | `bash EFT_ITY1102/pruebas/ejecutar_10_pasos.sh http://localhost clave-local` (acelerar) y abrir `RESUMEN.md` | 10 pasos de testeo, todos ejecutados | IE23, IE25 |
+| 6:30–7:15 | Terminal | Paso 9: `escaneo-dinamico.md` y `pytest tests/seguridad -k rate_limit -v` | Seguridad: 401/403/429, inyecciones, cabeceras; 0 hallazgos altos | IE16 |
+| 7:15–7:40 | GitHub Actions | CI y CD en verde en master (pruebas, seguridad, imagen publicada) | Pipeline build → test → seguridad → publicar | IE7 |
+
+Al terminar:
+`cd EP3_ITY1102/infra && ML_API_KEYS=x docker compose -f docker-compose.aws.yml down -v && rm -f secretos.env .env`.
+Guardar `EFT_ITY1102/pruebas/resultados/<fecha>/` de esta corrida en el repositorio (es la evidencia de los 10 pasos).
+
+## Variante AWS (si se reabre el curso)
+
+### Antes de grabar (fuera del video, ~25 min)
 
 ```bash
 bash EP3_ITY1102/infra/desplegar_todo.sh            # ~15-20 min; al final imprime las URLs, la llave y la contraseña de Grafana
