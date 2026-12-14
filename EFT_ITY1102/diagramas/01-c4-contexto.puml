@@ -1,0 +1,26 @@
+@startuml 01-c4-contexto
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title TodoBarato AI · C4 Nivel 1 · Contexto del sistema (EFT)
+
+Person(comprador, "Comprador", "Busca productos, compara precios entre tiendas, arma un PC y conversa con el asistente.")
+Person(analista, "Analista de tienda / cliente API", "Consume la API de emparejamiento y de precios (X-API-Key o JWT).")
+Person(admin, "Administrador / equipo de operación", "Revisa el catálogo, lanza ingestas y vigila Grafana y las alarmas.")
+
+System(tb, "TodoBarato AI", "Comparador de precios con catálogo unificado, modelo de emparejamiento de productos (Random Forest), asistente RAG y agente de ahorro.")
+
+System_Ext(tiendas, "Tiendas en línea", "SP Digital, Paris, SoloTodo…: productos, precios y stock.")
+System_Ext(llm, "Google Gemini (AIaaS)", "LLM para el asistente, el agente y la desambiguación.")
+System_Ext(colab, "Google Colab", "Entrenamiento del modelo (SageMaker bloqueado en AWS Academy).")
+System_Ext(idp, "Supabase Auth", "Emite JWT de usuarios finales.")
+System_Ext(aws, "AWS", "EC2/ASG, ALB, CloudFront, RDS, S3, EventBridge, SNS, CloudWatch.")
+
+Rel(comprador, tb, "Busca, compara, conversa", "HTTPS")
+Rel(analista, tb, "POST /ml/match, /api/v1/products", "HTTPS · JSON")
+Rel(admin, tb, "Administra y monitorea", "HTTPS · Grafana")
+Rel(tb, tiendas, "Extrae precios (ingesta programada)", "HTTPS")
+Rel(tb, llm, "Genera respuestas y planes", "HTTPS")
+Rel(colab, tb, "Entrega match_model.joblib + metrics.json", "artefacto")
+Rel(tb, idp, "Valida tokens", "JWKS")
+Rel(tb, aws, "Se ejecuta sobre", "")
+@enduml

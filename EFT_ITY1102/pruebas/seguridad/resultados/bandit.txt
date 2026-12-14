@@ -1,0 +1,115 @@
+Run started:2026-12-14 16:01:05.136578+00:00
+
+Test results:
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: app/catalog/importar_solotodo.py:276:15
+275	    horas = horas or float(os.getenv("SOLOTODO_CATALOGO_HORAS", "12"))
+276	    time.sleep(random.uniform(30, 120))
+277	    while True:
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/ingestion/connectors/paris/url_discovery.py:100:16
+99	                    all_urls.extend(urls)
+100	                except Exception:
+101	                    continue
+102	            product_urls = [u for u in all_urls if u.endswith(".html")]
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/ingestion/connectors/paris/url_discovery.py:169:12
+168	                last_listing_url = listing_url
+169	            except Exception:
+170	                continue
+171	
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/ingestion/connectors/spdigital/url_discovery.py:240:12
+239	                last_listing_url = listing_url
+240	            except Exception:
+241	                continue
+242	
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/ingestion/url_discovery.py:206:12
+205	                    yield url
+206	            except Exception:
+207	                continue
+208	
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: app/pcbuilder/solotodo.py:263:15
+262	    horas = horas or float(os.getenv("SOLOTODO_SYNC_HORAS", "6"))
+263	    time.sleep(random.uniform(5, 60))
+264	    while True:
+
+--------------------------------------------------
+>> Issue: [B303:blacklist] Use of insecure MD2, MD4, MD5, or SHA1 hash function.
+   Severity: Medium   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b303-md5
+   Location: app/routers/eventos.py:69:22
+68	        return False
+69	    algoritmo = {"1": hashes.SHA1(), "2": hashes.SHA256()}.get(str(mensaje.get("SignatureVersion")))
+70	    if algoritmo is None:
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ml/dataset.py:98:10
+97	    """``products``: (id, nombre, marca)."""
+98	    rng = random.Random(seed)
+99	    pairs: list[Pair] = []
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: ml/dataset.py:123:4
+122	    ids = sorted({p.product_a for p in pairs})
+123	    random.Random(seed).shuffle(ids)
+124	    test_ids = set(ids[: max(1, int(len(ids) * test_fraction))])
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 20606
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 8
+		Medium: 1
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 9
+Files skipped (0):

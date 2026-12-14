@@ -57,6 +57,21 @@ Detalle en [`EP3_ITY1102/README.md`](../../EP3_ITY1102/README.md) y en el inform
 | IE9 Demostración en vivo | 10 % | Requiere el sistema desplegado en AWS: `desplegar.sh` (API, modelo y frontend) + `verificar_defensa.sh`; guía en [`DEPLOY_DEFENSA.md`](DEPLOY_DEFENSA.md), con plan B local. | **Equipo**; redesplegar |
 | IE12, IE13 Lenguaje técnico y respuestas | 15 % | — | **Equipo** |
 
+## ITY1102 · Evaluación Final Transversal
+
+Detalle en [`EFT_ITY1102/README.md`](../../EFT_ITY1102/README.md). Entrega: informe arc42 + demo funcional (video); sin presentación.
+
+| Exigencia | Evidencia | Estado |
+|---|---|---|
+| Informe 1.1–1.9 con C4, AIaaS, costos, riesgos, APA y declaración de IA | `EFT_ITY1102/documento/EFT_Equipo1_Estefania_Tapia_Espinoza.pdf` | Listo; **equipo**: revisar recuadros «Para el equipo» |
+| C4 de 4 niveles (contexto, contenedores, componentes, código) | `EFT_ITY1102/diagramas/` | Listo |
+| IE24 Infraestructura mínima (EC2, modelo, dataset, API, dashboard) | `desplegar_todo.sh`, `/api/v1/ml/*`, `EP3_ITY1102/modelo/` | Listo; **redesplegar para el video** |
+| CI/CD build, test, deploy | `.github/workflows/` (job `seguridad` nuevo; CD ahora corre en `master`) | Listo |
+| Monitoreo Prometheus + Grafana | `EP3_ITY1102/infra/monitoreo/` | Listo (PR 25) |
+| Testeo en 10 pasos (≥ 8 evidenciados) | `EFT_ITY1102/pruebas/` (corrida local guardada; repetir contra AWS) | Listo; **equipo**: correr contra AWS |
+| Pruebas de seguridad | `tests/seguridad/`, `EFT_ITY1102/pruebas/seguridad/` | Listo |
+| Video 5–8 min | `EFT_ITY1102/GUION_DEMO.md` | **Equipo**: grabar |
+
 ## Repositorio (las tres pautas)
 
 | Exigencia | Dónde |

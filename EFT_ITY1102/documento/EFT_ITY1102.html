@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>EFT ITY1102 · TodoBarato AI · Informe arc42</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm }
+body { font: 10pt/1.4 'Noto Sans', 'DejaVu Sans', sans-serif; color:#15171c }
+h1 { font-size: 22pt; margin: 0 0 6pt; line-height: 1.15 }
+h2 { font-size: 14.5pt; border-bottom: 1.5px solid #2f5bea; padding-bottom: 2pt; margin: 18pt 0 6pt; page-break-after: avoid }
+h3 { font-size: 11pt; margin: 11pt 0 3pt; page-break-after: avoid }
+p { margin: 4pt 0 } ul { margin: 3pt 0 4pt 14pt; padding: 0 } li { margin: 1pt 0 }
+code { font-size: 8.8pt; background:#f0f2f6; padding: 0 2pt; border-radius: 2px }
+pre { font-size: 8.3pt; background:#f5f6f9; padding: 5pt 7pt; border-radius: 3px; white-space: pre-wrap; page-break-inside: avoid }
+table { border-collapse: collapse; width: 100%; font-size: 8.9pt; margin: 5pt 0 7pt; page-break-inside: auto }
+tr { page-break-inside: avoid }
+th, td { border: 1px solid #cfd4dc; padding: 2.5pt 5pt; text-align: left; vertical-align: top }
+th { background:#eef1f7 }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums }
+img { max-width: 100% }
+.fig { text-align: center; font-size: 8.5pt; color:#555; margin: 6pt 0 8pt; page-break-inside: avoid }
+.fig img { border: 1px solid #e3e6ec }
+.pb { page-break-before: always }
+.nota { border-left: 3px solid #2f5bea; background:#f1f4fd; padding: 4pt 8pt; margin: 6pt 0; page-break-inside: avoid }
+.aviso { border-left: 3px solid #b7791f; background:#fdf6e7; padding: 4pt 8pt; margin: 6pt 0; page-break-inside: avoid }
+.ie { float: right; font-size: 8pt; color:#2f5bea; font-weight: 600; margin-top: 3pt }
+.ref p { padding-left: 1.27cm; text-indent: -1.27cm; margin: 3pt 0 }
+.portada { margin-top: 18mm } .mut { color:#667085 }
+.portada table { width: 80%; font-size: 10pt } .portada td:first-child { width: 32%; background:#f7f8fb; font-weight: 600 }
+.toc { columns: 2; font-size: 9.5pt } .toc p { margin: 1pt 0 }
+.ok { color:#1a7f37; font-weight: 600 } .warn { color:#9a6700; font-weight: 600 }
+</style></head><body>
+
+<div class="portada">
+<p class="mut">ITY1102 · Arquitectura de Sistemas de Inteligencia Artificial · Evaluación Final Transversal (EFT)</p>
+<h1>TodoBarato AI<br>Informe técnico y documentación de arquitectura (arc42)</h1>
+<p style="font-size:12pt">Comparador de precios con modelo propio de emparejamiento de productos, desplegado en AWS con monitoreo, seguridad y testeo en 10 pasos</p>
+<br>
+<table>
+<tr><td>Asignatura</td><td>Arquitectura de Sistemas de Inteligencia Artificial (ITY1102)</td></tr>
+<tr><td>Evaluación</td><td>Evaluación Final Transversal · Encargo (informe + infraestructura)</td></tr>
+<tr><td>Docente</td><td>Mateo Serna Fernández</td></tr>
+<tr><td>Equipo</td><td>Equipo 1: Nicolás Estefanía, Diego Tapia y Ariel Espinoza</td></tr>
+<tr><td>Caso</td><td>TodoBarato AI (caso propio del equipo, aprobado por el docente en reemplazo del caso ShopFast del anexo)</td></tr>
+<tr><td>Versión del sistema</td><td>3.0.0</td></tr>
+<tr><td>Repositorio</td><td>github.com/niKo-ing/PROYECTOENGINEER-AI · carpeta <code>EFT_ITY1102/</code></td></tr>
+<tr><td>Fecha</td><td>14 de diciembre de 2026</td></tr>
+</table>
+
+<h3 style="margin-top:14pt">Historial de versiones</h3>
+<table>
+<tr><th>Fecha</th><th>Versión</th><th>Descripción</th></tr>
+<tr><td>20-09-2026</td><td>1.1.0</td><td>EP1: componentes y simulación de la arquitectura en AWS.</td></tr>
+<tr><td>25-10-2026</td><td>2.0.0</td><td>EP2: C4 de 3 niveles, microservicios + eventos, dimensionamiento y costos, despliegue real con carga y failover.</td></tr>
+<tr><td>25-11-2026</td><td>2.5.0</td><td>EP3: modelo propio de emparejamiento (Random Forest), API segura, RabbitMQ, dashboard, Locust, Auto Scaling, Colab.</td></tr>
+<tr><td>14-12-2026</td><td>3.0.0</td><td>EFT: arc42 consolidado 1.1–1.9, C4 de 4 niveles, Prometheus + Grafana, testeo en 10 pasos, pruebas de seguridad, CI/CD con escaneo de seguridad.</td></tr>
+</table>
+</div>
+
+<h2 class="pb">Índice</h2>
+<div class="toc">
+<p><b>1.1 Introducción y objetivos</b> · caso, objetivos, coherencia, stakeholders y restricciones</p>
+<p><b>1.2 Contexto y alcance</b> · C4 nivel 1, interfaces externas y flujo de datos</p>
+<p><b>1.3 Estrategia de solución</b> · arquitectura, tecnologías, patrones y principios</p>
+<p><b>1.4 Bloques de construcción</b> · C4 niveles 2, 3 y 4 y relaciones</p>
+<p><b>1.5 Runtime y despliegue</b> · entrenamiento, predicción, APIs, AWS y CI/CD</p>
+<p><b>1.6 Recursos y conceptos clave</b> · cómputo, dimensionamiento, costos, seguridad, observabilidad</p>
+<p><b>1.7 Decisiones y calidad</b> · decisiones clave y requisitos de calidad medidos</p>
+<p><b>1.8 Integración y resultados</b> · AIaaS, integración del modelo, servicios distribuidos, testeo en 10 pasos</p>
+<p><b>1.9 Riesgos y referencias</b> · riesgos, mitigaciones y bibliografía APA</p>
+<p><b>Declaración de uso de IA</b> · <b>Anexo A</b> reproducción · <b>Anexo B</b> glosario</p>
+</div>
+<div class="nota"><b>Cómo leer este informe.</b> Cada afirmación técnica remite a un archivo del repositorio o a una medición. Las cifras del modelo
+salen de <code>EP3_ITY1102/modelo/metrics.json</code> y de <code>EFT_ITY1102/pruebas/evaluar_modelo.py</code>; las de rendimiento, de los CSV de Locust
+y de CloudWatch; las de seguridad, de <code>EFT_ITY1102/pruebas/seguridad/</code>. Todo se reproduce con los comandos del Anexo A.</div>
+
+<!-- ======================= 1.1 ======================= -->
+<h2>1.1 Introducción y objetivos</h2>
+<h3>a. Caso empresarial y objetivos del sistema de IA <span class="ie">IE1</span></h3>
+<p><b>TodoBarato AI</b> es una plataforma de inteligencia de precios para productos tecnológicos en Chile. Reúne las ofertas de distintas
+tiendas (SP Digital, Paris, SoloTodo y otras), las normaliza en un catálogo canónico y ofrece al comprador comparación de precios con
+historial, un armador de PC y un asistente conversacional con un agente de ahorro (LangGraph) que crea alertas y listas.</p>
+<p>El problema que resuelve la IA es el <b>emparejamiento de productos</b>: decidir si dos títulos de tiendas distintas describen el mismo producto
+(«Samsung Galaxy A54 128GB Negro» frente a «Celular Galaxy A54 5G 128 GB Negro»). Si se emparejan mal, el comparador mezcla precios de
+productos distintos (por ejemplo, un iPhone de 128 GB con uno de 256 GB) y la recomendación pierde valor; si no se emparejan, el usuario
+no ve la mejor oferta. Las reglas por GTIN, MPN y marca + modelo resuelven los casos con identificadores; el resto quedaba «ambiguo» y se
+enviaba a un LLM, lo que era lento y caro.</p>
+<table>
+<tr><th>Objetivo del sistema de IA</th><th>Meta medible</th><th>Resultado (sección)</th></tr>
+<tr><td>O1. Emparejar ofertas sin mezclar productos distintos</td><td>F1 ≥ 0,85 y precisión ≥ 0,90 en pares reservados; superar la línea base en ≥ 5 pp de F1</td><td class="ok">F1 0,908 · precisión 0,915 · +7,6 pp (1.8)</td></tr>
+<tr><td>O2. Responder rápido para integrarse en la ingesta y la API</td><td>Inferencia de un par p95 ≤ 50 ms; API del modelo p95 &lt; 500 ms en servidor</td><td class="ok">5 ms por par · lote de 64 en 14 ms (1.7)</td></tr>
+<tr><td>O3. Operar en la nube de forma segura y observable</td><td>Autenticación, HTTPS, límite de tasa; métricas y alertas en &lt; 5 min</td><td class="ok">31 pruebas de seguridad, 0 altas; Grafana + 7 alertas (1.6)</td></tr>
+<tr><td>O4. Escalar con la demanda dentro del presupuesto</td><td>0 errores con 150 usuarios; 2 → 4 réplicas automáticas; &lt; USD 200/mes</td><td class="ok">96.700 solicitudes, 0 fallos; USD ≈ 179/mes (1.6, 1.7)</td></tr>
+<tr><td>O5. Explicar cada decisión</td><td>Toda predicción devuelve razones legibles y queda auditada</td><td class="ok">Campo <code>reasons</code> + tabla <code>ai_match_decisions</code> (1.4)</td></tr>
+</table>
+
+<h3>b. Coherencia entre objetivos de la empresa y solución <span class="ie">IE2</span></h3>
+<table>
+<tr><th>Objetivo de negocio</th><th>Cómo lo apoya la solución</th></tr>
+<tr><td>Mostrar el precio más bajo real de un producto</td><td>El modelo agrupa bien las ofertas: la precisión alta (0,915) prioriza no mezclar productos, que es el error más caro.</td></tr>
+<tr><td>Ampliar el catálogo a más tiendas sin trabajo manual</td><td>El emparejamiento funciona solo con el título; no depende de que la tienda publique GTIN o MPN.</td></tr>
+<tr><td>Bajar el costo por producto ingestado</td><td>El modelo propio reemplaza llamadas al LLM en la zona gris: ~0,2 ms por par en CPU frente a segundos y tokens de un LLM.</td></tr>
+<tr><td>Confianza del usuario y de las tiendas</td><td>Cada decisión trae razones («las capacidades son distintas») y queda guardada para auditoría y reentrenamiento.</td></tr>
+<tr><td>Operar con un equipo pequeño y presupuesto acotado</td><td>Servicios en contenedores, despliegue con un comando, monitoreo y alertas automáticas, CI que bloquea cambios inseguros.</td></tr>
+</table>
+
+<h3>c. Stakeholders y restricciones <span class="ie">IE1</span></h3>
+<table>
+<tr><th>Stakeholder</th><th>Interés</th><th>Qué usa</th></tr>
+<tr><td>Comprador</td><td>Encontrar el mejor precio y armar compras con presupuesto</td><td>Web, comparador, armador de PC, asistente</td></tr>
+<tr><td>Cliente empresa / integrador (retailer, analista)</td><td>Consumir emparejamiento y precios desde sus sistemas</td><td>API REST con llave o JWT, Swagger</td></tr>
+<tr><td>Administrador del catálogo</td><td>Calidad del catálogo e ingestas</td><td>Panel de administración, dashboard del modelo, decisiones auditadas</td></tr>
+<tr><td>Equipo de operación (DevOps)</td><td>Disponibilidad, latencia, costo</td><td>Grafana, alertas de Prometheus, CloudWatch, scripts de despliegue</td></tr>
+<tr><td>Equipo de ciencia de datos</td><td>Calidad y mejora del modelo</td><td>Notebook de Colab, <code>metrics.json</code>, evaluación del paso 7</td></tr>
+<tr><td>Docente / institución</td><td>Cumplimiento de la pauta</td><td>Este informe, repositorio y demo</td></tr>
+</table>
+<table>
+<tr><th>Tipo</th><th>Restricción</th><th>Consecuencia en el diseño</th></tr>
+<tr><td>Entorno</td><td>AWS Academy: sin SageMaker (<code>CreateModel</code>, <code>CreateEndpoint</code>, <code>iam:PassRole</code> denegados), sin ECS/EKS/ECR/SQS/Bedrock; la cuenta se limpia ~2 h después de cada sesión</td><td>EC2 + Docker con contrato SageMaker; entrenamiento en Colab; despliegue idempotente en un comando (<code>desplegar_todo.sh</code>)</td></tr>
+<tr><td>Presupuesto</td><td>&lt; USD 200/mes en producción; USD 20 de laboratorio</td><td>Instancias t3 burstable, LLM por API, monitoreo autoalojado</td></tr>
+<tr><td>Técnica</td><td>Python 3.12, FastAPI, PostgreSQL, Next.js; modelo serializado con scikit-learn 1.9.1</td><td>Versión fijada en <code>pyproject.toml</code> y en la imagen del modelo (el artefacto no carga con 1.10)</td></tr>
+<tr><td>Datos</td><td>Sin pares reales etiquetados entre tiendas</td><td>Pares generados a partir de productos reales con ruido realista; registro de decisiones para etiquetar pares reales</td></tr>
+<tr><td>Legal</td><td>Ley 19.628 de protección de datos personales; términos de uso y límites de tasa de las tiendas</td><td>Enmascarado de datos personales, seudonimización en trazas, ingesta con pausas y límites</td></tr>
+<tr><td>Organizacional</td><td>Equipo de 3 estudiantes, entregas parciales cada ~4 semanas</td><td>Monolito modular desplegado como servicios; pruebas automáticas antes de cada despliegue</td></tr>
+</table>
+<h3>Retroalimentación incorporada</h3>
+<table>
+<tr><th>Origen</th><th>Observación</th><th>Cómo se incorporó</th></tr>
+<tr><td>EP1</td><td>Faltaba relacionar CPU/GPU/TPU y frameworks con la demanda, y comparar alternativas de integración</td><td>Sección 1.6 a (cómputo según la carga, GPU propia frente a API) y 1.3 c (alternativas)</td></tr>
+<tr><td>EP3 (docente)</td><td>SageMaker no disponible en el laboratorio</td><td>Entrenamiento en Google Colab y servicio con contrato SageMaker sobre EC2 + Auto Scaling (1.8 a)</td></tr>
+<tr><td>EFT (docente)</td><td>Se aprueba usar TodoBarato AI como caso en lugar de ShopFast</td><td>Todo el informe usa el caso propio; los requisitos del anexo (latencia, presupuesto, monitoreo, seguridad) se aplican igual</td></tr>
+</table>
+<div class="aviso"><b>Para el equipo:</b> agregar aquí, antes de entregar, cualquier otra observación que el docente haya dado en la retroalimentación de la EP3 o en los seguimientos.</div>
+
+<!-- ======================= 1.2 ======================= -->
+<h2 class="pb">1.2 Contexto y alcance</h2>
+<h3>a. Diagrama de contexto (C4 nivel 1) <span class="ie">IE9</span></h3>
+<div class="fig"><img src="../diagramas/png/01-c4-contexto.png" style="width:92%"><br>Figura 1. C4 nivel 1: TodoBarato AI, sus usuarios y los sistemas externos.</div>
+<p><b>Alcance.</b> Dentro: catálogo y comparador, modelo de emparejamiento y su API, flujo asíncrono, asistente y agente, despliegue en AWS,
+monitoreo, seguridad y testeo. Fuera: pagos y compras (el usuario compra en la tienda), aplicación móvil nativa, contratos con tiendas.</p>
+
+<h3>b. Interfaces externas, usuarios y flujo general de datos <span class="ie">IE22</span></h3>
+<table>
+<tr><th>Interfaz</th><th>Dirección y protocolo</th><th>Formato y seguridad</th></tr>
+<tr><td>Web (Next.js)</td><td>Usuario → CloudFront/ALB → web, HTTPS</td><td>HTML/JSON; JWT de Supabase Auth para funciones con cuenta</td></tr>
+<tr><td>API REST <code>/api/v1/*</code> y <code>/api/v1/ml/*</code></td><td>Clientes → API, HTTPS</td><td>JSON + OpenAPI en <code>/docs</code>; <code>X-API-Key</code> o JWT; 429 con <code>Retry-After</code></td></tr>
+<tr><td>Tiendas en línea</td><td>Worker → tiendas, HTTPS</td><td>HTML / JSON-LD; límites de tasa y pausas aleatorias al arrancar</td></tr>
+<tr><td>Google Gemini</td><td>API → Gemini, HTTPS</td><td>Texto del usuario delimitado como dato; datos personales enmascarados</td></tr>
+<tr><td>Supabase Auth</td><td>API → JWKS, HTTPS</td><td>Valida firma, emisor, audiencia y vencimiento</td></tr>
+<tr><td>Google Colab</td><td>Colab → repositorio / S3</td><td>Artefacto <code>match_model.joblib</code> + <code>metrics.json</code> versionados</td></tr>
+<tr><td>AWS (SNS)</td><td>EventBridge → SNS → API, HTTPS/HTTP firmado</td><td>Firma SNS verificada y tema esperado; 403 si no</td></tr>
+<tr><td>Prometheus / Grafana</td><td>Prometheus → <code>/metrics</code> (red interna); operación → Grafana :3001</td><td>Token Bearer para <code>/metrics</code>; Grafana con usuario, sin registro ni acceso anónimo</td></tr>
+</table>
+<p><b>Flujo general de datos.</b> (1) El worker extrae productos y precios de las tiendas y los normaliza. (2) Para cada oferta nueva, las reglas buscan
+coincidencia por identificadores; si no hay, el <b>modelo</b> compara el título con los candidatos y decide <code>match</code>, <code>no_match</code> o
+<code>ambiguous</code>. (3) La decisión, con su probabilidad y razones, se guarda en <code>ai_match_decisions</code> y la oferta se asocia al producto
+canónico. (4) Los usuarios consultan el catálogo, el historial y el asistente; los clientes empresa llaman a la API del modelo directamente.
+(5) Las métricas de cada solicitud y predicción llegan a Prometheus y se ven en Grafana.</p>
+
+<!-- ======================= 1.3 ======================= -->
+<h2>1.3 Estrategia de solución</h2>
+<h3>a. Arquitectura seleccionada y justificación técnica <span class="ie">IE11</span></h3>
+<p>Se eligió un <b>monolito modular desplegado como servicios</b> (web, API, worker, servicio del modelo) con <b>comunicación síncrona REST</b> para
+consultas interactivas y <b>asíncrona por cola</b> (RabbitMQ) para el emparejamiento masivo, más <b>eventos</b> (EventBridge → SNS) para disparar la
+ingesta. El modelo vive en un <b>contenedor propio con el contrato de SageMaker</b> (<code>/ping</code>, <code>/invocations</code>), de modo que el
+mismo artefacto corre en Docker local, en EC2 con Auto Scaling o en un endpoint de SageMaker sin cambiar código.</p>
+<p>Justificación: (1) la API y el worker escalan a ritmos distintos y se separan por ritmo de cambio y de escalado (Newman, 2021); (2) la cola desacopla
+la ingesta de la disponibilidad del modelo y absorbe ráfagas; (3) un modelo tabular pequeño (Random Forest) no necesita GPU ni un servicio gestionado
+caro; (4) el contrato SageMaker evita quedar atado al laboratorio.</p>
+
+<h3>b. Tecnologías, patrones y principios de diseño <span class="ie">IE11</span></h3>
+<table>
+<tr><th>Capa</th><th>Tecnología</th><th>Por qué</th></tr>
+<tr><td>API</td><td>Python 3.12, FastAPI, Pydantic, Uvicorn</td><td>Asíncrona, validación estricta y OpenAPI automática</td></tr>
+<tr><td>Modelo</td><td>scikit-learn 1.9.1, Random Forest (Breiman, 2001; Pedregosa et al., 2011)</td><td>Datos tabulares y pocos ejemplos: un bosque supera a una red y es interpretable</td></tr>
+<tr><td>Mensajería</td><td>RabbitMQ 3.13 (cola durable, ack manual, DLQ)</td><td>SQS y Amazon MQ bloqueados en el laboratorio; mismo patrón que SQS + DLQ</td></tr>
+<tr><td>Datos</td><td>PostgreSQL 17 (RDS), SQLAlchemy 2, Alembic</td><td>Relacional para catálogo e historial; migraciones versionadas</td></tr>
+<tr><td>IA generativa</td><td>LangGraph + Gemini (AIaaS)</td><td>Agente con plan, herramientas y memoria; LLM por API sin GPU propia</td></tr>
+<tr><td>Frontend</td><td>Next.js 16, React 19</td><td>SSR y proxy de la API</td></tr>
+<tr><td>Infraestructura</td><td>AWS EC2, Auto Scaling, ALB, CloudFront, RDS, S3, EventBridge, SNS, CloudWatch; Docker Compose</td><td>Servicios permitidos por AWS Academy</td></tr>
+<tr><td>Observabilidad</td><td>Prometheus 3.5, Grafana 12.1, node-exporter, CloudWatch</td><td>Métricas de aplicación y del modelo + infraestructura</td></tr>
+<tr><td>Calidad</td><td>pytest, Locust, bandit, pip-audit, OWASP ZAP, GitHub Actions</td><td>Testeo funcional, de carga y de seguridad automatizado</td></tr>
+</table>
+<table>
+<tr><th>Patrón</th><th>Dónde</th><th>Efecto medido</th></tr>
+<tr><td>Microservicios / separación por escalado</td><td>web, API, worker y modelo en contenedores separados</td><td>La API escaló de 2 a 4 réplicas sin tocar el worker</td></tr>
+<tr><td>Productor–consumidor con cola y DLQ</td><td><code>/ml/match/async</code> → RabbitMQ → worker</td><td>3 reintentos y luego <code>.dlq</code>; 0 mensajes perdidos en carga</td></tr>
+<tr><td>Event-driven (Pub/Sub)</td><td>EventBridge → SNS → API (ingesta cada 6 h)</td><td>Productor y consumidor desacoplados</td></tr>
+<tr><td>Strategy / Adapter</td><td><code>Scorer</code> con <code>LocalScorer</code> y <code>RemoteScorer</code>; proveedores LLM</td><td>Mismo código contra el modelo local, EC2 o SageMaker</td></tr>
+<tr><td>Reglas primero, IA después</td><td>Emparejamiento por identificadores y luego modelo</td><td>El modelo solo ve la zona gris</td></tr>
+<tr><td>Middleware (cadena de responsabilidad)</td><td>Métricas Prometheus, cabeceras de seguridad, CORS</td><td>Observabilidad y seguridad transversales sin tocar los endpoints</td></tr>
+<tr><td>Health check + autocuración</td><td><code>/health</code>, <code>/ml/health</code>, <code>/ping</code>; ALB + ASG</td><td>Reposición de una réplica en 219 s; ventana de error de 12 s</td></tr>
+</table>
+
+<h3>c. Cumplimiento de principios de diseño y alternativas consideradas <span class="ie">IE2</span></h3>
+<table>
+<tr><th>Principio</th><th>Cómo se cumple</th><th>Evidencia</th></tr>
+<tr><td>Escalabilidad</td><td>API y modelo sin estado; Auto Scaling por CPU al 50 %; worker escala agregando consumidores</td><td>2 → 4 réplicas con 150 usuarios, 230 req/s, 0 fallos</td></tr>
+<tr><td>Flexibilidad</td><td>Contrato SageMaker, <code>MATCH_MODEL_URL</code>, adaptadores de LLM, broker intercambiable</td><td>El mismo contenedor corre en local y en AWS</td></tr>
+<tr><td>Seguridad</td><td>Autenticación, autorización, límite de tasa, validación, cabeceras, secretos fuera del código, CI con escaneo</td><td>Sección 1.6 c y <code>INFORME_SEGURIDAD.md</code></td></tr>
+<tr><td>Observabilidad</td><td>Métricas RED por ruta y del modelo, 7 alertas, dashboard de 21 paneles</td><td>Sección 1.6 d</td></tr>
+<tr><td>Confiabilidad</td><td>Health checks, reinicio automático, DLQ, failover de réplica, despliegue reproducible</td><td>Sección 1.7 b</td></tr>
+</table>
+<table>
+<tr><th>Decisión</th><th>Alternativas</th><th>Por qué se descartaron</th></tr>
+<tr><td>Modelo propio Random Forest</td><td>LLM para todo; regresión logística; gradient boosting; red siamesa</td><td>LLM: lento y caro por par. Logística y boosting: F1 CV 0,901 y 0,908 frente a 0,910. Red: pocos datos, sin GPU, menos interpretable</td></tr>
+<tr><td>RabbitMQ</td><td>SQS, Amazon MQ, Kafka, llamadas síncronas</td><td>SQS/MQ bloqueados en el laboratorio; Kafka sobredimensionado; síncrono acopla la ingesta a la latencia del modelo</td></tr>
+<tr><td>EC2 + Docker + ASG</td><td>SageMaker endpoint, ECS Fargate, EKS, Lambda</td><td>Bloqueados en AWS Academy; Lambda sufre arranque en frío al cargar scikit-learn</td></tr>
+<tr><td>Prometheus + Grafana autoalojados</td><td>Solo CloudWatch; Amazon Managed Grafana</td><td>CloudWatch no ve métricas del modelo sin agente; Managed Grafana no disponible en el laboratorio</td></tr>
+<tr><td>Colab para entrenar</td><td>SageMaker Training, entrenar en EC2</td><td>SageMaker denegado; EC2 sin GPU y el modelo entrena en segundos en CPU</td></tr>
+</table>
+
+<!-- ======================= 1.4 ======================= -->
+<h2 class="pb">1.4 Bloques de construcción</h2>
+<h3>a. Diagramas C4: contenedores, componentes y código <span class="ie">IE9</span></h3>
+<p>El nivel 1 (contexto) está en la sección 1.2. Los cuatro niveles están en <code>EFT_ITY1102/diagramas/</code> (fuentes PlantUML y PNG/SVG).</p>
+<div class="fig"><img src="../diagramas/png/02-c4-contenedores.png" style="width:82%"><br>Figura 2. C4 nivel 2: contenedores.</div>
+<table>
+<tr><th>Contenedor</th><th>Responsabilidad</th><th>Escala</th></tr>
+<tr><td>Borde (CloudFront + ALB)</td><td>TLS, enrutamiento por ruta, health checks</td><td>Gestionado</td></tr>
+<tr><td>Aplicación web</td><td>Catálogo, comparador, armador de PC, chat</td><td>Réplicas con la API</td></tr>
+<tr><td>API REST</td><td>Catálogo, IA, agente y endpoints <code>/ml/*</code>; autenticación; <code>/metrics</code></td><td>Horizontal 2–4 (sin estado)</td></tr>
+<tr><td>Cola (RabbitMQ)</td><td><code>match.requests</code> + <code>.dlq</code></td><td>Una instancia (durable)</td></tr>
+<tr><td>Worker</td><td>Consume la cola, llama al modelo, guarda la decisión; ingesta</td><td>Horizontal por consumidores</td></tr>
+<tr><td>Servicio del modelo</td><td><code>/ping</code>, <code>/invocations</code>; carga el <code>.joblib</code></td><td>Horizontal (sin estado)</td></tr>
+<tr><td>Base de datos</td><td>Catálogo, historial, decisiones, memoria del agente</td><td>Vertical; Multi-AZ en producción</td></tr>
+<tr><td>Prometheus / Grafana</td><td>Métricas, alertas y dashboard</td><td>Una instancia</td></tr>
+</table>
+<div class="fig pb"><img src="../diagramas/png/03-c4-componentes.png" style="width:92%"><br>Figura 3. C4 nivel 3: componentes de la API y del flujo de IA.</div>
+<div class="fig"><img src="../diagramas/png/04-c4-codigo.png" style="width:100%"><br>Figura 4. C4 nivel 4: código del emparejamiento (clases y funciones reales de <code>ml/</code> y <code>app/</code>).</div>
+
+<h3>b. Relaciones e interrelaciones entre componentes <span class="ie">IE9</span></h3>
+<table>
+<tr><th>Origen → destino</th><th>Mecanismo</th><th>Contrato</th><th>Si falla</th></tr>
+<tr><td>Router ML → Cliente del modelo</td><td>Llamada en proceso a <code>Scorer.score()</code></td><td>Lista de pares → <code>decision</code>, <code>probability</code>, <code>reasons</code>, <code>model_version</code></td><td><code>ModelUnavailable</code> → HTTP 503</td></tr>
+<tr><td>RemoteScorer → Servicio del modelo</td><td>HTTP <code>POST /invocations</code>, timeout 5 s</td><td>JSON <code>{pairs: [...]}</code>, hasta 64 pares</td><td>Contador de errores + alerta <code>ModeloNoResponde</code></td></tr>
+<tr><td>Router ML → Broker → RabbitMQ</td><td>AMQP, mensaje persistente</td><td><code>{a, b, request_id}</code>; respuesta 202</td><td>Reintento 3 veces y DLQ</td></tr>
+<tr><td>Worker → Base de datos</td><td>SQLAlchemy, transacción</td><td>Fila en <code>ai_match_decisions</code></td><td>Mensaje no confirmado; se reintenta</td></tr>
+<tr><td>Middlewares → todos los routers</td><td>ASGI</td><td>Cabeceras y métricas por ruta</td><td>No bloquean la respuesta</td></tr>
+<tr><td>Prometheus → API y worker</td><td>HTTP pull cada 15 s</td><td>Formato de exposición Prometheus; Bearer</td><td>Alerta <code>ServicioCaido</code></td></tr>
+<tr><td>Asistente → Gemini</td><td>HTTPS</td><td>Prompt con evidencia del catálogo</td><td>Timeout y respuesta de respaldo</td></tr>
+</table>
+<p>En el nivel de código (Figura 4), el router y el worker dependen de la interfaz <code>Scorer</code> y no de una implementación: <code>get_scorer()</code>
+elige <code>RemoteScorer</code> si existe <code>MATCH_MODEL_URL</code> o <code>LocalScorer</code> en otro caso. <code>MatchModel</code> calcula 12 rasgos con
+<code>features.pair_features()</code> y aplica los umbrales 0,70 / 0,35. <code>train</code> produce el artefacto que <code>serve</code> expone.</p>
+
+<!-- ======================= 1.5 ======================= -->
+<h2 class="pb">1.5 Runtime y despliegue</h2>
+<h3>a. Flujos principales: entrenamiento, predicción y consumo de APIs <span class="ie">IE17</span></h3>
+<p><b>Entrenamiento</b> (Colab, <code>EP3_ITY1102/notebooks/EP3_ITY1102_Colab.ipynb</code>, o <code>python -m ml.train</code>): (1) carga 60 productos reales de
+Paris ingestados por los conectores; (2) genera 554 pares etiquetados: positivos reescritos como lo haría otra tienda (orden, abreviaturas, erratas,
+datos faltantes) y negativos difíciles (otra capacidad, otro color, otra marca); (3) separa por producto (374 entrenamiento, 97 prueba) para que
+ningún producto aparezca en ambos lados; (4) búsqueda en malla con validación cruzada agrupada de 5 pliegues sobre tres modelos; (5) guarda
+<code>match_model.joblib</code> y <code>metrics.json</code> (métricas, matriz de confusión, umbrales, importancia de rasgos). Semilla fija (7): el notebook
+reproduce exactamente las métricas desplegadas.</p>
+<p><b>Predicción síncrona</b>: cliente → <code>POST /api/v1/ml/match</code> con <code>X-API-Key</code> → autenticación y límite de tasa → <code>Scorer</code> →
+modelo → respuesta con decisión, probabilidad y razones (≈ 5 ms de inferencia).</p>
+<p><b>Predicción asíncrona</b>: cliente → <code>POST /api/v1/ml/match/async</code> → 202 con <code>request_id</code> → RabbitMQ → worker → modelo →
+<code>ai_match_decisions</code> → <code>GET /api/v1/ml/decisions</code> o el dashboard <code>/api/v1/ml/dashboard</code>.</p>
+<pre>curl -X POST https://&lt;dominio&gt;/api/v1/ml/match -H "X-API-Key: $LLAVE" -H "Content-Type: application/json" \
+     -d '{"a":"Apple iPhone 13 128GB Negro","b":"iPhone 13 256 GB Negro"}'
+→ {"decision":"no_match","probability":0.06,"reasons":["las capacidades (GB/TB) son distintas: es otra variante"],
+   "model_version":"20261116"}</pre>
+
+<h3>b. Infraestructura en AWS y estrategia de disponibilidad <span class="ie">IE13</span></h3>
+<div class="fig"><img src="../diagramas/png/05-despliegue-aws.png" style="width:96%"><br>Figura 5. Despliegue en AWS Academy: instancia de demostración con monitoreo y versión escalable.</div>
+<p><code>EP3_ITY1102/infra/desplegar_todo.sh</code> despliega todo en ~15–20 min y verifica que responda: (1) una EC2 t3.medium con Docker Compose
+(web, API, worker, modelo, RabbitMQ, Prometheus, Grafana, node-exporter), alarma de CloudWatch y regla de EventBridge; (2) la versión escalable:
+CloudFront (HTTPS) → ALB → Auto Scaling de 2 a 4 EC2 en dos zonas → RDS PostgreSQL. Los secretos (llave de API, token de métricas, contraseña de
+Grafana) se generan en cada despliegue y viajan cifrados por S3; nunca están en el repositorio.</p>
+<table>
+<tr><th>Falla</th><th>Mecanismo</th><th>Recuperación medida</th></tr>
+<tr><td>Proceso colgado</td><td>HEALTHCHECK de Docker + <code>restart: unless-stopped</code></td><td>&lt; 1 min</td></tr>
+<tr><td>Instancia caída</td><td>ALB la retira (health check 5 s × 2); el ASG lanza otra</td><td>502 durante ~12 s; reposición en 219 s</td></tr>
+<tr><td>Zona caída</td><td>Réplicas en us-east-1a y 1b</td><td>Continúa con la otra zona</td></tr>
+<tr><td>Modelo caído</td><td>API responde 503; la cola retiene los mensajes; alerta en Grafana</td><td>Sin pérdida de mensajes asíncronos</td></tr>
+<tr><td>Base de datos</td><td>RDS con backup diario y PITR (Multi-AZ en producción)</td><td>RPO 5 min · RTO ~15 min</td></tr>
+<tr><td>Cuenta del laboratorio borrada</td><td>Despliegue idempotente desde el repositorio</td><td>~20 min</td></tr>
+</table>
+
+<h3>c. Estrategia CI/CD y pipeline implementado <span class="ie">IE7</span></h3>
+<table>
+<tr><th>Etapa</th><th>Workflow (GitHub Actions)</th><th>Qué hace</th><th>Bloquea si</th></tr>
+<tr><td>Build</td><td><code>backend.yml</code>, <code>frontend.yml</code></td><td>Instala dependencias fijadas; lint y build de Next.js</td><td>Falla la compilación o el lint</td></tr>
+<tr><td>Test</td><td><code>backend.yml</code> (en cada PR y push a master)</td><td>Suite completa de pytest (1.160 pruebas)</td><td>Cualquier prueba falla</td></tr>
+<tr><td>Seguridad</td><td>job <code>seguridad</code> en <code>backend.yml</code> y <code>cd.yml</code></td><td>bandit (SAST), pip-audit (dependencias), 31 pruebas de seguridad</td><td>Hallazgo alto o vulnerabilidad conocida</td></tr>
+<tr><td>Publicación</td><td><code>cd.yml</code> → <code>build-and-publish</code></td><td>Imagen Docker del backend a GHCR con etiqueta del commit y <code>latest</code></td><td>Falla alguno de los tres jobs anteriores</td></tr>
+<tr><td>Despliegue</td><td><code>cd.yml</code> → <code>deploy</code> + <code>desplegar_todo.sh</code></td><td>Verifica la imagen publicada y su <code>/health</code>; el despliegue en AWS se lanza con el script</td><td><code>verificar_defensa.sh</code> falla</td></tr>
+</table>
+<p>El despliegue a AWS Academy no corre desde GitHub porque las credenciales del laboratorio cambian en cada sesión y no se deben guardar como
+secretos permanentes; el script recibe las credenciales al momento, no las guarda y termina con una verificación automática (salud, modelo,
+autenticación, <code>/metrics</code> protegido, Grafana y su dashboard). Durante la EFT se corrigió que <code>cd.yml</code> solo se activaba con la rama
+<code>main</code>, que no existe (la rama principal es <code>master</code>).</p>
+
+<!-- ======================= 1.6 ======================= -->
+<h2 class="pb">1.6 Recursos y conceptos clave</h2>
+<h3>a. Infraestructura computacional, frameworks y servicios cloud según el modelo <span class="ie">IE4</span></h3>
+<table>
+<tr><th>Carga</th><th>Demanda</th><th>Recurso elegido</th><th>Por qué no otro</th></tr>
+<tr><td>Entrenamiento del Random Forest</td><td>554 pares × 12 rasgos; segundos en CPU</td><td>CPU de Colab (gratis)</td><td>GPU/TPU no aportan a árboles de decisión ni a un dataset de este tamaño</td></tr>
+<tr><td>Inferencia del modelo</td><td>~0,2 ms por par en lote; 100 MB de RAM</td><td>CPU en el mismo EC2 t3 que la API</td><td>Una GPU (g5.xlarge ≈ USD 734/mes) quedaría ociosa</td></tr>
+<tr><td>API y worker</td><td>I/O-bound (base, LLM, cola); ~22 req/s por réplica t3.small, ~100 req/s por t3.medium</td><td>t3 burstable, 2–4 réplicas</td><td>Instancias de cómputo fijo cuestan más en reposo</td></tr>
+<tr><td>Asistente (LLM)</td><td>~338 M tokens de entrada/mes con 5.000 usuarios</td><td>Gemini Flash-Lite por API (AIaaS)</td><td>Modelo abierto en GPU propia: 13× más caro</td></tr>
+<tr><td>Monitoreo</td><td>~2.000 series, 7 días de retención</td><td>Prometheus y Grafana en contenedores</td><td>Sin costo adicional de servicio gestionado</td></tr>
+</table>
+<p>Frameworks: scikit-learn (modelo), FastAPI (API y servicio del modelo), LangGraph (agente), SQLAlchemy (datos), prometheus-client (métricas).
+No se usan TensorFlow ni PyTorch: no hay redes neuronales que entrenar.</p>
+
+<h3>b. Dimensionamiento, costos estimados y objetivos de rendimiento <span class="ie">IE9</span></h3>
+<table>
+<tr><th>Supuesto (lanzamiento, 12 meses)</th><th class="n">Valor</th><th>Derivación</th></tr>
+<tr><td>Usuarios activos al mes</td><td class="n">5.000</td><td>Meta comercial del primer año</td></tr>
+<tr><td>Solicitudes a la API por día</td><td class="n">28.800</td><td>1.200 sesiones × 8 páginas × 3 llamadas</td></tr>
+<tr><td>Tráfico medio / pico</td><td class="n">0,33 / 2,0 req/s</td><td>Factor 6 en la tarde-noche</td></tr>
+<tr><td>Pares a emparejar por ingesta</td><td class="n">≈ 20.000</td><td>~5.000 ofertas nuevas × 4 candidatos, cada 6 h</td></tr>
+<tr><td>Capacidad medida</td><td class="n">~100 req/s</td><td>Una t3.medium con la mezcla de carga del modelo (1.7)</td></tr>
+</table>
+<p>Con lotes de 64 pares, emparejar una ingesta completa toma ≈ 5 s de CPU: el modelo no es el cuello de botella; lo es la CPU de la API en horas punta,
+por eso se escala la API por CPU.</p>
+<table>
+<tr><th>Servicio (us-east-1, AWS Pricing Calculator)</th><th>Configuración</th><th class="n">USD/mes</th></tr>
+<tr><td>EC2 (API + web + modelo)</td><td>2 × t3.small On-Demand + EBS 20 GB</td><td class="n">33,57</td></tr>
+<tr><td>EC2 (worker + RabbitMQ + Prometheus + Grafana)</td><td>1 × t3.small + EBS 20 GB (+10 GB para métricas)</td><td class="n">17,58</td></tr>
+<tr><td>RDS PostgreSQL</td><td>db.t4g.micro Multi-AZ, 20 GB gp3</td><td class="n">27,96</td></tr>
+<tr><td>Application Load Balancer</td><td>1 ALB, 3 reglas, 20 GB/mes</td><td class="n">16,90</td></tr>
+<tr><td>VPC (IPv4 públicas)</td><td>5 direcciones</td><td class="n">18,25</td></tr>
+<tr><td>CloudWatch</td><td>21 métricas, 1 dashboard, 5 alarmas</td><td class="n">6,80</td></tr>
+<tr><td>S3, CloudFront, SNS, EventBridge</td><td>5 GB; capa gratuita para el resto; 20 GB de salida</td><td class="n">1,98</td></tr>
+<tr><td>LLM (Gemini Flash-Lite)</td><td>338 M tokens de entrada + 54 M de salida</td><td class="n">55,35</td></tr>
+<tr><td>Entrenamiento (Colab)</td><td>Plan gratuito; reentrenamiento semanal en CPU</td><td class="n">0,00</td></tr>
+<tr><th colspan="2">Total mensual estimado (presupuesto: USD 200)</th><th class="n">178,39</th></tr>
+</table>
+<p class="mut">Base: presupuesto de la EP2 en AWS Pricing Calculator (25-10-2026), más 10 GB de EBS para métricas (USD 0,80). Precios de lista on-demand; verificar
+en la calculadora antes de comprometer gasto. Ahorros posibles: Savings Plan de 1 año (−30 a −40 % en EC2 y RDS) y LLM Nova Lite en Bedrock (−USD 22).
+Un endpoint de SageMaker ml.m5.large en tiempo real (≈ USD 85/mes) llevaría el total a ~USD 263: solo se justifica con más volumen; SageMaker
+Serverless Inference (pago por invocación) es la alternativa gestionada dentro del presupuesto.</p>
+<table>
+<tr><th>Objetivo de rendimiento</th><th>Meta</th><th>Medido</th></tr>
+<tr><td>Inferencia de un par (p95)</td><td>≤ 50 ms</td><td class="ok">5,2 ms</td></tr>
+<tr><td>API del modelo (p95, en servidor)</td><td>&lt; 500 ms</td><td class="ok">220 ms local con 20 usuarios; alerta en Grafana si supera 0,5 s</td></tr>
+<tr><td>API del modelo (p95, desde Chile a us-east-1)</td><td>&lt; 1,5 s</td><td class="ok">570 ms (20 usuarios) · 900 ms (150 usuarios con ASG); incluye ~250 ms de red</td></tr>
+<tr><td>Errores con la carga de diseño</td><td>≤ 1 %</td><td class="ok">0 % en todas las corridas en AWS</td></tr>
+<tr><td>Escalado</td><td>2 → 4 réplicas con CPU &gt; 50 %</td><td class="ok">Escaló a las 13:38:41 UTC con 150 usuarios</td></tr>
+</table>
+
+<h3>c. Seguridad, escalabilidad, monitoreo y resiliencia <span class="ie">IE15</span></h3>
+<table>
+<tr><th>Ámbito</th><th>Medidas implementadas</th></tr>
+<tr><td>Autenticación</td><td>Llave de API (<code>X-API-Key</code>, comparación en tiempo constante) o JWT HS256 con emisor, audiencia y vencimiento; contraseñas con scrypt y sal</td></tr>
+<tr><td>Autorización</td><td>Rol de administrador para panel y observabilidad (403); RLS en tablas del agente</td></tr>
+<tr><td>Abuso</td><td>Límite de tasa por identidad con ventana deslizante (429 + <code>Retry-After</code>); no se puede evadir cambiando <code>X-Forwarded-For</code></td></tr>
+<tr><td>Entradas</td><td>Pydantic con largos máximos (422 sin trazas internas); SQL parametrizado; detección de inyección de instrucciones al LLM</td></tr>
+<tr><td>Datos</td><td>Correos, RUT y teléfonos enmascarados antes de registrar; usuario seudonimizado; exportación y borrado de datos del usuario</td></tr>
+<tr><td>Transporte y borde</td><td>HTTPS TLS 1.2+ en CloudFront; cabeceras <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, <code>no-store</code> en la API; sin cabecera <code>Server</code></td></tr>
+<tr><td>Infraestructura</td><td>IMDSv2 obligatorio; puertos internos sin exponer (RabbitMQ, modelo, Prometheus); <code>/metrics</code> con token; Grafana sin registro ni acceso anónimo; secretos generados al desplegar</td></tr>
+<tr><td>Escalabilidad</td><td>Servicios sin estado, ASG por CPU, lotes en el modelo, consumidores adicionales en la cola</td></tr>
+<tr><td>Resiliencia</td><td>Health checks, reinicio automático, DLQ, 503 controlado si el modelo cae, despliegue reproducible</td></tr>
+</table>
+<p>Las pruebas de seguridad (paso 9) encontraron y corrigieron cabeceras de seguridad faltantes (severidad media), la cabecera <code>Server</code> expuesta y una
+dependencia vulnerable (pytest 8.4.2, PYSEC-2026-1845). Detalle de controles y hallazgos: <code>EFT_ITY1102/pruebas/seguridad/INFORME_SEGURIDAD.md</code>.</p>
+
+<h3>d. Herramientas de observabilidad implementadas <span class="ie">IE15</span></h3>
+<table>
+<tr><th>Herramienta</th><th>Qué mide</th><th>Dónde</th></tr>
+<tr><td>Prometheus (raspado cada 15 s, 7 días)</td><td>Solicitudes, errores y latencia por ruta; predicciones por decisión y modo; probabilidad; latencia y errores del modelo; CPU, memoria y disco del nodo</td><td><code>EP3_ITY1102/infra/monitoreo/prometheus.yml</code></td></tr>
+<tr><td>Reglas de alerta (7)</td><td>Errores &gt; 5 % (crítica) y 3–5 % (aviso); p95 &gt; 1,5 s y &gt; 0,5 s; modelo sin responder; servicio caído; CPU &gt; 80 %</td><td><code>monitoreo/alertas.yml</code></td></tr>
+<tr><td>Grafana (21 paneles)</td><td>Objetivos de servicio, tráfico y latencia, modelo de emparejamiento, seguridad (401/403/429), infraestructura</td><td><code>http://&lt;IP&gt;:3001</code>, dashboard «TodoBarato AI · Monitoreo en producción»</td></tr>
+<tr><td>CloudWatch</td><td>CPU del ASG, réplicas sanas, solicitudes y latencia del ALB, RDS; alarma → SNS → correo</td><td>Consola AWS</td></tr>
+<tr><td>Dashboard del modelo</td><td>Decisiones recientes, profundidad de la cola, métricas del modelo</td><td><code>/api/v1/ml/dashboard</code></td></tr>
+<tr><td>Trazas del asistente</td><td>Plan, herramientas, tokens y latencia por consulta</td><td><code>/observabilidad</code> (solo administradores)</td></tr>
+</table>
+<div class="fig"><img src="../evidencia/grafana-local.png" style="width:96%"><br>Figura 6. Dashboard de Grafana provisionado automáticamente (prueba con la misma pila de AWS en Docker; la captura en AWS se toma en el demo).</div>
+
+<!-- ======================= 1.7 ======================= -->
+<h2 class="pb">1.7 Decisiones y calidad</h2>
+<h3>a. Decisiones arquitectónicas clave <span class="ie">IE11</span></h3>
+<table>
+<tr><th>#</th><th>Decisión</th><th>Contexto</th><th>Consecuencia</th></tr>
+<tr><td>D1</td><td>Modelo propio Random Forest con 12 rasgos de texto</td><td>Zona gris del emparejamiento cara con LLM; pocos datos</td><td>F1 0,908, interpretable, 5 ms por par; requiere pares reales para mejorar variantes</td></tr>
+<tr><td>D2</td><td>Umbrales 0,70 / 0,35 con zona «ambigua»</td><td>Mezclar productos es el error más caro</td><td>Precisión ≈ 0,94 con 82 % de cobertura; lo dudoso va a revisión</td></tr>
+<tr><td>D3</td><td>Contrato SageMaker en un contenedor propio</td><td>SageMaker bloqueado en el laboratorio</td><td>Portabilidad a SageMaker sin cambios de código</td></tr>
+<tr><td>D4</td><td>Síncrono para consultas, cola para lotes</td><td>Latencia interactiva frente a ingesta masiva</td><td>La ingesta no depende de la disponibilidad instantánea del modelo</td></tr>
+<tr><td>D5</td><td>Límite de tasa por identidad, no por IP</td><td>La revisión de la EP3 mostró que <code>X-Forwarded-For</code> se podía falsificar</td><td>Prueba S3 lo verifica</td></tr>
+<tr><td>D6</td><td>Prometheus + Grafana junto a CloudWatch</td><td>CloudWatch no ve métricas del modelo</td><td>Monitoreo de punta a punta sin servicios gestionados extra</td></tr>
+<tr><td>D7</td><td><code>/metrics</code> con token y 404 en producción sin él</td><td>Las métricas revelan rutas y volumen</td><td>Prometheus lee por la red interna con Bearer</td></tr>
+<tr><td>D8</td><td>Escaneo de seguridad como requisito de publicación en el CI</td><td>Evitar regresiones de seguridad</td><td>No se publica una imagen con hallazgos altos o dependencias vulnerables</td></tr>
+<tr><td>D9</td><td>Despliegue por script idempotente</td><td>La cuenta del laboratorio se borra</td><td>Toda la plataforma vuelve en ~20 min</td></tr>
+<tr><td>D10</td><td>scikit-learn fijado en 1.9.1</td><td>El artefacto no carga con 1.10 (error detectado en la EFT)</td><td>Entrenamiento e inferencia con la misma versión</td></tr>
+</table>
+
+<h3>b. Requisitos de calidad: disponibilidad, latencia, escalabilidad y seguridad <span class="ie">IE2</span></h3>
+<table>
+<tr><th>Atributo (ISO/IEC 25010)</th><th>Escenario</th><th>Meta</th><th>Medición</th></tr>
+<tr><td>Disponibilidad</td><td>Cae una réplica de la API en pleno uso</td><td>Servicio continúa; reposición automática</td><td class="ok">96,6 % de solicitudes OK en los 2 min de la caída; ventana de 12 s; 219 s hasta 2 réplicas</td></tr>
+<tr><td>Disponibilidad</td><td>Retiro planificado de una réplica</td><td>0 solicitudes perdidas</td><td class="ok">155 de 155 OK</td></tr>
+<tr><td>Latencia</td><td>20 usuarios llaman a la API del modelo</td><td>p95 &lt; 500 ms en servidor</td><td class="ok">220 ms (local); 570 ms desde Chile con ~250 ms de red</td></tr>
+<tr><td>Escalabilidad</td><td>150 usuarios concurrentes durante 7 min</td><td>0 errores; ASG sube réplicas</td><td class="ok">96.700 solicitudes, 0 fallos, 230 req/s; 2 → 4 réplicas</td></tr>
+<tr><td>Seguridad</td><td>Cliente sin llave, con JWT falso o que abusa</td><td>401 / 403 / 429</td><td class="ok">31 de 31 pruebas; 0 hallazgos altos</td></tr>
+<tr><td>Exactitud del modelo</td><td>Pares nunca vistos</td><td>F1 ≥ 0,85, precisión ≥ 0,90</td><td class="ok">0,908 / 0,915</td></tr>
+<tr><td>Mantenibilidad</td><td>Un cambio rompe algo</td><td>El CI lo detecta antes de publicar</td><td class="ok">1.160 pruebas en cada PR</td></tr>
+<tr><td>Observabilidad</td><td>El modelo deja de responder</td><td>Alerta en &lt; 5 min</td><td class="ok"><code>ModeloNoResponde</code> se disparó al detener el contenedor (prueba E2E)</td></tr>
+</table>
+
+<!-- ======================= 1.8 ======================= -->
+<h2 class="pb">1.8 Integración y resultados</h2>
+<h3>a. Despliegue en plataformas AIaaS <span class="ie">IE19</span></h3>
+<p><b>Plan A, SageMaker.</b> El modelo se diseñó con el contrato de inferencia personalizada de SageMaker (<code>/ping</code>, <code>/invocations</code>, artefacto en
+<code>/opt/ml/model</code>) (Amazon Web Services, s. f.). El intento real en AWS Academy falló: <code>sagemaker:CreateModel</code> devolvió <code>AccessDeniedException</code>
+y la simulación de IAM también deniega <code>CreateEndpoint</code>, <code>iam:PassRole</code> y <code>ecr:CreateRepository</code>
+(<code>EP3_ITY1102/evidencia/sagemaker-intento.txt</code>, tres sesiones).</p>
+<p><b>Solución aplicada (aprobada por el docente).</b> Entrenamiento gestionado en <b>Google Colab</b> (notebook ejecutado y con resultados) e inferencia en el
+mismo contenedor con contrato SageMaker sobre <b>EC2 con Auto Scaling</b>; el notebook consume además la API desplegada en AWS. El asistente usa
+<b>Gemini</b> como IA generativa por API.</p>
+<table>
+<tr><th>Opción AIaaS</th><th>Costo aproximado</th><th>Escalado</th><th>Cuándo conviene</th></tr>
+<tr><td>Google Colab (entrenamiento)</td><td>Gratis en el plan base</td><td>Una sesión; GPU opcional</td><td>Entrenamientos cortos y reproducibles (este caso)</td></tr>
+<tr><td>EC2 t3 + Docker con contrato SageMaker (implementado)</td><td>≈ USD 0,04/h por instancia</td><td>ASG + ALB (medido 2 → 4)</td><td>Carga baja o media, presupuesto acotado</td></tr>
+<tr><td>SageMaker real-time ml.m5.large</td><td>≈ USD 0,12/h (≈ 85/mes)</td><td>Auto-scaling gestionado</td><td>Más volumen o necesidad de Model Monitor</td></tr>
+<tr><td>SageMaker Serverless Inference</td><td>Por invocación</td><td>Automático (arranque en frío)</td><td>Carga intermitente como la ingesta cada 6 h</td></tr>
+</table>
+
+<h3>b. Integración del modelo en la aplicación empresarial <span class="ie">IE21</span></h3>
+<table>
+<tr><th>Endpoint</th><th>Uso</th></tr>
+<tr><td><code>POST /api/v1/ml/match</code></td><td>Decisión síncrona para un par (<code>decision</code>, <code>probability</code>, <code>reasons</code>, <code>model_version</code>)</td></tr>
+<tr><td><code>POST /api/v1/ml/match/async</code></td><td>Encola en RabbitMQ y responde 202 con <code>request_id</code></td></tr>
+<tr><td><code>GET /api/v1/ml/decisions</code></td><td>Últimas decisiones guardadas y profundidad de la cola</td></tr>
+<tr><td><code>GET /api/v1/ml/metrics</code> · <code>/ml/health</code></td><td>Métricas del modelo desplegado y estado</td></tr>
+<tr><td><code>GET /api/v1/ml/dashboard</code></td><td>Dashboard interactivo para probar pares y ver decisiones</td></tr>
+<tr><td><code>POST /invocations</code> (servicio del modelo, red interna)</td><td>Lote de 1 a 64 pares; contrato SageMaker</td></tr>
+<tr><td><code>/docs</code></td><td>Documentación OpenAPI (Swagger)</td></tr>
+</table>
+<p>Dentro de la aplicación, el modelo atiende la zona gris del emparejamiento de la ingesta (las reglas por identificador van primero) y sus decisiones
+quedan auditables en <code>ai_match_decisions</code>, que también sirve para etiquetar pares reales y reentrenar.</p>
+
+<h3>c. Comunicación entre servicios distribuidos <span class="ie">IE21</span></h3>
+<p>REST/JSON entre web, API y modelo; AMQP con mensajes persistentes y <i>ack</i> manual entre API, RabbitMQ y worker (tras 3 fallos el mensaje pasa a
+<code>.dlq</code>); eventos firmados de SNS para la ingesta; HTTP <i>pull</i> de Prometheus. La interoperabilidad se apoya en contratos explícitos (OpenAPI,
+contrato SageMaker, formato de mensaje <code>{a, b, request_id}</code>). En tránsito, el tráfico público va por HTTPS en CloudFront y los puertos internos no
+se exponen. Un defecto real encontrado con carga (44 errores 500 por usar <code>pika.BlockingConnection</code> desde varios hilos) se corrigió con un candado
+y reconexión: 0 fallos en 3.870 solicitudes con la misma carga.</p>
+
+<h3>Resultados del proceso de testeo en 10 pasos <span class="ie">IE23</span></h3>
+<p>Plan completo en <code>EFT_ITY1102/pruebas/PLAN_10_PASOS.md</code>; los pasos 4 a 10 se ejecutan con <code>ejecutar_10_pasos.sh</code>, que deja la evidencia en
+<code>resultados/&lt;fecha&gt;/</code>.</p>
+<table>
+<tr><th>#</th><th>Paso</th><th>Herramienta</th><th>Resultado</th></tr>
+<tr><td>1</td><td>Objetivos y criterios de aceptación</td><td>Requisitos del caso</td><td class="ok">8 criterios medibles</td></tr>
+<tr><td>2</td><td>Plan: niveles, alcance y herramientas</td><td>Matriz de niveles</td><td class="ok">6 niveles definidos</td></tr>
+<tr><td>3</td><td>Entorno y datos de prueba</td><td>SQLite en memoria, 97 pares reservados, Docker</td><td class="ok">Aislado y reproducible</td></tr>
+<tr><td>4</td><td>Pruebas unitarias</td><td>pytest</td><td class="ok">21 de 21</td></tr>
+<tr><td>5</td><td>Pruebas de integración</td><td>pytest + TestClient + broker</td><td class="ok">19 de 19</td></tr>
+<tr><td>6</td><td>Funcionales de punta a punta</td><td><code>verificar_defensa.sh</code>, Postman</td><td>Contra AWS en el demo</td></tr>
+<tr><td>7</td><td>Validación del modelo</td><td><code>evaluar_modelo.py</code></td><td class="ok">5 de 5 criterios</td></tr>
+<tr><td>8</td><td>Rendimiento y escalabilidad</td><td>Locust, Auto Scaling</td><td class="ok">0 fallos; 2 → 4 réplicas</td></tr>
+<tr><td>9</td><td>Seguridad</td><td>pytest, bandit, pip-audit, escaneo dinámico, ZAP</td><td class="ok">31 de 31; 0 altas; 0 medias tras corregir</td></tr>
+<tr><td>10</td><td>Regresión continua y monitoreo</td><td>GitHub Actions, Prometheus, Grafana</td><td class="ok">1.160 pruebas; 7 alertas</td></tr>
+</table>
+<table>
+<tr><th>Métrica del modelo (97 pares de prueba)</th><th class="n">Random Forest</th><th class="n">Línea base (similitud ≥ 0,65)</th></tr>
+<tr><td>Accuracy</td><td class="n">0,887</td><td class="n">0,763</td></tr>
+<tr><td>Precisión</td><td class="n">0,915</td><td class="n">0,740</td></tr>
+<tr><td>Recall</td><td class="n">0,900</td><td class="n">0,950</td></tr>
+<tr><td>F1</td><td class="n">0,908</td><td class="n">0,832</td></tr>
+<tr><td>ROC AUC</td><td class="n">0,931</td><td class="n">0,829</td></tr>
+</table>
+<p>Matriz de confusión: TP 54, FP 5, FN 6, TN 32. Por tipo de par, todos los negativos de otra marca, otro color o al azar se aciertan; los negativos de
+otra variante bajan a 67 % (la tienda omite la capacidad en el título) y los positivos a 90 %. Robustez ante mayúsculas, espacios y orden: 98,3 %.</p>
+<table>
+<tr><th>Rendimiento (Locust)</th><th class="n">Solicitudes</th><th class="n">Fallos</th><th class="n">req/s</th><th class="n">p50 ms</th><th class="n">p95 ms</th></tr>
+<tr><td>Local, 20 usuarios (EFT, 14-12)</td><td class="n">2.088</td><td class="n">0</td><td class="n">70</td><td class="n">96</td><td class="n">220</td></tr>
+<tr><td>AWS t3.medium, 20 usuarios</td><td class="n">1.728</td><td class="n">0</td><td class="n">39</td><td class="n">280</td><td class="n">570</td></tr>
+<tr><td>AWS t3.medium, 100 usuarios</td><td class="n">4.487</td><td class="n">0</td><td class="n">102</td><td class="n">560</td><td class="n">1.100</td></tr>
+<tr><td>AWS ALB + ASG (2 → 4), 150 usuarios, 7 min</td><td class="n">96.700</td><td class="n">0</td><td class="n">230</td><td class="n">400</td><td class="n">900</td></tr>
+</table>
+<h3>Oportunidades de optimización identificadas</h3>
+<ul>
+<li><b>Modelo:</b> enriquecer los títulos con las especificaciones de la ficha para las variantes sin capacidad (67 %) y reentrenar con pares reales de <code>ai_match_decisions</code>.</li>
+<li><b>Lotes:</b> la ingesta debe llamar a <code>/invocations</code> con lotes de 64 pares (0,23 ms por par frente a 5 ms de a uno: ~20× menos latencia por par).</li>
+<li><b>Latencia percibida:</b> ~250 ms del p95 son red Chile–Virginia; una región más cercana (sa-east-1) o caché en el borde la reducen.</li>
+<li><b>Capacidad:</b> una t3.medium llega a ~100 req/s con CPU cercana al 80 %; subir el máximo del ASG o usar c7g para la API.</li>
+<li><b>Seguridad:</b> SNS con firma versión 2 (SHA256), WAF delante de CloudFront y Secrets Manager con rotación en producción.</li>
+</ul>
+
+<!-- ======================= 1.9 ======================= -->
+<h2 class="pb">1.9 Riesgos y referencias</h2>
+<h3>a. Riesgos identificados y estrategias de mitigación <span class="ie">IE23</span></h3>
+<table>
+<tr><th>Riesgo</th><th class="n">Prob.</th><th class="n">Impacto</th><th>Mitigación</th><th>Indicador</th></tr>
+<tr><td>El modelo se degrada con tiendas o categorías nuevas (deriva de datos)</td><td class="n">Media</td><td class="n">Alto</td><td>Panel de distribución de probabilidad y proporción de «ambiguos» en Grafana; reentrenamiento con decisiones auditadas</td><td>Ambiguos &gt; 20 %</td></tr>
+<tr><td>Dataset sintético de una sola tienda sobrestima la exactitud</td><td class="n">Alta</td><td class="n">Medio</td><td>Partición por producto, negativos difíciles, ruido realista; etiquetar pares reales entre tiendas</td><td>F1 en pares reales</td></tr>
+<tr><td>Una tienda cambia su HTML y rompe un conector</td><td class="n">Alta</td><td class="n">Medio</td><td>Conectores aislados; validación y auditoría de la ingesta</td><td>Ingesta con 0 productos</td></tr>
+<tr><td>El laboratorio borra la cuenta antes o durante el demo</td><td class="n">Alta</td><td class="n">Alto</td><td>Despliegue en un comando (~20 min), verificación automática y video grabado de respaldo</td><td>—</td></tr>
+<tr><td>Fuga de llaves o secretos</td><td class="n">Baja</td><td class="n">Alto</td><td>Secretos generados en cada despliegue, cifrados en S3, nunca en el repositorio; llaves revocables</td><td>Alertas 401/429 en Grafana</td></tr>
+<tr><td>Abuso de la API (scraping, denegación de servicio)</td><td class="n">Media</td><td class="n">Medio</td><td>Límite de tasa por identidad, Auto Scaling, CloudFront (WAF en producción)</td><td>Tasa de 429</td></tr>
+<tr><td>Costo del LLM crece más que el tráfico</td><td class="n">Media</td><td class="n">Medio</td><td>Límite de herramientas y tokens, caché; el modelo propio reemplaza al LLM en el emparejamiento</td><td>Tokens por consulta</td></tr>
+<tr><td>Dependencia vulnerable o incompatible</td><td class="n">Media</td><td class="n">Medio</td><td>pip-audit en el CI; versiones fijadas (scikit-learn 1.9.1)</td><td>CI en rojo</td></tr>
+<tr><td>Firma SNS versión 1 usa SHA1</td><td class="n">Baja</td><td class="n">Medio</td><td>Configurar el tema con <code>SignatureVersion=2</code> y rechazar la versión 1</td><td>bandit B303</td></tr>
+<tr><td>Base en una sola zona en el laboratorio</td><td class="n">Baja</td><td class="n">Alto</td><td>Backups y PITR; RDS Multi-AZ en producción</td><td>—</td></tr>
+</table>
+
+<h3>b. Referencias (APA 7)</h3>
+<div class="ref">
+<p>Amazon Web Services. (2024). <i>AWS Well-Architected Framework</i>. https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html</p>
+<p>Amazon Web Services. (s. f.). <i>Custom inference code with hosting services</i>. En <i>Amazon SageMaker AI developer guide</i>. Recuperado el 25 de noviembre de 2026, de https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html</p>
+<p>Anthropic. (2026). <i>Claude Code</i> [Asistente de programación con IA]. https://claude.com/product/claude-code</p>
+<p>Beyer, B., Jones, C., Petoff, J., &amp; Murphy, N. R. (2016). <i>Site reliability engineering: How Google runs production systems</i>. O'Reilly Media.</p>
+<p>Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5–32. https://doi.org/10.1023/A:1010933404324</p>
+<p>Brown, S. (2018). <i>The C4 model for visualising software architecture</i>. https://c4model.com</p>
+<p>Grafana Labs. (s. f.). <i>Grafana documentation</i>. Recuperado el 14 de diciembre de 2026, de https://grafana.com/docs/grafana/latest/</p>
+<p>International Organization for Standardization. (2023). <i>Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model</i> (ISO/IEC 25010:2023).</p>
+<p>Newman, S. (2021). <i>Building microservices: Designing fine-grained systems</i> (2.ª ed.). O'Reilly Media.</p>
+<p>OWASP Foundation. (2023). <i>OWASP API Security Top 10 2023</i>. https://owasp.org/API-Security/editions/2023/en/0x11-t10/</p>
+<p>OWASP Foundation. (2025). <i>OWASP Top 10 for Large Language Model Applications</i>. https://genai.owasp.org/llm-top-10/</p>
+<p>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., &amp; Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html</p>
+<p>Prometheus Authors. (s. f.). <i>Prometheus documentation</i>. Recuperado el 14 de diciembre de 2026, de https://prometheus.io/docs/introduction/overview/</p>
+<p>Ramírez, S. (s. f.). <i>FastAPI</i>. Recuperado el 25 de noviembre de 2026, de https://fastapi.tiangolo.com/</p>
+<p>Starke, G., &amp; Hruschka, P. (2023). <i>arc42: Template for documentation of software and system architecture</i>. https://arc42.org</p>
+</div>
+
+<h2>Declaración de uso de inteligencia artificial</h2>
+<p>Conforme a las indicaciones de la asignatura y de Bibliotecas Duoc UC, el equipo declara que usó <b>Claude Code</b> (Anthropic, 2026) como asistente para:
+escribir y revisar código (métricas de Prometheus, cabeceras de seguridad, pruebas de seguridad, scripts de evaluación y de testeo), generar la configuración
+de Prometheus y el dashboard de Grafana, dibujar los diagramas C4 en PlantUML y redactar borradores de este informe. No se usó IA para inventar
+resultados: todas las cifras provienen de ejecuciones reales guardadas en el repositorio (<code>metrics.json</code>, resultados de pytest, Locust, bandit,
+pip-audit, el escaneo dinámico y CloudWatch). El equipo definió el problema y la arquitectura, revisó y validó cada contenido generado y es
+responsable de él. El sistema usa además Google Gemini como componente del producto (asistente).</p>
+<div class="aviso"><b>Para el equipo:</b> revisar que esta declaración describa con exactitud cómo usaron la IA y ajustar si usaron otras herramientas.</div>
+
+<h2 class="pb">Anexo A. Reproducción y evidencia</h2>
+<pre># 1. Desplegar todo en AWS Academy (pide las credenciales de «AWS Details»; no las guarda)
+bash EP3_ITY1102/infra/desplegar_todo.sh
+bash EP3_ITY1102/infra/desplegar_todo.sh --urls          # direcciones, llave de API y contraseña de Grafana
+
+# 2. Proceso de testeo en 10 pasos contra AWS (deja la evidencia en EFT_ITY1102/pruebas/resultados/&lt;fecha&gt;/)
+bash EFT_ITY1102/pruebas/ejecutar_10_pasos.sh http://&lt;IP&gt; &lt;LLAVE&gt;
+
+# 3. Seguridad
+pytest tests/seguridad -v
+python EFT_ITY1102/pruebas/seguridad/escaneo_dinamico.py http://&lt;IP&gt; --llave &lt;LLAVE&gt;
+bash EFT_ITY1102/pruebas/seguridad/zap_baseline.sh http://&lt;IP&gt;
+
+# 4. Diagramas C4 (fuentes PlantUML)
+bash EFT_ITY1102/diagramas/renderizar.sh</pre>
+<table>
+<tr><th>Evidencia</th><th>Ubicación</th></tr>
+<tr><td>Corrida de los 10 pasos (local, 14-12-2026)</td><td><code>EFT_ITY1102/pruebas/resultados/local-2026-12-14/RESUMEN.md</code></td></tr>
+<tr><td>Hallazgos de seguridad antes y después</td><td><code>EFT_ITY1102/pruebas/seguridad/resultados/</code></td></tr>
+<tr><td>Despliegue y escalado en AWS</td><td><code>EP3_ITY1102/evidencia/</code> (dashboard, Swagger, CloudWatch, ASG, intento de SageMaker)</td></tr>
+<tr><td>Carga y failover de la arquitectura base</td><td><code>EP2_ITY1102/evidencia/</code></td></tr>
+<tr><td>Entrenamiento en Colab</td><td><code>EP3_ITY1102/notebooks/EP3_ITY1102_Colab.ipynb</code></td></tr>
+<tr><td>Guion del demo funcional</td><td><code>EFT_ITY1102/GUION_DEMO.md</code></td></tr>
+</table>
+<div class="fig"><img src="../../EP3_ITY1102/evidencia/aws-dashboard.png" style="width:90%"><br>Figura A1. Dashboard del modelo servido desde AWS (URL, hora e instancia en la franja superior).</div>
+
+<h2>Anexo B. Glosario</h2>
+<table>
+<tr><th>Término</th><th>Definición</th></tr>
+<tr><td>Emparejamiento (matching)</td><td>Decidir si dos ofertas de tiendas distintas corresponden al mismo producto.</td></tr>
+<tr><td>F1</td><td>Media armónica de precisión y recall.</td></tr>
+<tr><td>Línea base</td><td>Regla simple de comparación (similitud de caracteres ≥ 0,65) contra la que se mide el modelo.</td></tr>
+<tr><td>DLQ</td><td>Cola de mensajes fallidos: recibe los mensajes que no se pudieron procesar tras varios intentos.</td></tr>
+<tr><td>Contrato SageMaker</td><td>Interfaz HTTP (<code>/ping</code>, <code>/invocations</code>) que un contenedor debe cumplir para servirse en SageMaker.</td></tr>
+<tr><td>ASG / ALB</td><td>Auto Scaling Group / Application Load Balancer de AWS.</td></tr>
+<tr><td>p95</td><td>Latencia bajo la cual queda el 95 % de las solicitudes.</td></tr>
+<tr><td>SLO</td><td>Objetivo de nivel de servicio (por ejemplo, p95 &lt; 500 ms y errores &lt; 3 %).</td></tr>
+<tr><td>SAST / DAST / SCA</td><td>Análisis estático del código / pruebas dinámicas contra el sistema en ejecución / análisis de dependencias.</td></tr>
+</table>
+</body></html>

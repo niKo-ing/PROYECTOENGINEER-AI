@@ -1,0 +1,53 @@
+@startuml 05-despliegue-aws
+!theme plain
+skinparam shadowing false
+title TodoBarato AI · Despliegue en AWS Academy (us-east-1) con desplegar_todo.sh · EFT
+actor "Usuario / cliente API" as U
+actor "Operación" as O
+cloud "Google Gemini" as G
+storage "S3\ncódigo empaquetado + secretos cifrados" as S3
+component "CloudWatch\nalarma CPU > 80 % → SNS" as CW
+component "EventBridge → SNS\ningesta cada 6 h" as EB
+node "1 · Instancia de demostración (desplegar.sh)" {
+  node "EC2 t3.medium · Amazon Linux 2023 · IMDSv2 · Docker Compose" as EC2 {
+    component "frontend :80" as FE
+    component "backend :8000\n(--no-server-header)" as BE
+    queue "rabbitmq" as MQ
+    component "worker\n(:8001 métricas)" as WK
+    component "modelo\n/ping /invocations" as MO
+    component "prometheus\n(sin puerto público)" as PR
+    component "grafana :3001" as GR
+    component "node-exporter" as NE
+  }
+  database "PostgreSQL externa (Supabase)\no SQLite en volumen" as DB1
+}
+node "2 · Versión escalable (desplegar_asg.sh)" {
+  cloud "CloudFront\nHTTPS TLS 1.2+" as CF
+  component "ALB\nhealth checks 5 s" as ALB
+  node "Auto Scaling 2–4 × EC2\n(2 zonas de disponibilidad)" as ASG
+  database "RDS PostgreSQL 17" as RDS
+}
+U --> FE : HTTP :80
+U --> BE : API + X-API-Key
+U --> CF : HTTPS
+CF --> ALB
+ALB --> ASG
+ASG --> RDS
+FE --> BE
+BE --> MO : match síncrono
+BE --> MQ : match asíncrono
+MQ --> WK
+WK --> MO
+BE --> DB1
+WK --> DB1
+BE --> G
+PR --> BE : /metrics + token
+PR --> WK
+PR --> NE
+GR --> PR
+O --> GR : :3001 (usuario admin)
+S3 ..> EC2 : user data
+S3 ..> ASG : user data
+CW ..> ASG
+EB ..> BE : POST /api/v1/eventos/sns
+@enduml

@@ -1,0 +1,19 @@
+API (http://localhost:8765)
+  [32m✔[0m /health
+  [32m✔[0m modelo de emparejamiento (local)
+  [31m✘[0m el catálogo del armador está vacío (la siembra no corrió)
+  [33m![0m los procesadores aún no tienen precio: la API sincroniza con SoloTodo al minuto de arrancar (o: python -m app.pcbuilder.solotodo)
+  [32m✔[0m Swagger /docs
+  [32m✔[0m /metrics no es público sin token (404)
+  [33m![0m sin DEMO_EMAIL/DEMO_PASSWORD: se omiten cuenta, panel y asistente
+Frontend (http://localhost:8765:3000)
+  [31m✘[0m / no responde 200
+  [31m✘[0m /armar no responde 200
+  [31m✘[0m /armar/asistente no responde 200
+  [31m✘[0m /mis-pc no responde 200
+  [31m✘[0m /guias no responde 200
+  [31m✘[0m /observabilidad no responde 200
+  [31m✘[0m los archivos de Next no cargan (): reconstruya el frontend en modo producción
+  [31m✘[0m el proxy /api/v1 del frontend no llega al backend
+
+9 verificación(es) fallaron.
