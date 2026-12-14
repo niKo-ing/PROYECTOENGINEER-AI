@@ -40,3 +40,32 @@ jobs:
         env:
           PYTHONPATH: "."
         run: pytest -q
+
+  seguridad:
+    name: Escaneo de seguridad (bandit + pip-audit + pruebas de seguridad)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias y escáneres
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,ml,mensajeria]" bandit pip-audit
+
+      # Análisis estático del código: falla con hallazgos de severidad alta.
+      - name: bandit (SAST)
+        run: bandit -r app ml --severity-level high -q
+
+      # Dependencias con vulnerabilidades conocidas (base de datos de PyPA/OSV).
+      - name: pip-audit (dependencias)
+        run: pip-audit --skip-editable
+
+      - name: Pruebas de seguridad de la API
+        env:
+          PYTHONPATH: "."
+        run: pytest tests/seguridad -q

@@ -1,0 +1,45 @@
+@startuml 02-c4-contenedores
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title TodoBarato AI · C4 Nivel 2 · Contenedores (EFT)
+
+Person(usuario, "Comprador / cliente API")
+Person(ops, "Operación")
+System_Ext(tiendas, "Tiendas en línea")
+System_Ext(llm, "Google Gemini")
+System_Ext(colab, "Google Colab", "Entrenamiento")
+
+System_Boundary(tb, "TodoBarato AI (AWS us-east-1)") {
+  Container(cdn, "Borde HTTPS", "CloudFront + ALB", "TLS 1.2+, enrutamiento por ruta, health checks.")
+  Container(web, "Aplicación web", "Next.js 16 · React 19", "Catálogo, comparador, armador de PC, chat.")
+  Container(api, "API REST", "Python 3.12 · FastAPI", "Catálogo, IA, agente y /ml/* (match síncrono y asíncrono, dashboard). Autenticación, rate limit, métricas /metrics.")
+  ContainerQueue(mq, "Cola de mensajes", "RabbitMQ 3.13", "match.requests + cola de mensajes fallidos (.dlq).")
+  Container(worker, "Worker", "Python 3.12", "Consume la cola, llama al modelo y guarda la decisión. Ingesta programada de tiendas.")
+  Container(modelo, "Servicio del modelo", "scikit-learn 1.9.1 · contrato SageMaker", "/ping y /invocations. Random Forest de emparejamiento (F1 0.91).")
+  ContainerDb(db, "Base de datos", "PostgreSQL 17 (RDS)", "Catálogo, ofertas, historial, ai_match_decisions, memoria del agente.")
+  Container(s3, "Artefactos", "Amazon S3 (SSE)", "Código empaquetado, modelo, configuración cifrada.")
+  Container(prom, "Prometheus", "v3.5", "Raspa API, worker y nodo cada 15 s; reglas de alerta (SLO).")
+  Container(graf, "Grafana", "12.1", "Dashboard «Monitoreo en producción» (21 paneles).")
+  Container(cw, "CloudWatch + EventBridge", "AWS", "Métricas de infraestructura, alarma de CPU, ingesta cada 6 h.")
+}
+
+Rel(usuario, cdn, "Usa", "HTTPS")
+Rel(cdn, web, "Páginas")
+Rel(cdn, api, "/api/*, /ml/*")
+Rel(web, api, "Proxy /api/v1", "HTTP")
+Rel(api, modelo, "Match síncrono", "HTTP /invocations")
+Rel(api, mq, "Match asíncrono", "AMQP")
+Rel(mq, worker, "Entrega mensaje", "AMQP")
+Rel(worker, modelo, "Puntúa el par", "HTTP")
+Rel(api, db, "Lee / escribe", "SQL")
+Rel(worker, db, "Guarda decisión y precios", "SQL")
+Rel(api, llm, "Chat y agente", "HTTPS")
+Rel(worker, tiendas, "Extrae", "HTTPS")
+Rel(colab, s3, "Modelo entrenado")
+Rel(s3, modelo, "Carga el .joblib al arrancar")
+Rel(prom, api, "GET /metrics (token)", "HTTP")
+Rel(prom, worker, ":8001/metrics")
+Rel(graf, prom, "PromQL")
+Rel(ops, graf, "Observa", "HTTPS :3001")
+Rel(cw, api, "Evento SNS firmado")
+@enduml

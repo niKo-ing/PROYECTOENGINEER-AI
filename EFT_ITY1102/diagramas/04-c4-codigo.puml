@@ -1,0 +1,105 @@
+@startuml 04-c4-codigo
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+title TodoBarato AI · C4 Nivel 4 · Código del emparejamiento de productos (EFT)
+
+package "Modelo (paquete ml)" as ML {
+  class "features" as F <<módulo>> {
+    + normalize(text): str
+    + tokens(text): list[str]
+    + pair_features(a, b): list[float]
+    --
+    12 rasgos: similitud, Jaccard de tokens, modelos,
+    números, capacidades, colores, marca…
+  }
+  class MatchModel {
+    - estimator: RandomForestClassifier
+    + version: str
+    + {static} load(path): MatchModel
+    --
+    match si p ≥ 0,70 · no_match si p ≤ 0,35
+    si no «ambiguous»
+    + predict_many(pairs): list[dict]
+    + predict(a, b): dict
+  }
+  class "train" as T <<módulo>> {
+    + load_products_csv(path)
+    + metrics(y_true, y_pred, y_prob): dict
+    + main()  → match_model.joblib, metrics.json
+  }
+  class "dataset" as D <<módulo>> {
+    + build_pairs(products, seed): list[Pair]
+    + split_by_product(pairs): (train, test)
+  }
+  class "serve" as S <<FastAPI · contrato SageMaker>> {
+    + GET /ping
+    + POST /invocations(Invocation)
+  }
+}
+
+package "API y worker (paquete app)" as APP {
+  interface Scorer <<Protocol>> {
+    + name: str
+    + score(pairs): list[dict]
+  }
+  class LocalScorer {
+    - model: MatchModel
+    + score(pairs)
+  }
+  class RemoteScorer {
+    - url: str
+    - timeout: float
+    + score(pairs)  // ModelUnavailable si falla
+  }
+  class "get_scorer()" as GS <<fábrica>> {
+    MODEL_URL definido → RemoteScorer
+    si no → LocalScorer
+  }
+  class "routers.ml" as R <<APIRouter /ml>> {
+    + match(MatchRequest): MatchResponse
+    + match_async(MatchRequest): AsyncAccepted
+    + decisions(limit): list
+  }
+  interface Broker <<Protocol>> {
+    + publish(queue, msg)
+    + consume_one(queue, handler): bool
+    + depth(queue): int
+  }
+  class "match_worker" as W <<proceso>> {
+    + handle_match_request(msg, db, scorer)
+    + run_worker()
+  }
+  class AiMatchDecision <<SQLAlchemy · ai_match_decisions>> {
+    id, incoming_name, decision,
+    confidence, model, reason, evidence
+  }
+  class "observability.prometheus" as P <<módulo>> {
+    + record_prediction(preds, mode)
+    + ML_MODEL_LATENCY / ML_MODEL_ERRORS
+    + metrics() → GET /metrics
+    + PrometheusMiddleware
+  }
+}
+
+D ..> F : usa
+T ..> D
+T ..> MatchModel : entrena y serializa
+MatchModel ..> F : rasgos
+S --> MatchModel
+Scorer <|.. LocalScorer
+Scorer <|.. RemoteScorer
+LocalScorer --> MatchModel
+RemoteScorer ..> S : HTTP
+GS ..> Scorer : crea
+R --> Scorer
+R --> Broker
+W --> Broker
+W --> Scorer
+W ..> AiMatchDecision : guarda
+R ..> P
+W ..> P
+LocalScorer ..> P
+RemoteScorer ..> P
+@enduml

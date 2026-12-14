@@ -1,0 +1,47 @@
+@startuml 03-c4-componentes
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title TodoBarato AI · C4 Nivel 3 · Componentes de la API y del flujo de IA (EFT)
+
+Person(cliente, "Cliente API / web")
+ContainerQueue(mq, "RabbitMQ", "AMQP")
+Container(modelo, "Servicio del modelo", "ml/serve.py")
+ContainerDb(db, "PostgreSQL", "")
+Container(prom, "Prometheus", "")
+System_Ext(llm, "Gemini", "")
+
+Container_Boundary(api, "API REST (FastAPI)") {
+  Component(mw, "Middlewares", "app/observability · app/core/security_headers", "Métricas Prometheus por ruta, cabeceras de seguridad, CORS.")
+  Component(auth, "Autenticación y límites", "app/routers/ml.caller · app/core/security", "X-API-Key o JWT HS256 (iss/aud/exp), rol admin, rate limit por identidad.")
+  Component(mlr, "Router ML", "app/routers/ml.py", "/ml/health, /ml/model, /ml/match, /ml/match/async, /ml/decisions, /ml/dashboard.")
+  Component(client, "Cliente del modelo", "app/ml/client.py", "Scorer local (joblib) o remoto (HTTP); mide latencia y errores.")
+  Component(broker, "Broker", "app/messaging/broker.py", "RabbitMQ en producción, memoria en pruebas.")
+  Component(guard, "Guardarraíles IA", "app/ai/guardrails · privacy", "Inyección de instrucciones, enmascarado de datos personales.")
+  Component(asist, "Asistente y agente", "app/ai · app/agent (LangGraph)", "RAG híbrido, herramientas sobre el catálogo, plan y memoria.")
+  Component(catalogo, "Catálogo y precios", "app/routers/products · services · repositories", "Búsqueda, ofertas e historial.")
+  Component(metrics, "Exportador /metrics", "app/observability/prometheus.py", "Contadores e histogramas HTTP y del modelo; protegido por token.")
+}
+
+Container_Boundary(wk, "Worker") {
+  Component(mw2, "match_worker", "app/messaging/match_worker.py", "Consume match.requests, puntúa y registra en ai_match_decisions.")
+}
+
+Rel(cliente, mw, "HTTPS")
+Rel(mw, mlr, "")
+Rel(mw, catalogo, "")
+Rel(mw, asist, "")
+Rel(mlr, auth, "Depends")
+Rel(mlr, client, "score()")
+Rel(mlr, broker, "publish()")
+Rel(client, modelo, "POST /invocations")
+Rel(broker, mq, "AMQP")
+Rel(mq, mw2, "")
+Rel(mw2, modelo, "score()")
+Rel(mw2, db, "INSERT decisión")
+Rel(mlr, db, "Lee decisiones")
+Rel(asist, guard, "Valida entrada")
+Rel(asist, llm, "HTTPS")
+Rel(asist, catalogo, "Herramientas")
+Rel(catalogo, db, "SQL")
+Rel(prom, metrics, "scrape")
+@enduml
