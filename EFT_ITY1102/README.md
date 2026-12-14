@@ -14,5 +14,4 @@ Caso: TodoBarato AI, aprobado por el docente en lugar de ShopFast.
 | Código fuente, modelo y dataset | `app/`, `ml/`, `EP3_ITY1102/modelo/` (modelo, `productos.csv`, `pares_prueba.csv`, `metrics.json`) |
 | Despliegue en AWS | `EP3_ITY1102/infra/desplegar_todo.sh` y `docs/entrega/DEPLOY_DEFENSA.md` |
 
-Pendiente del equipo antes de entregar: revisar los dos recuadros «Para el equipo» del informe (retroalimentación y declaración de uso de IA),
-grabar el video con la variante local del guion (el curso de AWS Academy se cerró el 14-12-2026; la evidencia en AWS es de la EP2 y la EP3) y guardar esa corrida de los 10 pasos.
+Estado: informe completo (retroalimentación de EP3 y declaración de uso de IA revisadas por el equipo), video grabado con la variante local del guion (el curso de AWS Academy se cerró el 14-12-2026; la evidencia en AWS es de la EP2 y la EP3) y corrida de los 10 pasos guardada en `pruebas/resultados/2026-12-14_1715/`.
