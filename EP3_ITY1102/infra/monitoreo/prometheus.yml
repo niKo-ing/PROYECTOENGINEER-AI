@@ -1,0 +1,23 @@
+# Prometheus de TodoBarato AI: lee las métricas cada 15 s y evalúa las alertas de alertas.yml.
+# El token de /metrics lo escribe el arranque del contenedor (docker-compose) desde METRICS_TOKEN; no está en el repo.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels: { sistema: todobarato }
+
+rule_files: [/etc/prometheus/alertas.yml]
+
+scrape_configs:
+  - job_name: api            # FastAPI: tráfico HTTP, latencia, modelo (síncrono), proceso
+    metrics_path: /metrics
+    authorization: { type: Bearer, credentials_file: /prometheus/metrics_token }
+    static_configs: [{ targets: ["backend:8000"], labels: { servicio: api } }]
+
+  - job_name: worker         # consumidor de RabbitMQ: predicciones asíncronas y latencia del modelo
+    static_configs: [{ targets: ["worker:8001"], labels: { servicio: worker } }]
+
+  - job_name: nodo           # la instancia EC2: CPU, memoria, disco y red
+    static_configs: [{ targets: ["node-exporter:9100"], labels: { servicio: ec2 } }]
+
+  - job_name: prometheus
+    static_configs: [{ targets: ["localhost:9090"] }]

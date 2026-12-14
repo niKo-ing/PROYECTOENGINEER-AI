@@ -25,6 +25,7 @@ services:
     environment:
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/%2F
       MATCH_MODEL_URL: http://modelo:8080
+      WORKER_METRICS_PORT: "8001"
     command: python -m app.messaging.match_worker
     depends_on:
       rabbitmq:
@@ -68,3 +69,40 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+
+  # Monitoreo: Grafana en http://localhost:3001 (admin / GRAFANA_ADMIN_PASSWORD, por omisión «admin»),
+  # Prometheus en http://localhost:9090. Misma configuración que en AWS (EP3_ITY1102/infra/monitoreo).
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - printf '%s' "$${METRICS_TOKEN:-sin-token}" > /prometheus/metrics_token &&
+        exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus
+    environment:
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./EP3_ITY1102/infra/monitoreo/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./EP3_ITY1102/infra/monitoreo/alertas.yml:/etc/prometheus/alertas.yml:ro
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/todobarato.json
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./EP3_ITY1102/infra/monitoreo/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./EP3_ITY1102/infra/monitoreo/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes:
+      - /:/host:ro

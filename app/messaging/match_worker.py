@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from typing import Any
 
@@ -14,6 +15,7 @@ from sqlalchemy.orm import Session
 from app.messaging.broker import MATCH_QUEUE, Broker, get_broker
 from app.ml.client import Scorer, get_scorer
 from app.models.catalog import AiMatchDecision
+from app.observability.prometheus import record_prediction
 
 log = logging.getLogger(__name__)
 
@@ -21,6 +23,7 @@ log = logging.getLogger(__name__)
 def handle_match_request(message: dict[str, Any], db: Session, scorer: Scorer) -> AiMatchDecision:
     """Puntúa el par con el modelo y deja el resultado auditable en ``ai_match_decisions``."""
     prediction = scorer.score([(message["a"], message["b"])])[0]
+    record_prediction([prediction], "async")
     decision = AiMatchDecision(
         incoming_name=message["a"][:255],
         decision=prediction["decision"],
@@ -39,6 +42,12 @@ def run_worker(poll_seconds: float = 0.5, broker: Broker | None = None) -> None:
     from app.db import SessionLocal
 
     broker, scorer = broker or get_broker(), get_scorer()
+    if port := os.getenv("WORKER_METRICS_PORT", "").strip():
+        # El worker no tiene API: expone sus métricas (predicciones asíncronas, latencia del modelo) para Prometheus.
+        # Solo dentro de la red de Docker; el puerto no se publica.
+        from prometheus_client import start_http_server
+
+        start_http_server(int(port))
     log.info("Worker de emparejamiento escuchando %s", MATCH_QUEUE)
     while True:
         with SessionLocal() as db:

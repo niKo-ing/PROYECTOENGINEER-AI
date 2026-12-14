@@ -2,7 +2,7 @@
 # Construir desde la raíz del repo:  docker build -f EP3_ITY1102/modelo/Dockerfile -t todobarato-modelo .
 FROM python:3.12-slim
 WORKDIR /opt/program
-RUN pip install --no-cache-dir "scikit-learn>=1.5,<2" "joblib>=1.4,<2" "numpy>=1.26" "fastapi>=0.115,<1" "uvicorn>=0.30,<1" "pydantic>=2"
+RUN pip install --no-cache-dir "scikit-learn==1.9.1" "joblib>=1.4,<2" "numpy>=1.26" "fastapi>=0.115,<1" "uvicorn>=0.30,<1" "pydantic>=2"
 COPY ml ./ml
 COPY EP3_ITY1102/modelo/match_model.joblib /opt/ml/model/match_model.joblib
 COPY EP3_ITY1102/modelo/serve /usr/local/bin/serve
