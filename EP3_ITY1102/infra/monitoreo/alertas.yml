@@ -1,0 +1,48 @@
+# Alertas con los umbrales del caso (anexo §4.3) y del requisito de latencia (< 500 ms).
+# Se ven en Grafana (Alerting → Alert rules, origen Prometheus) y en el panel «Alertas activas» del dashboard.
+groups:
+  - name: todobarato-slo
+    rules:
+      - alert: TasaDeErrorCritica
+        expr: sum(rate(todobarato_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(todobarato_http_requests_total[5m])), 1e-9) > 0.05
+        for: 2m
+        labels: { severidad: critica }
+        annotations: { resumen: "Más del 5 % de las solicitudes terminan en error 5xx", valor: "{{ $value | humanizePercentage }}" }
+
+      - alert: TasaDeErrorAviso
+        expr: |
+          sum(rate(todobarato_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(todobarato_http_requests_total[5m])), 1e-9) > 0.03
+          and
+          sum(rate(todobarato_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(todobarato_http_requests_total[5m])), 1e-9) <= 0.05
+        for: 2m
+        labels: { severidad: aviso }
+        annotations: { resumen: "Entre 3 % y 5 % de errores 5xx", valor: "{{ $value | humanizePercentage }}" }
+
+      - alert: LatenciaP95Critica
+        expr: histogram_quantile(0.95, sum by (le) (rate(todobarato_http_request_duration_seconds_bucket{route=~"/api/v1/ml/.*"}[5m]))) > 1.5
+        for: 2m
+        labels: { severidad: critica }
+        annotations: { resumen: "p95 de la API del modelo sobre 1,5 s", valor: "{{ $value | humanizeDuration }}" }
+
+      - alert: LatenciaP95SobreObjetivo
+        expr: histogram_quantile(0.95, sum by (le) (rate(todobarato_http_request_duration_seconds_bucket{route=~"/api/v1/ml/.*"}[5m]))) > 0.5
+        for: 5m
+        labels: { severidad: aviso }
+        annotations: { resumen: "p95 de la API del modelo sobre el objetivo de 500 ms", valor: "{{ $value | humanizeDuration }}" }
+
+      - alert: ModeloNoResponde
+        expr: increase(todobarato_ml_model_errors_total[5m]) > 0
+        labels: { severidad: critica }
+        annotations: { resumen: "El contenedor del modelo no respondió en los últimos 5 minutos" }
+
+      - alert: ServicioCaido
+        expr: up{job=~"api|worker"} == 0
+        for: 1m
+        labels: { severidad: critica }
+        annotations: { resumen: "Prometheus no puede leer {{ $labels.job }}" }
+
+      - alert: CPUAlta
+        expr: 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 80
+        for: 5m
+        labels: { severidad: aviso }
+        annotations: { resumen: "CPU de la instancia sobre 80 %", valor: "{{ $value | printf \"%.0f\" }} %" }

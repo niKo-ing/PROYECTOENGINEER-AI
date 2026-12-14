@@ -7,6 +7,8 @@
 # Cuenta de la demo (opcional, desde el entorno; nunca en el repo): DEMO_EMAIL y DEMO_PASSWORD. Si la cuenta no existe, se
 # crea. DEMO_EMAIL debe estar en ADMIN_EMAILS del despliegue para abrir el panel. Sin estas variables se omiten las
 # pruebas de cuenta, panel y asistente.
+# Monitoreo (opcional, desde el entorno): GRAFANA_URL (p. ej. http://IP:3001) y GRAFANA_PASSWORD (usuario admin), ambos
+# en infra/.salida/estado.env. Con ellos se revisa que Grafana responda y que Prometheus lea la API, el worker y la EC2.
 # --esperar: reintenta hasta 20 min mientras la instancia construye las imágenes.
 # Sale con código 1 si algo falla.
 set -uo pipefail
@@ -51,6 +53,12 @@ if [ "${REFERENCIA:-0}" -gt 0 ] 2>/dev/null; then falla "$REFERENCIA procesadore
 elif [ "${TIENDAS:-0}" -gt 0 ] 2>/dev/null; then ok "precios de tiendas reales (SoloTodo): $TIENDAS procesadores, $SIN_PRECIO sin stock nuevo"
 else aviso "los procesadores aún no tienen precio: la API sincroniza con SoloTodo al minuto de arrancar (o: python -m app.pcbuilder.solotodo)"; fi
 [ "$(pedir GET "$API/docs")" = 200 ] && ok "Swagger /docs" || falla "/docs no responde"
+CODIGO=$(pedir GET "$API/metrics")
+case $CODIGO in
+  404|401) ok "/metrics no es público sin token ($CODIGO)" ;;
+  200)     falla "/metrics responde 200 sin token: defina METRICS_TOKEN (desplegar.sh lo genera)" ;;
+  *)       falla "/metrics responde $CODIGO" ;;
+esac
 
 if [ -n "${DEMO_EMAIL:-}" ] && [ -n "${DEMO_PASSWORD:-}" ]; then
   CUENTA=$(python3 -c 'import json,os; print(json.dumps({"email": os.environ["DEMO_EMAIL"], "password": os.environ["DEMO_PASSWORD"], "display_name": "Demo defensa"}))')
@@ -77,6 +85,27 @@ if [ -n "${DEMO_EMAIL:-}" ] && [ -n "${DEMO_PASSWORD:-}" ]; then
   fi
 else
   aviso "sin DEMO_EMAIL/DEMO_PASSWORD: se omiten cuenta, panel y asistente"
+fi
+
+if [ -n "${GRAFANA_URL:-}" ]; then
+  GRAFANA_URL=${GRAFANA_URL%/}
+  echo "Monitoreo ($GRAFANA_URL)"
+  [ "$(pedir GET "$GRAFANA_URL/api/health")" = 200 ] && ok "Grafana responde" || falla "Grafana no responde en $GRAFANA_URL"
+  if [ -n "${GRAFANA_PASSWORD:-}" ]; then
+    CODIGO=$(curl -s -o "$TMP/cuerpo" -w '%{http_code}' --max-time 30 -u "admin:$GRAFANA_PASSWORD" \
+      "$GRAFANA_URL/api/datasources/proxy/uid/prometheus/api/v1/query?query=up" 2>/dev/null || echo 000)
+    if [ "$CODIGO" = 200 ]; then
+      ARRIBA=$(campo "sorted(r['metric']['job'] for r in d['data']['result'] if r['value'][1] == '1')")
+      ABAJO=$(campo "sorted(r['metric']['job'] for r in d['data']['result'] if r['value'][1] != '1')")
+      [ "$ABAJO" = "[]" ] && ok "Prometheus lee: $ARRIBA" || falla "Prometheus no puede leer: $ABAJO (sí lee: $ARRIBA)"
+      CODIGO=$(curl -s -o "$TMP/cuerpo" -w '%{http_code}' --max-time 30 -u "admin:$GRAFANA_PASSWORD" "$GRAFANA_URL/api/dashboards/uid/todobarato-eft" 2>/dev/null || echo 000)
+      [ "$CODIGO" = 200 ] && ok "dashboard «$(campo "d['dashboard']['title']")» cargado" || falla "el dashboard de Grafana no está provisionado ($CODIGO)"
+    else
+      falla "Grafana no llega a Prometheus o la contraseña no sirve ($CODIGO)"
+    fi
+  else
+    aviso "sin GRAFANA_PASSWORD: no se revisa Prometheus ni el dashboard"
+  fi
 fi
 
 echo "Frontend ($WEB)"

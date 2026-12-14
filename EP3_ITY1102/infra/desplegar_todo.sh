@@ -25,6 +25,7 @@ mostrar_urls() {
     printf '  Panel:             %s/observabilidad\n' "$WEB"
     printf 'API y Swagger:       %-48s %s\n' "$API/docs" "$(responde "$API/health")"
     printf 'Modelo (dashboard):  %s/api/v1/ml/dashboard   (llave de API: %s)\n' "$API" "$API_KEY"
+    [ -n "${GRAFANA:-}" ] && printf 'Grafana:             %-48s %s\n  usuario admin · contraseña: %s\n' "$GRAFANA" "$(responde "$GRAFANA/api/health")" "$GRAFANA_PASSWORD"
   else
     echo "Aún no hay un despliegue de la aplicación desde este computador."
   fi
@@ -90,7 +91,7 @@ bash "$INFRA/desplegar_asg.sh" || echo "AVISO: la versión escalable falló (si 
 titulo "3/4 Verificando la aplicación (espera mientras compila)"
 # shellcheck disable=SC1091
 source "$SALIDA/estado.env"
-bash "$INFRA/verificar_defensa.sh" --esperar "$API" "$WEB" || echo "AVISO: alguna verificación falló; revise la lista de arriba."
+GRAFANA_URL=${GRAFANA:-} GRAFANA_PASSWORD=${GRAFANA_PASSWORD:-} bash "$INFRA/verificar_defensa.sh" --esperar "$API" "$WEB" || echo "AVISO: alguna verificación falló; revise la lista de arriba."
 
 if [ -f "$SALIDA/asg.env" ]; then
   titulo "4/4 Esperando que respondan el ALB y CloudFront (hasta 15 min)"

@@ -7,6 +7,7 @@ despliegue (ver «No borrar nada»). Esta guía la levanta desde cero en **una i
 |---|---|
 | API, Swagger y modelo de emparejamiento | `http://IP` · `http://IP/docs` · `http://IP/api/v1/ml/dashboard` |
 | Frontend: asistente, armador, Mis computadores y panel | `http://IP:3000` · `/armar/asistente` · `/mis-pc` · `/observabilidad` |
+| Monitoreo: Grafana (dashboard «TodoBarato AI · Monitoreo en producción») | `http://IP:3001` · usuario `admin`, contraseña en `infra/.salida/estado.env` |
 
 **Tiempo:** unos 15 minutos (10–12 de compilación en la instancia). Empiecen **40 minutos antes** de la defensa.
 **Costo:** ~USD 0,05 por hora, solo mientras dura la sesión. **No destruyan nada al terminar** (paso 6).
@@ -101,7 +102,7 @@ Imprime la IP, la URL del frontend y el comando para verificar. Las direcciones 
 
 ```bash
 source EP3_ITY1102/infra/.salida/estado.env
-bash EP3_ITY1102/infra/verificar_defensa.sh --esperar "$API" "$WEB"
+GRAFANA_URL=$GRAFANA GRAFANA_PASSWORD=$GRAFANA_PASSWORD bash EP3_ITY1102/infra/verificar_defensa.sh --esperar "$API" "$WEB"
 ```
 
 `--esperar` reintenta hasta 20 minutos mientras la instancia compila. Debe terminar en **«Todo listo para la
@@ -111,7 +112,9 @@ defensa.»**, después de comprobar:
   * `/health`;
   * el modelo (`/api/v1/ml/health`);
   * el catálogo del armador con piezas;
-  * Swagger.
+  * Swagger;
+  * que `/metrics` **no** sea público sin token (prueba de seguridad).
+* **Monitoreo:** que Grafana responda, que Prometheus lea la API, el worker y la instancia, y que el dashboard esté cargado.
 * **Cuenta y asistente:**
   * la cuenta de la demo (si no existe, la crea);
   * el panel (confirma `ADMIN_EMAILS`);
@@ -158,17 +161,34 @@ Consecuencias:
 | «Explicación automática» en el asistente | Sin `GEMINI_API_KEY`, o cuota agotada (429) | Revisar la llave en `.env`; esperar un minuto (cuota gratuita) |
 | La IP cambió | Se reinició el laboratorio | Volver a desplegar: la IP pública no es fija |
 
+## Monitoreo con Prometheus y Grafana (EFT ITY1102)
+
+Viene en el mismo `docker-compose.aws.yml` (configuración en `EP3_ITY1102/infra/monitoreo/`):
+
+| Pieza | Qué hace |
+|---|---|
+| `GET /metrics` de la API | Solicitudes por ruta y código, latencia (histograma con cortes en 500 ms, 800 ms y 1,5 s), predicciones por decisión, probabilidad, latencia y errores del modelo, CPU y memoria del proceso. Exige `Authorization: Bearer $METRICS_TOKEN`; sin token responde 401 (o 404 en producción sin token configurado) |
+| Worker (`:8001`, solo red interna) | Predicciones asíncronas que llegan por RabbitMQ |
+| node-exporter | CPU, memoria, disco y red de la EC2 |
+| Prometheus (sin puerto público) | Lee todo cada 15 s, guarda 7 días y evalúa `alertas.yml`: errores 5xx > 3 % / > 5 %, p95 > 500 ms / > 1,5 s, modelo caído, servicio caído y CPU > 80 % |
+| Grafana (`:3001`) | Dashboard provisionado: objetivos de servicio, tráfico y latencia, modelo, seguridad (401/422/429) y EC2. Sin registro de usuarios ni acceso anónimo |
+
+**Para el video:** abran Grafana con «Last 15 minutes» y corran la carga (`bash EP3_ITY1102/pruebas/cargar.sh "$API" aws 50 60`):
+suben las solicitudes, la latencia y las predicciones y aparecen 429 del límite de tasa. Para mostrar una alerta,
+detengan el modelo un minuto en la instancia (`docker compose -f docker-compose.aws.yml stop modelo` y luego
+`start modelo`): «ModeloNoResponde» aparece en «Alertas activas» y el p99 sube. Probado en Docker el 14-12-2026.
+
 ## Plan B: la misma pila en su computador
 
 Si AWS falla el día de la defensa, la pila probada corre igual en local con Docker:
 
 ```bash
 set -a; . ./.env; set +a; export ADMIN_EMAILS="su-correo@ejemplo.cl"
-( umask 077; printf 'GEMINI_API_KEY=%s\nAUTH_JWT_SECRET=%s\nADMIN_EMAILS=%s\n' "$GEMINI_API_KEY" "${AUTH_JWT_SECRET:-$(openssl rand -hex 32)}" "$ADMIN_EMAILS" > EP3_ITY1102/infra/secretos.env )
-cd EP3_ITY1102/infra && ML_API_KEYS=clave-local docker compose -f docker-compose.aws.yml up -d --build && cd ../..
-bash EP3_ITY1102/infra/verificar_defensa.sh --esperar http://localhost http://localhost:3000
+( umask 077; printf 'GEMINI_API_KEY=%s\nAUTH_JWT_SECRET=%s\nADMIN_EMAILS=%s\nMETRICS_TOKEN=%s\nGRAFANA_ADMIN_PASSWORD=%s\n' "$GEMINI_API_KEY" "${AUTH_JWT_SECRET:-$(openssl rand -hex 32)}" "$ADMIN_EMAILS" "$(openssl rand -hex 24)" "${GRAFANA_ADMIN_PASSWORD:-clave-local}" > EP3_ITY1102/infra/secretos.env )
+cd EP3_ITY1102/infra && ln -sf secretos.env .env && ML_API_KEYS=clave-local docker compose -f docker-compose.aws.yml up -d --build && cd ../..
+GRAFANA_URL=http://localhost:3001 GRAFANA_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-clave-local} bash EP3_ITY1102/infra/verificar_defensa.sh --esperar http://localhost http://localhost:3000
 # al terminar
-cd EP3_ITY1102/infra && ML_API_KEYS=x docker compose -f docker-compose.aws.yml down -v && rm -f secretos.env
+cd EP3_ITY1102/infra && ML_API_KEYS=x docker compose -f docker-compose.aws.yml down -v && rm -f secretos.env .env
 ```
 
 `EP3_ITY1102/infra/secretos.env` está en `.gitignore`. Usen `localhost` y no `127.0.0.1`.
@@ -187,7 +207,7 @@ tampoco se destruye. La demo completa es la de esta guía.
 - [ ] `desplegar.sh` terminado, 40 minutos antes.
 - [ ] El verificador dice «Todo listo para la defensa.»
 - [ ] 4 o 5 consultas de ejemplo para que el panel muestre datos.
-- [ ] Pestañas abiertas: `/armar/asistente`, `/observabilidad`, `/docs`, `/api/v1/ml/dashboard`.
+- [ ] Pestañas abiertas: `/armar/asistente`, `/observabilidad`, `/docs`, `/api/v1/ml/dashboard` y Grafana (`:3001`, sesión iniciada).
 - [ ] (SageMaker) `bash EP3_ITY1102/infra/intentar_sagemaker.sh`, para mostrar el error de permisos actual.
 - [ ] Al terminar: **no borrar nada** (paso 6).
 - [ ] No mostrar en pantalla la terminal con el `.env` ni las credenciales. Si se vieron, cambien la llave de Gemini.

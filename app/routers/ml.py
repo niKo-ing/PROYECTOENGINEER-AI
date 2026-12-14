@@ -27,6 +27,7 @@ from app.messaging.broker import MATCH_QUEUE, Broker, InMemoryBroker, get_broker
 from app.messaging.match_worker import handle_match_request
 from app.ml.client import ModelUnavailable, Scorer, get_scorer
 from app.models.catalog import AiMatchDecision
+from app.observability.prometheus import record_prediction
 
 router = APIRouter(prefix="/ml", tags=["ml"])
 METRICS_PATH = Path(os.getenv("MATCH_METRICS_PATH", Path(__file__).resolve().parents[2] / "EP3_ITY1102" / "modelo" / "metrics.json"))
@@ -102,9 +103,11 @@ def model_metrics() -> dict[str, Any]:
 @router.post("/match", response_model=MatchResponse, summary="¿Son el mismo producto? (síncrono)", dependencies=[limited])
 def match(payload: MatchRequest, who: Caller, scorer: ModelScorer):
     try:
-        return scorer.score([(payload.a, payload.b)])[0]
+        prediction = scorer.score([(payload.a, payload.b)])[0]
     except ModelUnavailable as error:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(error)) from error
+    record_prediction([prediction], "sync")
+    return prediction
 
 
 @router.post("/match/async", response_model=AsyncAccepted, status_code=status.HTTP_202_ACCEPTED, summary="Encola el par para el worker (RabbitMQ)", dependencies=[limited])

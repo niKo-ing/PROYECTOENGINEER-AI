@@ -1,4 +1,5 @@
-# Pila completa en UNA instancia EC2: API + dashboard (puerto 80), frontend (puerto 3000), modelo, worker y RabbitMQ.
+# Pila completa en UNA instancia EC2: API + dashboard (puerto 80), frontend (puerto 3000), modelo, worker y RabbitMQ,
+# más el monitoreo: Prometheus (interno) + Grafana (puerto 3001) + node-exporter (métricas de la instancia).
 # Los secretos de la app (GEMINI_API_KEY, AUTH_JWT_SECRET, ADMIN_EMAILS) llegan en secretos.env, que desplegar.sh deja
 # en la instancia desde el bucket privado; no están en el repositorio.
 services:
@@ -25,6 +26,7 @@ services:
       PC_CATALOGO: solotodo   # el armador usa solo productos de SoloTodo con precios de tiendas reales (la API los sincroniza)
       APP_ENV: production
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}   # sin modelo, el asistente responde solo con reglas
+      METRICS_TOKEN: ${METRICS_TOKEN:-}   # GET /metrics exige este token (en producción sin token responde 404)
     env_file: [{ path: secretos.env, required: false }]
     volumes: ["datos:/data"]
     depends_on: { rabbitmq: { condition: service_healthy }, modelo: { condition: service_started } }
@@ -32,7 +34,7 @@ services:
     build: { context: ../.., dockerfile: Dockerfile }
     restart: unless-stopped
     command: python -m app.messaging.match_worker
-    environment: *env
+    environment: { <<: *env, WORKER_METRICS_PORT: "8001" }   # métricas del worker solo dentro de la red de Docker
     volumes: ["datos:/data"]
     depends_on: { rabbitmq: { condition: service_healthy }, backend: { condition: service_started } }
   frontend:
@@ -40,4 +42,43 @@ services:
     restart: unless-stopped
     ports: ["3000:3000"]
     depends_on: { backend: { condition: service_started } }
-volumes: { datos: {} }
+
+  # ── Monitoreo y observabilidad ──────────────────────────────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    # Sin puerto publicado: solo Grafana lo consulta. El token de /metrics se escribe al arrancar (no queda en el repo).
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - printf '%s' "$${METRICS_TOKEN:-sin-token}" > /prometheus/metrics_token &&
+        exec /bin/prometheus --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus
+        --storage.tsdb.retention.time=7d --web.enable-lifecycle
+    environment: { METRICS_TOKEN: "${METRICS_TOKEN:-}" }
+    volumes:
+      - ./monitoreo/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoreo/alertas.yml:/etc/prometheus/alertas.yml:ro
+      - prometheus:/prometheus
+    depends_on: { backend: { condition: service_started } }
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    ports: ["3001:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?falta GRAFANA_ADMIN_PASSWORD (lo genera desplegar.sh)}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/todobarato.json
+    volumes:
+      - ./monitoreo/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoreo/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    depends_on: { prometheus: { condition: service_started } }
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    restart: unless-stopped
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro"]
+volumes: { datos: {}, prometheus: {}, grafana: {} }

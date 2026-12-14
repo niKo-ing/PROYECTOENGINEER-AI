@@ -21,6 +21,7 @@ from app.routers.auth import router as auth_router
 from app.routers.pc import router as pc_router
 from app.routers.observability import router as observability_router
 from app.routers.privacy import router as privacy_router
+from app.observability.prometheus import PrometheusMiddleware, router as prometheus_router
 
 log = logging.getLogger(__name__)
 
@@ -205,6 +206,8 @@ def create_app() -> FastAPI:
     app.include_router(ml_router, prefix="/api/v1")
     app.include_router(admin_router, prefix="/api/v1")
     app.include_router(eventos_router, prefix="/api/v1")
+    app.include_router(prometheus_router)  # GET /metrics para Prometheus (protegido con METRICS_TOKEN)
+    app.add_middleware(PrometheusMiddleware)
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, str]:

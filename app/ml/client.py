@@ -7,11 +7,13 @@ carga el archivo del modelo; así el mismo código corre en el computador, en EC
 from __future__ import annotations
 
 import os
+import time
 from functools import lru_cache
 from typing import Protocol
 
 import httpx
 
+from app.observability.prometheus import ML_MODEL_ERRORS, ML_MODEL_LATENCY
 from ml.model import MatchModel
 
 
@@ -32,7 +34,11 @@ class LocalScorer:
         self.model = model
 
     def score(self, pairs):
-        return self.model.predict_many(pairs)
+        start = time.perf_counter()
+        try:
+            return self.model.predict_many(pairs)
+        finally:
+            ML_MODEL_LATENCY.labels(scorer=self.name).observe(time.perf_counter() - start)
 
 
 class RemoteScorer:
@@ -43,12 +49,16 @@ class RemoteScorer:
         self.client = client or httpx.Client(timeout=timeout)
 
     def score(self, pairs):
+        start = time.perf_counter()
         try:
             response = self.client.post(f"{self.url}/invocations", json={"pairs": [{"a": a, "b": b} for a, b in pairs]})
             response.raise_for_status()
             return response.json()["predictions"]
         except (httpx.HTTPError, KeyError, ValueError) as error:
+            ML_MODEL_ERRORS.labels(scorer=self.name).inc()
             raise ModelUnavailable(f"El endpoint del modelo no respondió: {error}") from error
+        finally:
+            ML_MODEL_LATENCY.labels(scorer=self.name).observe(time.perf_counter() - start)
 
 
 @lru_cache(maxsize=1)
